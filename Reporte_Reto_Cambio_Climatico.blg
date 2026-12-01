@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Reporte_Reto_Cambio_Climatico.aux
+Reallocating 'name_of_file' (item size: 1) to 8 items.
+The style file: apalike.bst
+Reallocating 'name_of_file' (item size: 1) to 18 items.
+Database file #1: referencias_clima.bib
+You've used 19 entries,
+            1935 wiz_defined-function locations,
+            592 strings with 8342 characters,
+and the built_in function-call counts, 7593 in all, are:
+= -- 711
+> -- 466
+< -- 16
++ -- 170
+- -- 168
+* -- 664
+:= -- 1430
+add.period$ -- 65
+call.type$ -- 19
+change.case$ -- 178
+chr.to.int$ -- 19
+cite$ -- 19
+duplicate$ -- 233
+empty$ -- 403
+format.name$ -- 195
+if$ -- 1397
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 15
+newline$ -- 106
+num.names$ -- 57
+pop$ -- 136
+preamble$ -- 1
+purify$ -- 179
+quote$ -- 0
+skip$ -- 183
+stack$ -- 0
+substring$ -- 336
+swap$ -- 12
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 104
+warning$ -- 0
+while$ -- 47
+width$ -- 0
+write$ -- 262

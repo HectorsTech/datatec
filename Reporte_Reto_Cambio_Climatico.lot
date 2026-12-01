@@ -1,0 +1,23 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Diccionario inicial de los ocho indicadores de World Bank DataBank (\texttt {ClimaSeries - Metadata.csv}).}}{6}{table.caption.5}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Etapas, herramientas estadísticas/gráficas y criterio principal de la metodología aplicada.}}{8}{table.caption.7}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Distribución geográfica inicial de las 217 economías de DataBank por continente y tipo de entidad.}}{9}{table.caption.8}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Diagnóstico de datos perdidos en 2021 y recuperabilidad intra-país (217 economías).}}{11}{table.caption.13}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Detalle de las seis celdas recuperadas mediante interpolación temporal intra-país (Paso C).}}{12}{table.caption.14}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Resultados de la auditoría de 15 reglas de consistencia ($n = 190$).}}{13}{table.caption.15}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Economías detectadas con $\text {CO}_2$ per cápita implausible ($<0.05\text { t/hab}$ con PIB pc $>3{,}000\text { US\$}$).}}{13}{table.caption.16}%
+\contentsline {table}{\numberline {2.8}{\ignorespaces Diagnóstico descriptivo y detección de atípicos (RIC) en escala original y logarítmica ($n = 186$).}}{15}{table.caption.18}%
+\contentsline {table}{\numberline {2.9}{\ignorespaces Economías con mayor residuo estandarizado robusto ($|z| > 2.5$) en $\ln (\text {CO}_2)$ frente a $\ln (\text {PIB})$.}}{15}{table.caption.22}%
+\contentsline {table}{\numberline {2.10}{\ignorespaces Frecuencias, emisiones de $\text {CO}_2$ per cápita y pruebas de Kruskal-Wallis por variable categórica ($n = 185$).}}{18}{table.caption.24}%
+\contentsline {table}{\numberline {2.11}{\ignorespaces Resumen de transformaciones y codificaciones aplicadas a la base final ($n = 185$).}}{20}{table.caption.27}%
+\contentsline {table}{\numberline {2.12}{\ignorespaces Correlación de Pearson y Spearman con \texttt {log\_co2\_pc} y diagnóstico de multicolinealidad (VIF).}}{22}{table.caption.29}%
+\contentsline {table}{\numberline {2.13}{\ignorespaces Resultados de las 13 pruebas automatizadas de validación sobre las bases finales.}}{26}{table.caption.33}%
+\contentsline {table}{\numberline {2.14}{\ignorespaces Evaluación de representatividad geográfica y reconciliación con el \textit {Project Charter}.}}{26}{table.caption.34}%
+\contentsline {table}{\numberline {2.15}{\ignorespaces Comparación de estadísticos descriptivos entre el corte original de 2021 y la base final limpia ($n = 185$).}}{28}{table.caption.36}%
+\contentsline {table}{\numberline {2.16}{\ignorespaces Balance de entidades a lo largo de la metodología de preparación de la base de datos.}}{28}{table.caption.37}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Inventario de las 18 columnas de \texttt {Clima\_final\_codificado.csv}.}}{33}{table.caption.39}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Detalle de las 32 economías excluidas y motivo documentado en la bitácora.}}{34}{table.B.1}%

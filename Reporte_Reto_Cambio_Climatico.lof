@@ -1,0 +1,19 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Diagrama de flujo de la metodología secuencial de preparación de la base de datos climática.}}{7}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Porcentaje de datos perdidos por variable y año en las 217 economías (2015--2025).}}{10}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Número de economías con datos completos por año (con y sin \texttt {energia\_pc}).}}{10}{figure.caption.11}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Regla de consistencia $\text {CO}_2$ per cápita frente a PIB per cápita (2021, escala log-log).}}{14}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Comparación de histogramas y asimetría antes y después de la transformación logarítmica.}}{16}{figure.caption.19}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Diagramas de caja de las variables numéricas (escala logarítmica para las sesgadas y original para porcentajes).}}{17}{figure.caption.20}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Detección de atípicos bivariados: relación $\ln (\texttt {co2\_pc})$ vs.\ $\ln (\texttt {pib\_pc})$ (izquierda) y distribución del $z$ robusto (derecha).}}{17}{figure.caption.23}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Distribución de frecuencias de \texttt {continente}, \texttt {tipo\_entidad} y \texttt {grupo\_ingreso} en la base final ($n = 185$).}}{19}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Distribución de $\text {CO}_2$ per cápita por continente (izquierda) y por grupo de ingreso (derecha).}}{19}{figure.caption.26}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Distribuciones de las siete variables continuas finales y Q--Q plot de \texttt {log\_co2\_pc} ($n = 185$).}}{21}{figure.caption.28}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Matriz de correlación lineal de Pearson entre las siete variables continuas del modelo.}}{23}{figure.caption.30}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Diagramas de dispersión de cada predictor frente a \texttt {log\_co2\_pc}, diferenciados por continente.}}{24}{figure.caption.31}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Trayectoria temporal de $\text {CO}_2$ per cápita 2015--2024 (izquierda) y consistencia de 2021 frente al promedio 2015--2019 (derecha).}}{25}{figure.caption.32}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces Proporciones originales vs.\ finales por continente (izquierda) y economías excluidas por motivo principal (derecha).}}{27}{figure.caption.35}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

@@ -1,0 +1,22 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Planteamiento del Problema y Project Charter}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contexto y por qué importa el proyecto}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Variables propuestas, objetivos y alcance}{1}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Preparación de la Base de Datos}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Cómo venían los datos originales}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Descripción de la metodología utilizada}{3}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Pasos y criterios en la toma de decisiones}{4}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Paso 1: Estructura de la base y relevancia de variables}{4}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Paso 2: Revisión y corrección de datos perdidos}{4}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Paso 3: Detección y corrección de inconsistencias}{6}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Paso 4: Variables numéricas y valores atípicos}{6}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Paso 5: Variables categóricas}{7}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}Paso 6: Transformación y codificación}{9}{subsection.2.3.6}%
+\contentsline {section}{\numberline {2.4}Interpretación de los análisis exploratorios gráficos}{10}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Distribuciones finales y normalidad}{10}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Correlaciones, dispersión por continente y multicolinealidad}{10}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}¿Sirve 2021 como año representativo?}{12}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Validación de la base final}{12}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Resultados, archivos generados y conclusiones}{13}{section.2.6}%
+\contentsline {chapter}{Referencias Bibliográficas}{15}{Item.9}%
+\contentsline {chapter}{\numberline {A}Estructura Codificada y Bitácora de Exclusiones}{17}{appendix.Alph1}%

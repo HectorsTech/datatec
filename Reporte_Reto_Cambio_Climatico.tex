@@ -1,0 +1,715 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = es_MX
+% !BIB program = bibtex
+% ==============================================================================
+% REPORTE DEL RETO -- IN1002B: DESARROLLO DE PROYECTOS DE ANÁLISIS DE DATOS
+% Equipo 6 (Green Skills) -- Compilar en TeXstudio con F5 (pdfLaTeX + BibTeX)
+% ==============================================================================
+
+\documentclass[11pt,letterpaper,oneside]{report}
+
+% --- Codificación, idioma y tipografía ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-lcroman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Márgenes y espaciado compacto ---
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.0cm, right=2.0cm, headheight=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{parskip}
+\setlength{\parskip}{4pt}
+
+% --- Matemáticas y símbolos ---
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+
+% --- Tablas, gráficos y colores ---
+\usepackage{graphicx}
+\graphicspath{{figuras_cap2_clima/}{../figuras_cap2_clima/}}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.4em}
+
+% --- Paleta institucional ---
+\definecolor{NavyPrimary}{HTML}{003366}
+\definecolor{BlueAccent}{HTML}{2B5B84}
+\definecolor{LightBg}{HTML}{F3F6FA}
+\definecolor{TableHeader}{HTML}{E6EEF6}
+\definecolor{RowStripe}{HTML}{F8FAFC}
+\definecolor{WarnBg}{HTML}{FFFBEB}
+\definecolor{WarnBorder}{HTML}{D97706}
+\definecolor{OkGreen}{HTML}{15803D}
+
+% --- Cajas y diagramas ---
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,shapes.geometric,arrows.meta,positioning}
+
+% --- Encabezados, pies y títulos ---
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{gray}IN1002B -- Equipo 6 (Green Skills)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{NavyPrimary}}
+  {\normalsize\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {2pt}
+  {\Large}
+  [\vspace{2pt}\titlerule]
+\titlespacing*{\chapter}{0pt}{-24pt}{10pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{NavyPrimary}}
+  {\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{BlueAccent}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+\captionsetup{font=small, labelfont={bf,color=NavyPrimary}, justification=centering, skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% --- Bibliografía ---
+\usepackage[round,authoryear]{natbib}
+
+% --- Hipervínculos ---
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyPrimary,
+  citecolor=BlueAccent,
+  urlcolor=BlueAccent,
+  plainpages=false,
+  pdfpagelabels,
+  pdftitle={Reporte del Reto -- Cambio Climático y Huella de Carbono (Equipo 6)},
+  pdfauthor={Equipo 6 -- IN1002B}
+]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\cmark}{\textcolor{OkGreen}{\ding{51}}}
+\newcommand{\ub}{\textunderscore\allowbreak}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ==============================================================================
+% PORTADA
+% ==============================================================================
+\begin{document}
+
+\pagenumbering{Alph}
+\begin{titlepage}
+  \singlespacing
+  \setlength{\parskip}{0pt}
+  \centering
+  \vspace*{0.4cm}
+
+  {\Large\bfseries\color{NavyPrimary}TECNOLÓGICO DE MONTERREY\par}
+  \vspace{0.12cm}
+  {\large\color{BlueAccent}Escuela de Ingeniería y Ciencias -- Campus Ciudad de México\par}
+
+  \vspace{0.4cm}
+  {\color{NavyPrimary}\rule{\textwidth}{1.5pt}}
+  \vspace{0.65cm}
+
+  {\large\bfseries\color{BlueAccent}IN1002B -- DESARROLLO DE PROYECTOS DE ANÁLISIS DE DATOS\par}
+  \vspace{0.45cm}
+
+  {\Huge\bfseries\color{NavyPrimary}Modelo Predictivo sobre Cambio Climático y Huella de Carbono\par}
+  \vspace{0.3cm}
+  {\large\color{black!75}Reporte del Reto (Green Skills) -- Capítulos 1 y 2\par}
+
+  \vspace{0.55cm}
+  {\color{NavyPrimary}\rule{0.6\textwidth}{0.8pt}}
+  \vspace{0.65cm}
+
+  \begin{tcolorbox}[
+    colback=LightBg, colframe=NavyPrimary, arc=3pt, boxrule=0.8pt,
+    width=0.92\textwidth, left=10pt, right=10pt, top=8pt, bottom=8pt
+  ]
+    \centering
+    \textbf{\color{NavyPrimary}Equipo 6 -- Grupo 310}\\[6pt]
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabularx}{\linewidth}{l l Y}
+      Héctor Roberto Hernández Jiménez & A01669042 & Líder del proyecto \\
+      Leonardo Beguerisse Sandoval     & A01826320 & Investigación, gestión y calidad de datos \\
+      Edgar Zúñiga García              & A01663400 & Validación, análisis estadístico e interpretación \\
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{0.65cm}
+
+  \small
+  \begin{tabular}{rl}
+    \textbf{\color{NavyPrimary}Profesores:}     & Paola Cristina Núñez Corona y Enrique González Núñez \\[3pt]
+    \textbf{\color{NavyPrimary}Datos:}          & World Bank DataBank -- WDI (\texttt{ClimaData.csv}, \texttt{ClimaSeries - Metadata.csv}) \\[3pt]
+    \textbf{\color{NavyPrimary}Archivos Cap.\ 2:} & \texttt{Clima\_Preparacion\_BD.ipynb}, \texttt{Clima\_limpio.csv}, \\
+                                                & \texttt{Clima\_final\_codificado.csv}, \texttt{Clima\_bitacora\_decisiones.csv} \\
+  \end{tabular}
+
+  \vfill
+  {\color{NavyPrimary}\rule{\textwidth}{0.8pt}}\\[6pt]
+  {\normalsize\textbf{23 de noviembre de 2026}\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% RESUMEN E ÍNDICE
+% ------------------------------------------------------------------------------
+\pagenumbering{roman}
+\tableofcontents
+\vspace{10pt}
+
+\begin{tcolorbox}[colback=LightBg, colframe=NavyPrimary, arc=2pt, boxrule=0.7pt, title={\textbf{Introduccion}}]
+\small
+Este reporte reúne el planteamiento del reto aprobado en el \textit{Project Charter} (Capítulo~1) y toda la preparación de la base de datos mundial del Banco Mundial hecha en Python en \texttt{Clima\_Preparacion\_BD.ipynb} (Capítulo~2). Partimos de 266 entidades y 8 indicadores (2015--2025). Quitamos 5 filas de notas, 49 agregados regionales, el indicador de uso de energía (31.3\% de faltantes y redundante con el $\text{CO}_2$) y elegimos \textbf{2021} como año de referencia. Al final nos quedamos con \textbf{185 economías} (177 países soberanos), \textbf{0 nulos}, \textbf{98.61\% de la población mundial cubierta} y una bitácora con la decisión tomada para las 217 economías originales. Los datos muestran que el PIB per cápita ($r=0.85$), las energías renovables ($r=-0.73$) y la urbanización ($r=0.66$) son las variables más relacionadas con las emisiones de $\text{CO}_2$ per cápita, sin problemas de multicolinealidad ($\text{VIF} < 2.7$).
+\end{tcolorbox}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% CAPÍTULO 1
+% ==============================================================================
+\chapter{Planteamiento del Problema y Project Charter}
+\label{cap:cap1}
+
+\section{Contexto y por qué importa el proyecto}
+
+La pregunta central del reto es clara: \textbf{¿qué variables determinan el cambio climático y cuánto pesa cada una?} Con datos por país de World Bank DataBank \citep{worldbank_wdi2026}, buscamos construir un modelo de regresión lineal múltiple que sirva de guía a empresas y gobiernos para bajar su huella de carbono.
+
+El tema urge: 2025 fue $1.44 \pm 0.13\,^\circ\text{C}$ más cálido que el promedio de 1850--1900 y los últimos once años han sido los más calurosos registrados \citep{omm2026}. Si seguimos con las políticas actuales, el planeta podría calentarse hasta $2.8\,^\circ\text{C}$ a fin de siglo; para quedarnos cerca de $1.5\,^\circ\text{C}$ hace falta reducir las emisiones a la mitad para 2030 \citep{onu_climate}.
+
+El cambio climático es la variación a largo plazo de las temperaturas y patrones del clima, impulsada desde el siglo XIX por la actividad humana ---sobre todo la quema de combustibles fósiles--- \citep{onu_climate}. Se mide con la anomalía de temperatura global ($1.1\,^\circ\text{C}$ en 2011--2020 según \citealp{ipcc2023}), las emisiones de $\text{CO}_2$ y el calor oceánico.
+
+\section{Variables propuestas, objetivos y alcance}
+
+Como \textbf{variable respuesta} elegimos las \textbf{emisiones de $\text{CO}_2$ per cápita excluyendo uso de suelo (LULUCF)} (\texttt{EN.GHG.CO2.PC.CE.AR5}, en t $\text{CO}_2\text{e}$/hab, fuente EDGAR/JRC, \citealp{edgar2024}), porque mide directo la huella de carbono y permite comparar países grandes y chicos. Como candidatas explicativas propusimos 7 variables: PIB per cápita, uso de energía per cápita, porcentaje de energías renovables, peso de la industria en el PIB, población total, población urbana (\%) y superficie forestal (\%).
+
+El proyecto es de tipo \textbf{estratégico} (investigación y desarrollo para decisiones de largo plazo) y tiene dos \textbf{objetivos SMART}:
+\begin{enumerate}
+  \item \textbf{Modelo (Etapa 3, 30/11/2026):} Ajustar una regresión lineal múltiple que explique el $\text{CO}_2$ per cápita con variables de DataBank, con todas sus variables significativas ($p < 0.05$) y $R^2$ ajustado reportado.
+  \item \textbf{Base de datos (Etapa 2, 23/11/2026):} Armar la base mundial por país cubriendo los cinco continentes (plan inicial de 202 países: África 54, Europa 50, América 35, Asia 49 y Oceanía 14) y documentar qué se hizo con los faltantes del 100\% de los países.
+\end{enumerate}
+
+\textbf{Alcance y limitaciones:} El trabajo cubre 4 semanas (9 al 30 de noviembre de 2026) en cuatro etapas (Charter, base de datos, modelo y caso de empresa líder). No incluye levantar datos propios, aplicar cambios en una empresa ni pronosticar temperaturas. Asumimos tres límites: \textbf{L1)} DataBank tiene huecos y años distintos por país, lo que reduce la muestra; \textbf{L2)} las cifras de $\text{CO}_2$ excluyen uso de suelo y tienen un margen de error de 4\% a 35\% \citep{edgar2024}, además los resultados muestran asociaciones, no causalidad; y \textbf{L3)} el tiempo del curso acota cuántas variables e iteraciones podemos probar.
+
+\begin{tcolorbox}[colback=LightBg, colframe=NavyPrimary, arc=2pt, boxrule=0.7pt]
+\textbf{Hipótesis de trabajo:} El $\text{CO}_2$ per cápita sube cuando crecen el \textbf{PIB per cápita} y la \textbf{urbanización}, y baja cuando aumenta el uso de \textbf{energías renovables}. La \textbf{industria} suma un efecto positivo moderado, mientras que la \textbf{población total} y el \textbf{área de bosque} tienen poca relación con las emisiones per cápita.
+\end{tcolorbox}
+
+% ==============================================================================
+% CAPÍTULO 2
+% ==============================================================================
+\chapter{Preparación de la Base de Datos}
+\label{cap:cap2}
+
+Un buen modelo depende por completo de datos limpios \citep{chapman2000crispdm,garcia2015data}. Todo lo que se explica aquí está programado paso a paso en \texttt{Clima\_Preparacion\_BD.ipynb} usando Python (\texttt{pandas}, \texttt{numpy}, \texttt{matplotlib}, \texttt{seaborn} y \texttt{scipy}; \citealp{mckinney2022python,hunter2007matplotlib,waskom2021seaborn,virtanen2020scipy}).
+
+\section{Cómo venían los datos originales}
+
+Descargamos dos archivos de World Bank DataBank actualizados al \textbf{11 de noviembre de 2026} \citep{worldbank_wdi2026}: \texttt{ClimaData.csv} (2,133 filas $\times$ 15 columnas, formato ancho por año de 2015 a 2025, con faltantes escritos como \texttt{".."} y 5 filas de notas al final) y \texttt{ClimaSeries - Metadata.csv}, que trae exactamente la misma tabla (verificamos \textbf{0 celdas distintas}) más la ficha técnica de cada indicador. La Tabla~\ref{tab:diccionario} resume los 8 indicadores descargados.
+
+\begin{table}[htbp]
+\centering
+\caption{Diccionario de los 8 indicadores descargados (fuente: \texttt{ClimaSeries - Metadata.csv}).}
+\label{tab:diccionario}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.25cm} c Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Variable} & \textbf{Código WDI} & \textbf{Unidad} & \textbf{Periodo} & \textbf{Qué mide y fuente primaria} \\
+\midrule
+\texttt{co2\_pc}        & \texttt{EN.GHG.CO2.PC.CE.AR5} & t $\text{CO}_2\text{e}$/hab & 1970--2024 & $\text{CO}_2$ per cápita sin LULUCF (EDGAR/JRC e IEA, \citealp{edgar2024}). \\
+\rowcolor{RowStripe}
+\texttt{pib\_pc}        & \texttt{NY.GDP.PCAP.CD}       & US\$ actuales               & 1960--2025 & PIB per cápita (cuentas nacionales, OCDE y BM). \\
+\texttt{energia\_pc}    & \texttt{EG.USE.PCAP.KG.OE}    & kg equiv.\ petr./hab        & 1990--2024 & Uso de energía per cápita \citep{iea2025}. \\
+\rowcolor{RowStripe}
+\texttt{renovable\_pct} & \texttt{EG.FEC.RNEW.ZS}       & \% consumo final            & 1990--2022 & Energía renovable en consumo final \citep{iea2025}. \\
+\texttt{industria\_pct} & \texttt{NV.IND.TOTL.ZS}       & \% del PIB                  & 1960--2025 & Valor agregado industrial incl.\ construcción (BM). \\
+\rowcolor{RowStripe}
+\texttt{poblacion}      & \texttt{SP.POP.TOTL}          & Habitantes                  & 1960--2025 & Población total \citep{unpop2024}. \\
+\texttt{urbana\_pct}    & \texttt{SP.URB.TOTL.IN.ZS}    & \% población total          & 1960--2025 & Población que vive en zonas urbanas \citep{unpop2024}. \\
+\rowcolor{RowStripe}
+\texttt{bosque\_pct}    & \texttt{AG.LND.FRST.ZS}       & \% sup.\ terrestre          & 1990--2024 & Superficie cubierta por bosque \citep{fao2025}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Al revisar el archivo crudo saltaron varios problemas: 49 agregados regionales (\textit{World}, \textit{OECD}, etc.) revueltos con países; el año 2025 casi en blanco; renovables sin datos después de 2021; un 31\% de faltantes fijos en \texttt{energia\_pc}; países con $\text{CO}_2$ prácticamente en cero pese a tener ingresos altos; y distribuciones muy cargadas hacia la derecha (con Palau disparado en 74.7~t/hab).
+
+\section{Descripción de la metodología utilizada}
+
+Armamos un proceso ordenado de \textbf{siete pasos} (Figura~\ref{fig:flujo_metodologia} y Tabla~\ref{tab:resumen_metodologia}) inspirado en CRISP-DM \citep{chapman2000crispdm}. La regla de oro fue sencilla: \textbf{no borrar ni rellenar nada a ojo}; cada ajuste tiene una prueba numérica o gráfica y quedó anotado en una bitácora para las 217 economías (\texttt{Clima\_bitacora\_decisiones.csv}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.38cm and 0.38cm,
+  stage/.style={
+    rectangle, rounded corners=4pt, draw=NavyPrimary, fill=LightBg,
+    thick, text width=3.35cm, minimum height=1.0cm, align=center,
+    font=\footnotesize\bfseries\color{NavyPrimary}
+  },
+  stagefinal/.style={
+    rectangle, rounded corners=4pt, draw=NavyPrimary, fill=NavyPrimary,
+    thick, text width=5.0cm, minimum height=0.95cm, align=center,
+    font=\footnotesize\bfseries\color{white}
+  },
+  arrow/.style={-{Stealth[length=2.2mm]}, thick, color=BlueAccent}
+]
+  \node[stage] (s1) {1. Estructura y\\relevancia};
+  \node[stage, right=of s1] (s2) {2. Datos perdidos};
+  \node[stage, right=of s2] (s3) {3. Inconsistencias};
+  \node[stage, right=of s3] (s4) {4. Numéricas y\\atípicos};
+
+  \node[stage, below=0.65cm of s4] (s5) {5. Categóricas};
+  \node[stage, left=of s5] (s6) {6. Transformación\\y codificación};
+  \node[stagefinal, left=0.45cm of s6] (s7) {7. Validación, bitácora\\y exportación};
+
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  \draw[arrow] (s4) -- (s5);
+  \draw[arrow] (s5) -- (s6);
+  \draw[arrow] (s6) -- (s7);
+\end{tikzpicture}
+\caption{Flujo de los siete pasos usados para preparar la base de datos.}
+\label{fig:flujo_metodologia}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen de qué hicimos y con qué criterio en cada etapa.}
+\label{tab:resumen_metodologia}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{2.7cm} Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Paso} & \textbf{Etapa} & \textbf{Qué revisamos} & \textbf{Criterio aplicado} \\
+\midrule
+1 & Estructura y relevancia & Notas, tipos de entidad, panel país--año. & Quitar notas y agregados regionales; validar utilidad teórica. \\
+\rowcolor{RowStripe}
+2 & Datos perdidos & Nulos por variable/año, sesgo de faltantes, \texttt{describe()}. & Año 2021; no imputar respuesta; quitar variable $>20\%$ nulos; interpolar huecos intra-país. \\
+3 & Inconsistencias & 15 reglas (duplicados, rangos, texto, $\text{CO}_2$ vs.\ PIB). & Estandarizar nombres y sacar $\text{CO}_2 < 0.05$ con PIB $>3{,}000$. \\
+\rowcolor{RowStripe}
+4 & Numéricas y atípicos & Asimetría, RIC original vs.\ log y $z$ robusto (MAD). & Usar logaritmo para sesgos; sacar solo atípico extremo $|z|>3.5$. \\
+5 & Categóricas & Frecuencias, box-plots y prueba Kruskal-Wallis. & Confirmar diferencias de $\text{CO}_2$ por continente, ingreso y tipo. \\
+\rowcolor{RowStripe}
+6 & Transformación & Logaritmos, binaria, ordinal y \textit{one-hot}. & Normalizar continuas y no imponer orden falso a continentes. \\
+7 & Validación & 13 pruebas booleanas, cobertura, correlaciones y VIF. & Verificar base completa, consistente, representativa y sin colinealidad. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pasos y criterios en la toma de decisiones}
+
+\subsection{Paso 1: Estructura de la base y relevancia de variables}
+
+Primero borramos las \textbf{5 filas de notas} y separamos las 266 entidades. \textbf{49 eran agregados} (\textit{World}, \textit{European Union}, \textit{High income}, etc.), que eliminamos porque son promedios o sumas de los mismos países y duplicarían información en la regresión. Quedaron \textbf{217 economías} (\textbf{195 países soberanos} y \textbf{22 territorios dependientes} como Puerto Rico o Hong Kong), distribuidas en África (54), Asia (49), Europa (49), América (46) y Oceanía (19). Luego pasamos la tabla a un panel de $217 \times 11 = 2{,}387$ filas (economía $\times$ año) con una columna por indicador. Teóricamente los 8 indicadores son relevantes para el reto, así que todos pasan a revisión de calidad.
+
+\subsection{Paso 2: Revisión y corrección de datos perdidos}
+
+Para armar una base transversal (una fila por país) primero había que elegir el mejor año (Figuras~\ref{fig:nulos_anio} y~\ref{fig:completos_anio}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{01_nulos_variable_anio.png}
+  \caption{Porcentaje de economías sin dato por variable y año (217 economías, 2015--2025).}
+  \label{fig:nulos_anio}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{02_completos_por_anio.png}
+  \caption{Economías con datos completos por año (con y sin \texttt{energia\_pc}).}
+  \label{fig:completos_anio}
+\end{figure}
+
+\textbf{¿Por qué elegimos 2021?} 2025 viene casi vacío (100\% de nulos en los indicadores ambientales) y \texttt{renovable\_pct} deja de reportarse bien después de 2021 (67\% de nulos en 2022 y 100\% en 2023--2024). Así, \textbf{2021} es el año más reciente con buena cobertura (185 economías completas sin \texttt{energia\_pc}, contra 55 en 2022) y evita el bajón anormal de la pandemia de 2020. Guardamos 2015--2024 solo como respaldo para rellenar huecos del mismo país.
+
+Siguiendo a \citet{little2019statistical}, resolvimos los faltantes en cuatro pasos (A--D):
+\begin{itemize}
+  \item \textbf{A. Sin dato en la respuesta (\texttt{co2\_pc}):} 14 economías no tienen ningún valor entre 2015 y 2024 (micro-Estados europeos como Andorra o Mónaco, territorios como Curazao y países como Serbia, Montenegro o Sudán del Sur). \textbf{Las excluimos} ($217 \rightarrow 203$): nunca se inventa la variable que quieres predecir.
+  \item \textbf{B. Exclusión de \texttt{energia\_pc}:} A \textbf{58 de 203 economías (28.6\%)} les falta este indicador en todos los años. Además, no falta al azar: son países chicos (mediana de 284 mil habitantes vs.\ 11.9 millones) y de menores emisiones (0.89 vs.\ 3.40~t/hab). Quitarlos sesgaría la muestra y rellenarlos sería fabricar casi un tercio de la columna. Encima, su correlación log-log con el $\text{CO}_2$ es \textbf{$r = 0.921$}, o sea, repite casi la misma información y causaría multicolinealidad. \textbf{Quitamos la variable \texttt{energia\_pc}} y conservamos las demás 7.
+  \item \textbf{C. Interpolación intra-país (6 celdas):} Cuando faltaba 2021 pero había datos del mismo país en años cercanos (Tabla~\ref{tab:imputaciones}), rellenamos con el valor más cercano. Funciona bien porque estas series casi no cambian de un año a otro ($r$ de 0.88 a 1.00 entre 2015 y 2021).
+  \item \textbf{D. Predictores sin historia:} 13 economías no tenían ningún dato en 2015--2024 en algún predictor (Eritrea, Corea del Norte, Venezuela, Somalia, Hong Kong, Macao y 7 territorios/islas). Usar la mediana del continente distorsionaría casos como Hong Kong o Gibraltar, así que \textbf{las excluimos} ($203 \rightarrow 190$, \textbf{0 nulos}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Celdas recuperadas por interpolación temporal con datos del mismo país (Paso 2C).}
+\label{tab:imputaciones}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l l l r c l}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Variable} & \textbf{Valor imputado} & \textbf{Años con dato} & \textbf{Estado final} \\
+\midrule
+CUB & Cuba             & \texttt{pib\_pc}        & 9,605.28 & 2015--2020 & Incluido \\
+YEM & Yemen, Rep.      & \texttt{pib\_pc}        &   633.89 & 2015--2018 & Incluido \\
+\rowcolor{RowStripe}
+PYF & French Polynesia & \texttt{industria\_pct} &    10.65 & 2015--2020 & Incluido \\
+NCL & New Caledonia    & \texttt{industria\_pct} &    22.33 & 2015--2019 & Incluido \\
+\rowcolor{RowStripe}
+TUV & Tuvalu           & \texttt{industria\_pct} &     7.03 & 2015--2015 & Excluido en Paso 3 \\
+YEM & Yemen, Rep.      & \texttt{industria\_pct} &    25.44 & 2015--2018 & Incluido \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al comparar \texttt{describe()} antes y después de este paso, las medianas casi no se movieron (\texttt{co2\_pc}: $2.42 \rightarrow 2.50$; \texttt{renovable\_pct}: $20.3\% \rightarrow 21.5\%$; \texttt{bosque\_pct}: $32.6\% \rightarrow 32.9\%$), lo que confirma que no sesgamos los datos.
+
+\subsection{Paso 3: Detección y corrección de inconsistencias}
+
+Corrimos \textbf{15 reglas automáticas} de revisión. No hubo duplicados, ni negativos, ni porcentajes fuera de $[0, 100]$, ni diferencias entre los dos CSV. Solo detectamos dos cosas por corregir:
+\begin{enumerate}
+  \item \textbf{Nombres:} Estandarizamos \texttt{Naoero} $\rightarrow$ \texttt{Nauru} y \texttt{Puerto Rico (US)} $\rightarrow$ \texttt{Puerto Rico}.
+  \item \textbf{$\text{CO}_2$ imposible frente al ingreso:} \textbf{9 economías} reportan emisiones menores a $0.05\text{ t/hab}$ (incluso exactamente $0$ en Nauru y Tuvalu) pese a tener PIB per cápita arriba de $3{,}000\text{ US\$}$ (Figura~\ref{fig:inconsistencia_co2_pib} y Tabla~\ref{tab:co2_implausible}). Sus series vienen casi planas durante 10 años porque EDGAR no desagrega bien esas islas o territorios. Cinco ya habían salido en el Paso~2 y aquí sacamos las \textbf{4 restantes} (Islas Feroe, Islas Marshall, Micronesia y Tuvalu), bajando a \textbf{186 economías}.
+\end{enumerate}
+
+También revisamos valores en los extremos que \textbf{sí son reales y se quedaron}: 0\% de renovables en Bahréin, Brunéi, Islas Caimán y Qatar (petroleros/insulares) y 100\% de población urbana en Bahréin, Bermudas, Islas Caimán, Kuwait y Singapur (ciudades-Estado).
+
+\begin{table}[htbp]
+\centering
+\caption{Las 9 economías con $\text{CO}_2$ implausible ($<0.05\text{ t/hab}$ y PIB pc $>3{,}000\text{ US\$}$).}
+\label{tab:co2_implausible}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} Y l r r r c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Tipo} & \textbf{$\text{CO}_2$ 2021} & \textbf{Rango 15--24} & \textbf{PIB pc} & \textbf{Salida} \\
+\midrule
+FRO & Faroe Islands            & Territorio & 0.0394 & 0.0384--0.0412 & 69,421.70 & \textbf{Paso 3} \\
+MHL & Marshall Islands         & País       & 0.0024 & 0.0020--0.0027 &  6,315.31 & \textbf{Paso 3} \\
+FSM & Micronesia, Fed.\ Sts.   & País       & 0.0018 & 0.0018--0.0018 &  3,508.22 & \textbf{Paso 3} \\
+TUV & Tuvalu                   & País       & 0.0000 & 0.0000--0.0000 &  6,042.52 & \textbf{Paso 3} \\
+\rowcolor{RowStripe}
+ASM, GUM, MNP, NRU, VIR & 5 islas/territorios & 4 Terr.\ / 1 País & 0.000--0.002 & Constantes & 12,748--42,571 & Paso 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{03_inconsistencia_co2_pib.png}
+  \caption{Regla de consistencia: economías con $\text{CO}_2$ casi nulo pese a tener ingreso medio o alto.}
+  \label{fig:inconsistencia_co2_pib}
+\end{figure}
+
+\subsection{Paso 4: Variables numéricas y valores atípicos}
+
+Con la regla de Tukey (RIC; \citealp{tukey1977exploratory}) en escala original, \texttt{co2\_pc}, \texttt{pib\_pc} y \texttt{poblacion} muestran asimetrías enormes (5.28, 2.23 y 8.19) y marcarían entre 16 y 22 ``atípicos'' que en realidad son países legítimos (China, India, economías ricas o petroleras). El problema no son esos países, sino la escala: al aplicar \textbf{logaritmo natural} las tres quedan casi simétricas (asimetrías $-0.38$, $0.01$ y $-0.42$; Figuras~\ref{fig:orig_vs_log} y~\ref{fig:boxplots_num}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{04_original_vs_log.png}
+  \caption{Histogramas antes y después del logaritmo en \texttt{co2\_pc}, \texttt{pib\_pc} y \texttt{poblacion}.}
+  \label{fig:orig_vs_log}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{05_boxplots_numericas.png}
+  \caption{Diagramas de caja de las variables numéricas ($n = 186$).}
+  \label{fig:boxplots_num}
+\end{figure}
+
+Para detectar verdaderos atípicos sin borrar países petroleros reales, comparamos el $\text{CO}_2$ contra el esperado por su ingreso ($\ln(\texttt{co2\_pc}) = -6.306 + 0.802\,\ln(\texttt{pib\_pc})$) usando el puntaje $z$ robusto con MAD y umbral $|z| > 3.5$ \citep{iglewicz1993detect} (Figura~\ref{fig:atipicos_biv}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{06_atipicos_bivariados.png}
+  \caption{Detección de atípicos bivariados: $\ln(\texttt{co2\_pc})$ vs.\ $\ln(\texttt{pib\_pc})$ y puntaje $z$ robusto.}
+  \label{fig:atipicos_biv}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Sale Palau ($z = 4.46$):} Reporta \textbf{74.73~t/hab} (casi 60\% más que Qatar) con un PIB medio (13,267~US\$) y poca industria (11.7\%). Es un efecto de combustible de barcos y aviones dividido entre 18 mil habitantes, que jalaría la regresión. Al quitarlo ($186 \rightarrow \mathbf{185}$), el máximo baja a \textbf{47.28~t/hab} (Qatar), la asimetría baja de 5.28 a \textbf{3.30} y la mediana casi ni cambia ($2.55 \rightarrow 2.52$).
+  \item \textbf{Se quedan los casos reales:} Turkmenistán ($z=3.46$), Irán ($z=2.61$), RD del Congo ($z=-2.61$) y los 6 países con industria $>52.8\%$ (Libia, Brunéi, Timor-Leste, Qatar, Kuwait e Irak) sí reflejan su economía real.
+\end{itemize}
+
+\subsection{Paso 5: Variables categóricas}
+
+Trabajamos con tres variables categóricas: \texttt{continente}, \texttt{tipo\_entidad} (país o territorio) y \texttt{grupo\_ingreso} (discretización del PIB per cápita con umbrales del Banco Mundial FY2023: Bajo $\le 1{,}085$, Medio bajo hasta $4{,}255$, Medio alto hasta $13{,}205$ y Alto $>13{,}205\text{ US\$}$). Las Figuras~\ref{fig:frec_cat} y~\ref{fig:co2_cat} junto con la prueba de Kruskal-Wallis \citep{kruskal1952use} confirman diferencias claras:
+
+\begin{itemize}
+  \item \textbf{Continente} ($H = 75.28,\; p = 1.7\times 10^{-15}$): La mediana de Europa (5.44~t/hab) es \textbf{11 veces} la de África (0.49); Asia tiene la media más alta (7.38) por los países del Golfo. Es un buen control regional.
+  \item \textbf{Grupo de ingreso} ($H = 128.06,\; p = 1.4\times 10^{-27}$): El $\text{CO}_2$ sube escalonado ($0.18 \rightarrow 0.80 \rightarrow 2.86 \rightarrow 6.65\text{ t/hab}$). Como sale directo del PIB, en el modelo hay que usar \texttt{log\_pib\_pc} o \texttt{grupo\_ingreso}, no los dos juntos.
+  \item \textbf{Tipo de entidad} ($H = 3.97,\; p = 0.047$): Solo quedan 8 territorios (4.3\%); se guarda como indicador binario, con cautela por ser pocos casos.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{07_frecuencias_categoricas.png}
+  \caption{Frecuencias de continente, tipo de entidad y grupo de ingreso ($n = 185$).}
+  \label{fig:frec_cat}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{08_co2_por_categoria.png}
+  \caption{Emisiones de $\text{CO}_2$ per cápita por continente (izquierda) y grupo de ingreso (derecha).}
+  \label{fig:co2_cat}
+\end{figure}
+
+\subsection{Paso 6: Transformación y codificación}
+
+Para dejar los datos listos para regresión lineal aplicamos tres tipos de transformación:
+\begin{itemize}
+  \item \textbf{Logaritmos naturales:} \texttt{log\_co2\_pc} (asimetría $3.30 \rightarrow -0.45$), \texttt{log\_pib\_pc} ($2.22 \rightarrow 0.02$) y \texttt{log\_poblacion} ($8.17 \rightarrow -0.37$). Mejoran la simetría y permiten leer coeficientes como elasticidades o cambios porcentuales.
+  \item \textbf{Binaria y ordinal:} \texttt{es\_territorio} ($0/1$) y \texttt{grupo\_ingreso\_cod} ($0=\text{Bajo}$ a $3=\text{Alto}$).
+  \item \textbf{\textit{One-hot encoding} para continente:} 5 columnas $0/1$ (\texttt{cont\_África}, \texttt{cont\_América}, \texttt{cont\_Asia}, \texttt{cont\_Europa}, \texttt{cont\_Oceanía}) para no inventar un orden numérico entre continentes \citep{garcia2015data}. Al correr la regresión basta dejar fuera una como referencia.
+\end{itemize}
+
+Así quedan dos versiones sincronizadas: \texttt{Clima\ub limpio.csv} ($185 \times 17$, legible) y \texttt{Clima\ub final\ub codificado.csv} ($185 \times 18$, numérica salvo el código ISO).
+
+\section{Interpretación de los análisis exploratorios gráficos}
+
+\subsection{Distribuciones finales y normalidad}
+
+La Figura~\ref{fig:dist_finales} muestra las distribuciones finales y el Q--Q plot de \texttt{log\_co2\_pc}. Con el logaritmo, \texttt{log\_co2\_pc}, \texttt{log\_pib\_pc} y \texttt{log\_poblacion} toman forma de campana y la prueba de Shapiro-Wilk \citep{shapiro1965analysis} mejora muchísimo: pasa de $W = 0.682$ ($p = 1.8\times 10^{-18}$) a \textbf{$W = 0.978$} ($p = 0.0056$). La pequeña desviación que queda en la cola izquierda viene de países africanos con emisiones mínimas (RD del Congo 0.05, Rep.\ Centroafricana 0.06), pero en regresión lo que realmente importa será la normalidad de los residuales. Como referencia, México aparece en \textbf{3.55~t/hab} (PIB 10,314~US\$, 13\% renovables, 32\% industria, 78.9\% urbana), por encima de la mediana mundial (2.52~t/hab).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{09_distribuciones_finales.png}
+  \caption{Distribuciones de las 7 variables continuas finales y Q--Q plot de \texttt{log\_co2\_pc}.}
+  \label{fig:dist_finales}
+\end{figure}
+
+\subsection{Correlaciones, dispersión por continente y multicolinealidad}
+
+La Tabla~\ref{tab:corr_vif} y las Figuras~\ref{fig:matriz_corr} y~\ref{fig:disp_pred} confirman qué variables jalan más fuerte las emisiones:
+\begin{itemize}
+  \item \textbf{Las tres más fuertes:} \texttt{log\_pib\_pc} ($r = 0.85$), \texttt{renovable\_pct} ($r = -0.73$) y \texttt{urbana\_pct} ($r = 0.66$), todas con $p < 0.0001$ y con el signo esperado. Pearson y Spearman coinciden, señal de que no son efecto de atípicos.
+  \item \textbf{Efecto moderado y débiles:} \texttt{industria\_pct} suma una relación positiva moderada ($r = 0.25,\; p = 0.0006$). En cambio, \texttt{log\_poblacion} ($r = -0.10$) y \texttt{bosque\_pct} ($r = -0.06$) no son significativas solas; aun así se quedan en la base para probarlas formalmente en la Etapa~3.
+  \item \textbf{Por continente:} Todos siguen la misma pendiente log-PIB/log-$\text{CO}_2$. África se agrupa en bajo ingreso y alta participación renovable; Europa en ingresos altos con emisiones medias-altas; y Asia tiene la mayor dispersión por los exportadores de petróleo del Golfo.
+  \item \textbf{Sin multicolinealidad grave:} La correlación más alta entre predictores es PIB--urbanización ($r = 0.70$), pero \textbf{todos los VIF son menores a 2.63} (muy debajo de 5), así que los 6 pueden entrar juntos al modelo inicial.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Correlación con \texttt{log\_co2\_pc} y Factor de Inflación de la Varianza (VIF).}
+\label{tab:corr_vif}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{l r r r r Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Predictor} & \textbf{Pearson ($r$)} & \textbf{Spearman ($\rho$)} & \textbf{Valor $p$} & \textbf{VIF} & \textbf{Lectura rápida} \\
+\midrule
+\texttt{log\_pib\_pc}   &  \textbf{0.8450} &  0.8513 & $<0.0001$ & 2.63 & Muy fuerte y positiva \\
+\texttt{renovable\_pct} & \textbf{$-0.7301$} & $-0.6666$ & $<0.0001$ & 1.66 & Fuerte y negativa \\
+\texttt{urbana\_pct}    &  \textbf{0.6553} &  0.6604 & $<0.0001$ & 2.12 & Fuerte y positiva \\
+\texttt{industria\_pct} &  0.2514 &  0.2145 &  0.0006   & 1.15 & Moderada, positiva y significativa \\
+\texttt{log\_poblacion} & $-0.1039$ & $-0.0903$ &  0.1593   & 1.30 & Débil, no significativa sola \\
+\texttt{bosque\_pct}    & $-0.0615$ & $-0.0752$ &  0.4060   & 1.14 & Débil, no significativa sola \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{10_matriz_correlacion.png}
+  \caption{Matriz de correlación de Pearson entre las variables continuas finales.}
+  \label{fig:matriz_corr}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{11_dispersion_predictores.png}
+  \caption{Dispersión de cada predictor contra \texttt{log\_co2\_pc}, coloreado por continente.}
+  \label{fig:disp_pred}
+\end{figure}
+
+\subsection{¿Sirve 2021 como año representativo?}
+
+La Figura~\ref{fig:rep_anio} revisa la trayectoria 2015--2024: la mediana cae un poco en 2020 por la pandemia (2.41) y en 2021 ya vuelve a su rango habitual (2.52). Además, la correlación entre $\ln(\text{CO}_2\text{ 2021})$ y el promedio 2015--2019 es \textbf{$r = 0.9944$}. O sea, 2021 refleja muy bien la realidad estructural de cada país y los resultados \textbf{respaldan nuestra hipótesis}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{12_representatividad_anio.png}
+  \caption{Trayectoria del $\text{CO}_2$ 2015--2024 (izquierda) y 2021 contra promedio 2015--2019 (derecha).}
+  \label{fig:rep_anio}
+\end{figure}
+
+\section{Validación de la base final}
+
+Corrimos \textbf{13 pruebas automáticas} en Python y todas dieron \cmark\ \texttt{True}: 0 nulos en la base limpia y en la codificada, códigos únicos, sin agregados regionales, $\text{CO}_2 > 0$ sin casos implausibles, porcentajes dentro de $[0, 100]$, logaritmos finitos, los 5 continentes y 4 grupos de ingreso presentes, bitácora completa para las 217 economías y base codificada 100\% numérica. Apenas \textbf{5 de 1,295 celdas} (0.39\%) fueron imputadas.
+
+En \textbf{representatividad} (Tabla~\ref{tab:representatividad} y Figura~\ref{fig:representatividad}), conservamos \textbf{185 de 217 economías (85.3\%)} y \textbf{177 de 195 países soberanos (90.8\%)}, que suman el \textbf{98.61\% de la población mundial}. La mayor diferencia por continente es de solo $-2.81$~pp en Oceanía, donde se concentran las islas sin datos válidos. Las medianas y cuartiles antes vs.\ después se mantienen estables (Tabla~\ref{tab:antes_despues}), mientras desaparecen los extremos erróneos de $\text{CO}_2$ (de 0.00--74.73 a 0.05--47.28).
+
+\begin{table}[htbp]
+\centering
+\caption{Representatividad por continente y tipo frente a DataBank (217) y al Charter (202).}
+\label{tab:representatividad}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l r r r r r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Segmento} & \textbf{Charter} & \textbf{Orig.\ (217)} & \textbf{Final (185)} & \textbf{\% Orig.} & \textbf{\% Final} & \textbf{Dif.\ (pp)} & \textbf{\% Retenido} \\
+\midrule
+África   &  54 &  54 &  51 & 24.88 & 27.57 & $+2.68$ & 94.44\% \\
+Asia     &  49 &  49 &  45 & 22.58 & 24.32 & $+1.74$ & 91.84\% \\
+América  &  35 &  46 &  40 & 21.20 & 21.62 & $+0.42$ & 86.96\% \\
+Europa   &  50 &  49 &  38 & 22.58 & 20.54 & $-2.04$ & 77.55\% \\
+Oceanía  &  14 &  19 &  11 &  8.76 &  5.95 & $-2.81$ & 57.89\% \\
+\midrule
+Países / Territorios & 202 / --- & 195 / 22 & 177 / 8 & 89.9 / 10.1 & 95.7 / 4.3 & $\pm 5.81$ & 90.8\% / 36.4\% \\
+\textbf{Total economías} & \textbf{202} & \textbf{217} & \textbf{185} & \textbf{100.00} & \textbf{100.00} & \textbf{---} & \textbf{85.25\%} \\
+\bottomrule
+\multicolumn{8}{p{0.93\textwidth}}{\scriptsize Cobertura poblacional final en 2021: \textbf{98.61\%}. El Charter planeaba 202 países; DataBank trae 195 países soberanos y 22 territorios.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{13_representatividad_y_exclusiones.png}
+  \caption{Proporciones por continente antes vs.\ después (izquierda) y motivos de exclusión (derecha).}
+  \label{fig:representatividad}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparativa de estadísticos descriptivos: corte original 2021 vs.\ base final ($n = 185$).}
+\label{tab:antes_despues}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l r r r r | r r r r}
+\toprule
+\rowcolor{TableHeader}
+ & \multicolumn{4}{c|}{\textbf{Original 2021}} & \multicolumn{4}{c}{\textbf{Final limpia ($n=185$)}} \\
+\rowcolor{TableHeader}
+\textbf{Variable} & \textbf{$N$} & \textbf{Media} & \textbf{DE} & \textbf{Mediana} & \textbf{Media} & \textbf{DE} & \textbf{Mediana} & \textbf{Rango} \\
+\midrule
+\texttt{co2\_pc}        & 203 &     4.63 &     7.57 &     2.42 &     4.50 &     5.83 &     2.52 & 0.05 -- 47.28 \\
+\texttt{pib\_pc}        & 210 & 20,464.5 & 30,946.9 &  7,268.9 & 17,299.4 & 24,246.3 &  6,143.0 & 264 -- 134,966 \\
+\texttt{renovable\_pct} & 212 &    29.08 &    27.31 &    20.30 &    30.78 &    27.30 &    22.10 & 0.00 -- 96.30 \\
+\texttt{industria\_pct} & 200 &    25.44 &    12.18 &    23.82 &    26.29 &    11.91 &    24.45 & 2.76 -- 74.91 \\
+\texttt{urbana\_pct}    & 217 &    62.09 &    23.43 &    63.09 &    60.43 &    22.33 &    61.93 & 14.44 -- 100.0 \\
+\texttt{bosque\_pct}    & 214 &    32.67 &    24.50 &    32.58 &    32.57 &    23.70 &    32.35 & 0.00 -- 91.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resultados, archivos generados y conclusiones}
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen del filtrado de entidades de principio a fin.}
+\label{tab:embudo}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{Y r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Paso} & \textbf{Excluidas} & \textbf{Restantes} & \textbf{\% de 217} \\
+\midrule
+Archivo original tras quitar 5 filas de nota & --- & 266 & --- \\
+Paso 1: Sin agregados regionales o de ingreso & 49 & 217 & 100.00\% \\
+Paso 2A: Sin dato de \texttt{co2\_pc} (variable respuesta) & 14 & 203 & 93.55\% \\
+Paso 2D: Sin dato 2015--2024 en algún predictor & 13 & 190 & 87.56\% \\
+Paso 3: $\text{CO}_2$ implausible frente al PIB & 4 & 186 & 85.71\% \\
+Paso 4: Atípico extremo bivariado (Palau) & 1 & \textbf{185} & \textbf{85.25\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Entregables generados:} el cuaderno \texttt{Clima\ub Preparacion\ub BD.ipynb}, las 13 gráficas en \texttt{figuras\ub cap2\ub clima/} y tres archivos CSV: \texttt{Clima\_limpio.csv} ($185 \times 17$, legible), \texttt{Clima\_final\_codificado.csv} ($185 \times 18$, numérico listo para el modelo) y \texttt{Clima\_bitacora\_decisiones.csv} ($217 \times 6$, auditoría de cada economía).
+
+\textbf{Conclusiones clave y pasos siguientes (Capítulo 3):}
+\begin{enumerate}
+  \item \textbf{Base limpia y confiable:} Resolvimos los problemas de origen (notas, agregados, año 2025 vacío, falta de cobertura en \texttt{energia\_pc}, emisiones nulas en economías ricas y el atípico de Palau) con criterios claros y sin distorsionar las distribuciones.
+  \item \textbf{Meta del Charter cumplida:} Tenemos una base sin nulos, 13 de 13 pruebas aprobadas, 98.61\% de la población mundial cubierta y el 100\% de las 217 economías documentadas.
+  \item \textbf{Hipótesis respaldada:} El \textbf{PIB per cápita} ($r=0.85$), las \textbf{renovables} ($r=-0.73$) y la \textbf{urbanización} ($r=0.66$) son los factores con mayor peso aparente, seguidos de la \textbf{industria} ($r=0.25$), todos con $\text{VIF} < 2.7$.
+  \item \textbf{Para el modelo (Etapa 3):} Usar \texttt{log\_co2\_pc}, \texttt{log\_pib\_pc} y \texttt{log\_poblacion}; no mezclar PIB con \texttt{grupo\_ingreso\_cod}; omitir una columna de continente como referencia; probar si \texttt{bosque\_pct} y \texttt{log\_poblacion} aportan algo junto al resto; y revisar la influencia de Qatar, Turkmenistán e Irán en los residuales.
+  \item \textbf{Limitaciones:} Los resultados reflejan asociaciones de 2021 (no causalidad), se excluyeron sobre todo territorios pequeños sin datos válidos y no pudo usarse \texttt{energia\_pc}.
+\end{enumerate}
+
+% ==============================================================================
+% REFERENCIAS
+% ==============================================================================
+\clearpage
+\addcontentsline{toc}{chapter}{Referencias Bibliográficas}
+\renewcommand{\bibname}{Referencias Bibliográficas}
+\bibliographystyle{apalike}
+\bibliography{referencias_clima}
+
+% ==============================================================================
+% ANEXO COMPACTO (COLUMNAS + BITÁCORA)
+% ==============================================================================
+\appendix
+\chapter{Estructura Codificada y Bitácora de Exclusiones}
+\label{anexo:resumen}
+
+\textbf{Columnas de \texttt{Clima\_final\_codificado.csv} ($185 \times 18$, 0 nulos):} identificador (\texttt{codigo}); respuesta (\texttt{co2\_pc}, \texttt{log\_co2\_pc}); predictores continuos (\texttt{pib\_pc}, \texttt{renovable\_pct}, \texttt{industria\_pct}, \texttt{poblacion}, \texttt{urbana\_pct}, \texttt{bosque\_pct}); transformados (\texttt{log\_pib\_pc}, \texttt{log\_poblacion}); binaria/ordinal (\texttt{es\_territorio}, \texttt{grupo\_ingreso\_cod}); y \textit{one-hot} de continente (\texttt{cont\_África}, \texttt{cont\_América}, \texttt{cont\_Asia}, \texttt{cont\_Europa}, \texttt{cont\_Oceanía}).
+
+\textbf{Economías excluidas (32 de 217; las otras 185 entraron a la base final):}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{7.1cm}}
+\caption{Bitácora de las 32 economías excluidas (\texttt{Clima\_bitacora\_decisiones.csv}).}
+\label{tab:anexo_bitacora} \\
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Cont.} & \textbf{Motivo documentado} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Cont.} & \textbf{Motivo documentado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AND, CHI, CUW, IMN, LIE, MAF, MCO, MNE, PSE, SMR, SRB, SSD, SXM, XKX & 14 economías (9 países, 5 territorios) & 9 Eur., 3 Amér., 1 Asia, 1 Áfr. & Sin ningún dato de $\text{CO}_2$ per cápita (variable respuesta) en 2015--2024. \\
+\rowcolor{RowStripe}
+ERI, GIB, PRK, VGB & Eritrea, Gibraltar, Corea del Norte, I.\ Vírgenes Brit. & Áfr., Eur., Asia, Amér. & Sin dato en 2015--2024 en \texttt{pib\_pc} e \texttt{industria\_pct}. \\
+HKG, MAC & Hong Kong, Macao & Asia & Sin dato en 2015--2024 en \texttt{bosque\_pct}. \\
+\rowcolor{RowStripe}
+SOM, VEN & Somalia, Venezuela & Áfr., Amér. & Sin dato en 2015--2024 en \texttt{industria\_pct}. \\
+ASM, GUM, MNP, NRU, VIR & Samoa Am., Guam, Marianas N., Nauru, I.\ Vírgenes EE.\,UU. & 4 Oce., 1 Amér. & Sin dato en \texttt{industria\_pct} y $\text{CO}_2$ implausible ($<0.05$ con PIB $>3{,}000$). \\
+\rowcolor{RowStripe}
+FRO, MHL, FSM, TUV & Islas Feroe, I.\ Marshall, Micronesia, Tuvalu & 1 Eur., 3 Oce. & $\text{CO}_2$ implausible ($<0.05\text{ t/hab}$ con PIB pc $>3{,}000\text{ US\$}$). \\
+PLW & Palau & Oceanía & Atípico extremo de $\text{CO}_2$ respecto a su PIB ($z = 4.46 > 3.5$). \\
+\end{longtable}
+\endgroup
+
+\end{document}

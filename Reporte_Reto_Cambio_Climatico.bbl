@@ -1,0 +1,132 @@
+\begin{thebibliography}{}
+
+\bibitem[{Banco Mundial}, 2026]{worldbank_wdi2026}
+{Banco Mundial} (2026).
+\newblock World development indicators ({WDI}), {World Bank DataBank}.
+\newblock \url{https://databank.worldbank.org/home}.
+\newblock Actualizaci{\'o}n de base de datos: 11 de noviembre de 2026. Archivos
+  \texttt{ClimaData.csv} y \texttt{ClimaSeries - Metadata.csv}.
+
+\bibitem[Chapman et~al., 2000]{chapman2000crispdm}
+Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C.,
+  and Wirth, R. (2000).
+\newblock {CRISP-DM 1.0}: Step-by-step data mining guide.
+\newblock Technical report, SPSS Inc.
+
+\bibitem[Crippa et~al., 2024]{edgar2024}
+Crippa, M., Guizzardi, D., Pagani, F., Banja, M., Muntean, M., Schaaf, E.,
+  Monforti-Ferrario, F., Becker, W.~E., Quadrelli, R., Risquez~Martin, A.,
+  Taghavi-Moharamli, P., Grassi, G., Rossi, S., Melo, J., Oom, D., Branco, A.,
+  San-Miguel, J., Manca, G., Pisoni, E., Vignati, E., and Pekar, F. (2024).
+\newblock {EDGAR} ({Emissions Database for Global Atmospheric Research})
+  community {GHG} database.
+\newblock Joint Research Centre (JRC), European Commission.
+  \url{https://edgar.jrc.ec.europa.eu/dataset_ghg2024}.
+\newblock Fuente del indicador \texttt{EN.GHG.CO2.PC.CE.AR5} en World
+  Development Indicators.
+
+\bibitem[{Food and Agriculture Organization of the United Nations},
+  2025]{fao2025}
+{Food and Agriculture Organization of the United Nations} (2025).
+\newblock {FAOSTAT}: Land use statistics.
+\newblock \url{https://www.fao.org/faostat/en/\#data/RL}.
+\newblock Fuente del indicador \texttt{AG.LND.FRST.ZS} en World Development
+  Indicators.
+
+\bibitem[Garc{\'i}a et~al., 2015]{garcia2015data}
+Garc{\'i}a, S., Luengo, J., and Herrera, F. (2015).
+\newblock {\em Data Preprocessing in Data Mining}.
+\newblock Springer, Cham.
+
+\bibitem[Hunter, 2007]{hunter2007matplotlib}
+Hunter, J.~D. (2007).
+\newblock Matplotlib: A 2d graphics environment.
+\newblock {\em Computing in Science \& Engineering}, 9(3):90--95.
+
+\bibitem[Iglewicz and Hoaglin, 1993]{iglewicz1993detect}
+Iglewicz, B. and Hoaglin, D.~C. (1993).
+\newblock {\em How to Detect and Handle Outliers}, volume~16 of {\em The ASQC
+  Basic References in Quality Control: Statistical Techniques}.
+\newblock ASQC Quality Press, Milwaukee, WI.
+
+\bibitem[{International Energy Agency}, 2025]{iea2025}
+{International Energy Agency} (2025).
+\newblock {IEA} energy statistics data browser.
+\newblock
+  \url{https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser}.
+\newblock Fuente de los indicadores \texttt{EG.USE.PCAP.KG.OE} y
+  \texttt{EG.FEC.RNEW.ZS} en World Development Indicators.
+
+\bibitem[{IPCC}, 2023]{ipcc2023}
+{IPCC} (2023).
+\newblock Climate change 2023: Synthesis report. summary for policymakers.
+\newblock Technical report, Intergovernmental Panel on Climate Change, Geneva,
+  Switzerland.
+\newblock \url{https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/}.
+
+\bibitem[Kruskal and Wallis, 1952]{kruskal1952use}
+Kruskal, W.~H. and Wallis, W.~A. (1952).
+\newblock Use of ranks in one-criterion variance analysis.
+\newblock {\em Journal of the American Statistical Association},
+  47(260):583--621.
+
+\bibitem[Little and Rubin, 2019]{little2019statistical}
+Little, R. J.~A. and Rubin, D.~B. (2019).
+\newblock {\em Statistical Analysis with Missing Data}.
+\newblock John Wiley \& Sons, Hoboken, NJ, 3 edition.
+
+\bibitem[McKinney, 2022]{mckinney2022python}
+McKinney, W. (2022).
+\newblock {\em Python for Data Analysis: Data Wrangling with pandas, NumPy, and
+  Jupyter}.
+\newblock O'Reilly Media, Sebastopol, CA, 3 edition.
+
+\bibitem[{Naciones Unidas}, s f]{onu_climate}
+{Naciones Unidas} (s. f.).
+\newblock What is climate change? climate action.
+\newblock \url{https://www.un.org/en/climatechange/what-is-climate-change}.
+\newblock Consultado el 9 de noviembre de 2026.
+
+\bibitem[{Organizaci{\'o}n Meteorol{\'o}gica Mundial}, 2026]{omm2026}
+{Organizaci{\'o}n Meteorol{\'o}gica Mundial} (2026).
+\newblock {WMO} confirms 2025 was one of warmest years on record.
+\newblock
+  \url{https://wmo.int/media/news/wmo-confirms-2025-was-one-of-warmest-years-record}.
+\newblock Publicado el 14 de enero de 2026; consultado el 9 de noviembre de
+  2026.
+
+\bibitem[Shapiro and Wilk, 1965]{shapiro1965analysis}
+Shapiro, S.~S. and Wilk, M.~B. (1965).
+\newblock An analysis of variance test for normality (complete samples).
+\newblock {\em Biometrika}, 52(3--4):591--611.
+
+\bibitem[Tukey, 1977]{tukey1977exploratory}
+Tukey, J.~W. (1977).
+\newblock {\em Exploratory Data Analysis}.
+\newblock Addison-Wesley, Reading, MA.
+
+\bibitem[{United Nations Population Division}, 2024]{unpop2024}
+{United Nations Population Division} (2024).
+\newblock World population prospects and world urbanization prospects.
+\newblock \url{https://population.un.org/wpp/}.
+\newblock Fuente de los indicadores \texttt{SP.POP.TOTL} y
+  \texttt{SP.URB.TOTL.IN.ZS} en World Development Indicators.
+
+\bibitem[Virtanen et~al., 2020]{virtanen2020scipy}
+Virtanen, P., Gommers, R., Oliphant, T.~E., Haberland, M., Reddy, T.,
+  Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J.,
+  van~der Walt, S.~J., Brett, M., Wilson, J., Millman, K.~J., Mayorov, N.,
+  Nelson, A. R.~J., Jones, E., Kern, R., Larson, E., Carey, C.~J., Polat,
+  {\.I}., Feng, Y., Moore, E.~W., VanderPlas, J., Laxalde, D., Perktold, J.,
+  Cimrman, R., Henriksen, I., Quintero, E.~A., Harris, C.~R., Archibald, A.~M.,
+  Ribeiro, A.~H., Pedregosa, F., and van Mulbregt, P. (2020).
+\newblock {SciPy} 1.0: Fundamental algorithms for scientific computing in
+  {Python}.
+\newblock {\em Nature Methods}, 17(3):261--272.
+
+\bibitem[Waskom, 2021]{waskom2021seaborn}
+Waskom, M.~L. (2021).
+\newblock seaborn: statistical data visualization.
+\newblock {\em Journal of Open Source Software}, 6(60):3021.
+
+\end{thebibliography}
