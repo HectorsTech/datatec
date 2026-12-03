@@ -1,0 +1,31 @@
+Excelente trabajo, muchas felicidades!
+
+Código	Pts	Comentarios
+1.  (20 Pts) Establecer una metodología estructurada de la preparación de la base de datos que incluye pero no se limite a:	20	
+1.1 Revisión y corrección de datos perdidos		
+1.2 Análisis y visualización de datos para su parametrización y conocimiento		
+1.3 Detección y corrección de inconsistencias		
+1.4 Transformación de datos (codificación)		
+1.5 Tratamiento de variables numéricas y categóricas		
+1.6 Uso de estadística descriptiva para la limpieza y tratamiento de datos		
+1.7 Elaboración de gráficas para validar y mostrar los resultados obtenidos. 		
+2. (26 Pts) Validar la base de datos final:	23	
+2.1 Revisar que las variables de la base de datos sean potencialmente relevantes para el análisis estadístico		Las gráficas debe de ser auto explicativas, no usen las etiquetas de las variables en los títulos y en los ejes de las gráficas, usen algo que permita mejor comprensión.
+2.2 Revisar que los datos de las variables sean representativas, consistentes y completas para el análisis estadístico		
+Subtotal	43	
+Archivo DB	Pts	
+(8 Pts) Base de Datos limpia	8	
+Subtotal	8	
+Reporte	Pts	
+(3 Pts) Portada	3	
+(8 Pts) Ortografía y presentación	8	
+(25 Pts) Desarrollo	25	
+Capitulo 1 completo		
+Capitulo 2. Preparación de la BD 		
+2.1 Descripción de la metodología utilizada		
+2.2 Descripción de los pasos y criterios establecidos en la toma de decisiones		
+2.3 Interpretación de los análisis exploratorios gráficos 		
+2.4 Resultados		
+(10 Pts) Conclusión	10	
+Subtotal	46	
+Total

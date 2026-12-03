@@ -1,0 +1,36 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Flujo de los siete pasos usados para preparar la base de datos.}}{9}{figure.caption.23}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Porcentaje de economías sin dato por indicador y año (217 economías, 2015--2025).}}{10}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Economías con datos completos por año (con y sin el indicador de uso de energía per cápita).}}{11}{figure.caption.26}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Regla de consistencia: economías con $\text {CO}_2$ casi nulo pese a tener ingreso medio o alto.}}{12}{figure.caption.29}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Histogramas de las emisiones de $\text {CO}_2$ per cápita, el PIB per cápita y la población, antes y después del logaritmo.}}{13}{figure.caption.30}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Diagramas de caja de las variables numéricas ($n = 186$).}}{13}{figure.caption.31}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Detección de atípicos bivariados: emisiones frente al ingreso (escala logarítmica) y puntaje $z$ robusto.}}{14}{figure.caption.32}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Frecuencias de continente, tipo de entidad y grupo de ingreso ($n = 185$).}}{15}{figure.caption.33}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Emisiones de $\text {CO}_2$ per cápita por continente (izquierda) y grupo de ingreso (derecha).}}{15}{figure.caption.34}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Distribuciones de las 7 variables continuas finales y gráfica Q--Q del logaritmo de las emisiones.}}{16}{figure.caption.35}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Matriz de correlación de Pearson entre las variables continuas finales.}}{17}{figure.caption.37}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Dispersión de cada predictor contra el logaritmo de las emisiones de $\text {CO}_2$ per cápita, por continente.}}{18}{figure.caption.38}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Trayectoria del $\text {CO}_2$ 2015--2024 (izquierda) y 2021 contra promedio 2015--2019 (derecha).}}{18}{figure.caption.39}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces Proporciones por continente antes vs.\ después (izquierda) y motivos de exclusión (derecha).}}{19}{figure.caption.41}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Flujo de la metodología de modelado estadístico (Etapa 3).}}{21}{figure.caption.44}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Gráficas de residuos del modelo de referencia en escala original (M0).}}{23}{figure.caption.47}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Gráficas de residuos del modelo inicial M1 (probabilidad normal, vs.\ ajustes, histograma y vs.\ orden).}}{24}{figure.caption.50}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Residuos estandarizados de M1 contra cada predictor con suavizado LOWESS.}}{25}{figure.caption.51}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Matriz de correlación de Pearson (izquierda) y correlación simple vs.\ parcial con $\ln (\text {CO}_2\text { pc})$ en M1 (derecha).}}{26}{figure.caption.52}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Curvas de potencia de la prueba $t$ de un coeficiente según el tamaño del efecto y de la muestra.}}{27}{figure.caption.54}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Gráficas Q--Q normales de los residuos de M0, M1 y M3 con su estadístico de Anderson-Darling.}}{27}{figure.caption.56}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Gráficas de regresión parcial de las renovables en su forma original y modificada.}}{28}{figure.caption.58}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Gráficas de residuos del modelo optimizado M3.}}{30}{figure.caption.61}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Valores observados vs.\ ajustados por continente (izquierda) y diagnóstico de influencia de M3 (derecha).}}{31}{figure.caption.62}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Emisiones per cápita estimadas para México en cada escenario de decisión.}}{32}{figure.caption.65}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Emisiones per cápita estimadas para México según la participación renovable y el crecimiento del PIB per cápita.}}{33}{figure.caption.66}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {B.1}{\ignorespaces Diagrama jerárquico de la EDT (entre corchetes, la actividad del cronograma que lo produce).}}{39}{figure.caption.70}%
+\contentsline {figure}{\numberline {B.2}{\ignorespaces Diagrama de Gantt del proyecto (09/11 al 30/11/2026), coloreado por responsable.}}{40}{figure.caption.71}%
+\contentsline {figure}{\numberline {B.3}{\ignorespaces Red PERT (actividad, duración en días e intervalo de días desde el 09/11). Ruta crítica en azul marino.}}{40}{figure.caption.72}%
+\addvspace {10\p@ }

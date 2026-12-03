@@ -1,0 +1,2082 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = es_MX
+% !BIB program = bibtex
+% ==============================================================================
+% REPORTE TÉCNICO DEL RETO -- IN1002B: DESARROLLO DE PROYECTOS DE ANÁLISIS DE DATOS
+% Equipo 6 (Green Skills) -- Etapas 1 a 3
+% Compilar en TeXstudio con F5 (pdfLaTeX + BibTeX + pdfLaTeX x2)
+% ==============================================================================
+
+\documentclass[11pt,letterpaper,oneside]{report}
+
+% --- Codificación, idioma y tipografía ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-lcroman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Márgenes y espaciado compacto ---
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.0cm, right=2.0cm, headheight=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{parskip}
+\setlength{\parskip}{3pt}
+
+% --- Matemáticas y símbolos ---
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+
+% --- Tablas, gráficos y colores ---
+\usepackage{graphicx}
+\graphicspath{{figuras_cap2_clima/}{figuras_cap3_clima/}}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\setlist{nosep, leftmargin=1.4em}
+
+% --- Paleta institucional ---
+\definecolor{NavyPrimary}{HTML}{003366}
+\definecolor{BlueAccent}{HTML}{2B5B84}
+\definecolor{LightBg}{HTML}{F3F6FA}
+\definecolor{TableHeader}{HTML}{E6EEF6}
+\definecolor{RowStripe}{HTML}{F8FAFC}
+\definecolor{WarnBg}{HTML}{FFFBEB}
+\definecolor{WarnBorder}{HTML}{D97706}
+\definecolor{OkGreen}{HTML}{15803D}
+\definecolor{OkBg}{HTML}{ECFDF3}
+
+% --- Cajas y diagramas ---
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,shapes.geometric,arrows.meta,positioning,calc}
+
+% --- Encabezados, pies y títulos ---
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{gray}IN1002B -- Equipo 6 (Green Skills)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{NavyPrimary}}
+  {\normalsize\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {2pt}
+  {\Large}
+  [\vspace{2pt}\titlerule]
+\titlespacing*{\chapter}{0pt}{-24pt}{10pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{NavyPrimary}}
+  {\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{BlueAccent}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+\captionsetup{font=small, labelfont={bf,color=NavyPrimary}, justification=centering, skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{tocdepth}{1}
+
+% --- Bibliografía ---
+\usepackage[round,authoryear]{natbib}
+
+% --- Hipervínculos ---
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyPrimary,
+  citecolor=BlueAccent,
+  urlcolor=BlueAccent,
+  plainpages=false,
+  pdfpagelabels,
+  pdftitle={Reporte Técnico -- Modelo Predictivo sobre Cambio Climático y Huella de Carbono (Equipo 6)},
+  pdfauthor={Equipo 6 -- IN1002B}
+]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\cmark}{\textcolor{OkGreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red!70!black}{\ding{55}}}
+\newcommand{\ub}{\textunderscore\allowbreak}
+\newcommand{\co}{\text{CO}_2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% PORTADA
+% ------------------------------------------------------------------------------
+\pagenumbering{Alph}
+\begin{titlepage}
+  \singlespacing
+  \setlength{\parskip}{0pt}
+  \centering
+  \vspace*{0.2cm}
+
+  {\Large\bfseries\color{NavyPrimary}TECNOLÓGICO DE MONTERREY\par}
+  \vspace{0.12cm}
+  {\large\color{BlueAccent}Escuela de Ingeniería y Ciencias -- Campus Ciudad de México\par}
+  \vspace{0.08cm}
+  {\normalsize\color{gray}Ingeniería Industrial\par}
+
+  \vspace{0.35cm}
+  {\color{NavyPrimary}\rule{\textwidth}{1.5pt}}
+  \vspace{0.55cm}
+
+  {\large\bfseries\color{BlueAccent}IN1002B -- DESARROLLO DE PROYECTOS DE ANÁLISIS DE DATOS\par}
+  \vspace{0.4cm}
+
+  {\Huge\bfseries\color{NavyPrimary}Modelo Predictivo sobre Cambio Climático y Huella de Carbono\par}
+  \vspace{0.3cm}
+  {\large\color{black!75}Reporte Técnico del Reto (Green Skills)\\[2pt]
+   Capítulo 1: Project Charter \textperiodcentered{} Capítulo 2: Base de Datos \textperiodcentered{} Capítulo 3: Modelos Estadísticos\par}
+
+  \vspace{0.5cm}
+  {\color{NavyPrimary}\rule{0.6\textwidth}{0.8pt}}
+  \vspace{0.55cm}
+
+  \begin{tcolorbox}[
+    colback=LightBg, colframe=NavyPrimary, arc=3pt, boxrule=0.8pt,
+    width=0.94\textwidth, left=10pt, right=10pt, top=8pt, bottom=8pt
+  ]
+    \centering
+    \textbf{\color{NavyPrimary}Equipo 6 -- Grupo 310}\\[6pt]
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabularx}{\linewidth}{l l l Y}
+      Héctor Roberto Hernández Jiménez & A01669042 & \texttt{a01669042@tec.mx} & Líder del proyecto \\
+      Leonardo Beguerisse Sandoval     & A01826320 & \texttt{a01826320@tec.mx} & Investigación, gestión y calidad de datos \\
+      Edgar Zúñiga García              & A01663400 & \texttt{a01663400@tec.mx} & Validación, análisis estadístico e interpretación \\
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{0.55cm}
+
+  \small
+  \begin{tabular}{rl}
+    \textbf{\color{NavyPrimary}Profesores:}       & Paola Cristina Núñez Corona y Enrique González Núñez \\[3pt]
+    \textbf{\color{NavyPrimary}Datos:}            & World Bank DataBank -- WDI (\texttt{ClimaData.csv}, \texttt{ClimaSeries - Metadata.csv}) \\[3pt]
+    \textbf{\color{NavyPrimary}Archivos anexos:} & \texttt{Clima\ub Preparacion\ub BD.ipynb} (Cap.~2), \texttt{Clima\ub Modelos\ub Regresion.ipynb} (Cap.~3), \\
+                                                  & \texttt{Gantt\ub Equipo6\ub Green\ub Skills.xlsx} (Cap.~1) \\
+  \end{tabular}
+
+  \vfill
+  {\color{NavyPrimary}\rule{\textwidth}{0.8pt}}\\[6pt]
+  {\normalsize\textbf{Ciudad de México, 30 de noviembre de 2026}\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% RESUMEN E ÍNDICES
+% ------------------------------------------------------------------------------
+\pagenumbering{roman}
+
+\chapter*{Resumen Ejecutivo}
+\addcontentsline{toc}{chapter}{Resumen Ejecutivo}
+
+La pregunta del reto es \textbf{¿qué variables determinan el cambio climático y cuánto pesa cada una?} Para responderla, este reporte integra el \textit{Project Charter} corregido (Capítulo~1), la preparación de la base de datos mundial del Banco Mundial (Capítulo~2) y los modelos de regresión lineal múltiple que explican las emisiones de $\co$ per cápita de \textbf{185 economías en 2021} (Capítulo~3).
+
+El \textbf{modelo inicial} (M1), con las seis variables candidatas en la escala recomendada en el Capítulo~2, explica el 85.9\% de la variación del logaritmo del $\co$ per cápita ($F = 180.76$, $p < 0.001$), pero dos de sus variables ---población urbana y superficie forestal--- no son significativas ($p = 0.376$ y $p = 0.397$) y tienen una potencia menor a 0.15. Tras eliminar términos hacia atrás ($\alpha = 0.05$), modificar la variable de renovables a su forma de \textbf{elasticidad} ($\ln$ de la participación no renovable) y exigir que cada término resista errores robustos y la exclusión de observaciones influyentes, se obtuvo el \textbf{modelo optimizado} (M3):
+\[
+\widehat{\ln(\co\text{ pc})} = -8.457 + 0.621\,\ln(\text{PIB pc}) + 0.742\,\ln(100 - \text{Renovables}) + 0.0264\,\text{Industria}
+\]
+con $R^2_{\text{aj}} = 85.05\%$, $R^2_{\text{pred}} = 84.44\%$, tres predictores con $p < 10^{-13}$, $\text{VIF} \le 1.43$, potencia $\approx 1.00$ en cada término y residuales compatibles con normalidad (Anderson-Darling $p = 0.140$). Por peso relativo, el \textbf{PIB per cápita} explica 55.6 puntos del $R^2$, la \textbf{matriz energética} 23.9 y la \textbf{industria} 5.8.
+
+Los \textbf{escenarios de decisión} para México (3.55~t/hab; 452.7~Mt en 2021) indican que subir las renovables del 13\% al 35\% reduciría las emisiones per cápita en \textbf{19.4\%} ($-88$~Mt), y que con un crecimiento del PIB per cápita de 20\% bastaría elevar las renovables a \textbf{25.3\%} para mantener las emisiones constantes (desacoplamiento). La combinación de 35\% de renovables y tres puntos menos de industria intensiva lograría $-25.6\%$ ($-116$~Mt).
+
+{\small\setstretch{0.95}\tableofcontents}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% CAPÍTULO 1 -- PROJECT CHARTER (CORREGIDO)
+% ==============================================================================
+\chapter{Project Charter (Corregido)}
+\label{cap:cap1}
+
+Este capítulo integra el \textit{Project Charter} del proyecto en su versión \textbf{v2.0}, que atiende la retroalimentación de la Etapa~1. La Tabla~\ref{tab:cambios_charter} resume cada observación del profesor y cómo quedó resuelta.
+
+\begin{table}[htbp]
+\centering
+\caption{Observaciones de la retroalimentación y su atención en la versión 2.0.}
+\label{tab:cambios_charter}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Observación} & \textbf{Situación en la v1.0} & \textbf{Corrección en la v2.0} \\
+\midrule
+Consistencia con el cierre del 30/11/2026 & Actividades programadas en diciembre y hito H4 con fecha inexistente (33/11). & Todas las actividades, hitos y cortes de seguimiento terminan a más tardar el 30/11/2026 (Tablas~\ref{tab:hitos}, \ref{tab:cronograma} y~\ref{tab:seguimiento}). \\
+\rowcolor{RowStripe}
+Roles y responsables uniformes & Columnas genéricas (``Integrante 1'') y roles distintos entre matriz, cronograma y comunicación. & Cada integrante aparece con el mismo nombre y rol en todo el documento (Tabla~\ref{tab:equipo}); la matriz RACI y el cronograma tienen los mismos responsables. \\
+Herramienta de análisis & El alcance, los entregables, los recursos y las restricciones mencionaban un software estadístico distinto al usado. & Todo el proyecto se desarrolla en \textbf{Python} (Jupyter Notebook); Excel solo se usa para el cronograma (Gantt). \\
+\rowcolor{RowStripe}
+Plan de comunicación & Escenarios básicos y responsables genéricos. & Se añadieron cambios de alcance, ajustes metodológicos, cambios en la base y en el modelo y desviaciones del cronograma, cada uno con responsable nombrado (Tabla~\ref{tab:comunicacion}). \\
+Seguimiento y control & Solo avance programado; duración total y acumulada mezcladas. & Avance programado, real, desviación y acción correctiva por corte; se distinguen 22 días naturales (duración) y 25 días-actividad (esfuerzo). \\
+\rowcolor{RowStripe}
+Presentación y anexos & Instrucciones de plantilla, rúbrica y campos sin llenar; diagramas fuera del documento. & Se eliminaron los textos guía; EDT, PERT y Gantt se incluyen en el Anexo~\ref{anexo:gestion} con formato homogéneo y descripción, y se adjunta el Excel del cronograma. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\section{Datos generales}
+
+\begin{table}[htbp]
+\centering
+\caption{Datos generales del proyecto.}
+\label{tab:datos_generales}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{NavyPrimary}}p{4.3cm} Y}
+\toprule
+Nombre del proyecto & Modelo predictivo de regresión lineal múltiple sobre cambio climático (Green Skills) \\
+\rowcolor{RowStripe}
+Curso y grupo & Desarrollo de proyectos de análisis de datos (IN1002B) -- Grupo 310 \\
+Profesores (cliente) & Paola Cristina Núñez Corona y Enrique González Núñez \\
+\rowcolor{RowStripe}
+Campus / Equipo & Ciudad de México / Equipo 6 \\
+Líder del proyecto & Héctor Roberto Hernández Jiménez -- \texttt{a01669042@tec.mx} \\
+\rowcolor{RowStripe}
+Versión y fecha & v2.0 -- 25/11/2026 (sustituye a la v1.0 del 18/11/2026) \\
+Inicio y fin & 09/11/2026 -- 30/11/2026 (22 días naturales) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Integrantes del equipo y roles (nomenclatura usada en todo el documento).}
+\label{tab:equipo}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{l l c Y l}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Nombre} & \textbf{Matrícula} & \textbf{Siglas} & \textbf{Rol en el proyecto} & \textbf{Correo} \\
+\midrule
+Héctor Roberto Hernández Jiménez & A01669042 & LP & Líder del proyecto & \texttt{a01669042@tec.mx} \\
+\rowcolor{RowStripe}
+Leonardo Beguerisse Sandoval & A01826320 & RD & Responsable de investigación, gestión y calidad de datos & \texttt{a01826320@tec.mx} \\
+Edgar Zúñiga García & A01663400 & RV & Responsable de validación del modelo, análisis estadístico e interpretación de resultados & \texttt{a01663400@tec.mx} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Antecedentes y justificación}
+
+\textbf{Necesidad.} Empresas y gobiernos enfrentan presión regulatoria, reputacional y de mercados internacionales para reducir su huella de carbono, pero necesitan saber \textbf{qué variables la determinan y cuánto pesa cada una}. Un modelo de regresión lineal múltiple permite identificarlas, cuantificarlas y simular decisiones. La necesidad es urgente: 2025 fue $1.44 \pm 0.13\,^\circ\text{C}$ más cálido que el promedio de 1850--1900 y los últimos once años han sido los más cálidos registrados \citep{omm2026}; con las políticas actuales el calentamiento podría llegar a $2.8\,^\circ\text{C}$ a fin de siglo, y para limitarlo a $1.5\,^\circ\text{C}$ las emisiones deben reducirse a la mitad para 2030 \citep{onu_climate}.
+
+\textbf{Qué es el cambio climático y cómo se mide.} Es la variación a largo plazo de las temperaturas y patrones del clima. Puede tener causas naturales, pero desde el siglo XIX la actividad humana ---sobre todo la quema de combustibles fósiles, que emite gases de efecto invernadero como el dióxido de carbono y el metano--- es su principal motor \citep{onu_climate}. Se mide con (1) la anomalía de temperatura media global respecto a 1850--1900 ($1.1\,^\circ\text{C}$ en 2011--2020 según \citealp{ipcc2023}); (2) las emisiones de gases de efecto invernadero y de $\co$, totales y per cápita; y (3) la temperatura superficial del mar y el calor oceánico \citep{omm2026}.
+
+\textbf{Variable respuesta.} Emisiones de $\co$ per cápita excluyendo uso de suelo, cambio de uso de suelo y silvicultura (LULUCF), indicador \texttt{EN.GHG.CO2.PC.CE.AR5} en t $\co$e/hab \citep{edgar2024,worldbank_wdi2026}. Mide directamente la huella de carbono, permite comparar países de distinto tamaño y está disponible por país en DataBank.
+
+\textbf{Variables candidatas.} PIB per cápita (más actividad económica demanda más energía); uso de energía per cápita (la quema de fósiles es la principal fuente de emisiones); participación de energías renovables (sustituye fósiles); valor agregado industrial (sector intensivo en emisiones); población total y urbana (demanda de energía, transporte y edificios); y superficie forestal (la deforestación libera $\co$) \citep{onu_climate}. La selección final depende de la disponibilidad de datos (Capítulo~\ref{cap:cap2}) y de la significancia estadística (Capítulo~\ref{cap:cap3}).
+
+\textbf{Beneficios e impacto.} (1) Identificar y cuantificar las variables con mayor peso en la huella de carbono; (2) generar escenarios de decisión para reducirla; y (3) desarrollar competencias sustentables y analíticas útiles en empresas globales. El impacto es \textbf{económico} (criterio basado en datos para priorizar inversiones climáticas, más baratas que la inacción), \textbf{social} (reducir riesgos sobre salud, alimentos, vivienda y trabajo) y \textbf{ecológico} (orientar la reducción de gases de efecto invernadero); en los tres casos es indirecto, porque el proyecto es analítico.
+
+\begin{table}[htbp]
+\centering
+\caption{Partes interesadas.}
+\label{tab:interesados}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} Y c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Parte interesada} & \textbf{Rol o interés} & \textbf{Influencia} \\
+\midrule
+Profesores Paola Núñez y Enrique González (cliente) & Evalúan y validan los entregables de cada etapa. & Alta \\
+\rowcolor{RowStripe}
+Equipo 6 (LP, RD y RV) & Realiza la investigación, la base de datos, el modelo y el caso de empresa. & Alta \\
+Empresas y gobiernos & Usuarios potenciales del modelo como guía para reducir emisiones. & Baja \\
+\rowcolor{RowStripe}
+Banco Mundial (World Bank DataBank) & Proveedor de la fuente principal de datos, sin participación directa. & Baja \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Clasificación del proyecto}
+
+\textbf{Estratégico} (\cmark): es un proyecto de investigación y desarrollo cuyo producto, un modelo predictivo, apoya decisiones de largo plazo para reducir la huella de carbono, en línea con la meta de reducir emisiones a la mitad para 2030 y llegar a cero neto hacia 2050 \citep{onu_climate}. No es de \textit{cumplimiento} (no responde a un requisito legal ni a una emergencia) ni \textit{operativo} (no mejora la eficiencia de una operación existente).
+
+\section{Objetivos SMART}
+
+\begin{table}[htbp]
+\centering
+\caption{Objetivos SMART y su estado al cierre (30/11/2026).}
+\label{tab:smart}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.9cm} Y Y}
+\toprule
+\rowcolor{TableHeader}
+ & \textbf{Objetivo 1 (general) -- Modelo} & \textbf{Objetivo 2 -- Base de datos} \\
+\midrule
+Enunciado & Desarrollar en Python un modelo de regresión lineal múltiple que explique las emisiones de $\co$ per cápita de los países de la base del reto con variables de World Bank DataBank, con todas las variables del modelo final significativas ($p < 0.05$) y su $R^2$ ajustado reportado, a más tardar el 30/11/2026, para guiar a empresas y gobiernos en la reducción de su huella de carbono. & Construir la base de datos por país con las variables seleccionadas de DataBank para los cinco continentes, con el tratamiento de datos faltantes documentado para el 100\% de las economías, a más tardar el 23/11/2026, para alimentar el modelo de regresión. \\
+\rowcolor{RowStripe}
+Específico & RLM sobre $\co$ per cápita con datos de DataBank, dirigido a empresas y gobiernos. & Base por país con indicadores de DataBank para los cinco continentes. \\
+Medible & Variables del modelo final con $p < 0.05$; $R^2_{\text{aj}}$ reportado; residuales y normalidad analizados. & Cada economía con datos completos o con decisión documentada de exclusión o imputación. \\
+\rowcolor{RowStripe}
+Alcanzable & El reto define la fuente (DataBank), el método (RLM) y el software (Python); se construye por etapas. & DataBank exporta CSV y la preparación se programa en Python. \\
+Relevante & Responde la necesidad de saber qué variables determinan la huella y cuánto pesan. & Es el insumo directo del modelo y de la variable respuesta. \\
+\rowcolor{RowStripe}
+Tiempo & Etapa 3: 30/11/2026 (hito H3 el 27/11/2026). & Etapa 2: 23/11/2026. \\
+\textbf{Estado} & \cmark\ \textbf{Cumplido:} modelo final con 3 de 3 términos $p < 0.001$ y $R^2_{\text{aj}} = 85.05\%$ (Capítulo~\ref{cap:cap3}). & \cmark\ \textbf{Cumplido:} 217 de 217 economías documentadas; 185 en la base final (Capítulo~\ref{cap:cap2}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Alcance del proyecto}
+
+\textbf{Proceso:} abarca las cuatro etapas del reto: (1) investigación del cambio climático y \textit{Project Charter}; (2) base de datos mundial; (3) modelo de regresión lineal múltiple en Python con escenarios de decisión; y (4) caso de una empresa líder en reducción de huella de carbono. Termina con la entrega del reporte técnico y los archivos del proyecto. \textbf{Temporalidad:} del 09/11/2026 al 30/11/2026 (22 días naturales, poco más de tres semanas). \textbf{Calidad:} se especifica por entregable en la Tabla~\ref{tab:entregables}.
+
+\begin{table}[htbp]
+\centering
+\caption{Productos finales y especificaciones de calidad.}
+\label{tab:entregables}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.9cm} Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{\#} & \textbf{Entregable} & \textbf{Tipo de documento} & \textbf{Criterio de aceptación} \\
+\midrule
+E1 & Project Charter e investigación del cambio climático (Cap.~1, corregido) & Capítulo del reporte técnico & Explica el problema, justifica la respuesta y las variables con fuentes citadas, e incluye el Charter completo y consistente con el reto. \\
+\rowcolor{RowStripe}
+E2 & Base de datos mundial y su preparación (Cap.~2, corregido) & Notebook de Python (\texttt{.ipynb}) y capítulo & Países, periodo, fuentes y unidades; diccionario de variables; registro de faltantes, duplicados e inconsistencias. \\
+E3 & Modelos estadísticos de datos (Cap.~3) & Notebook de Python (\texttt{.ipynb}) y capítulo & Modelo inicial, evaluación, ajustes justificados y modelo final, con diagnósticos, interpretación y limitaciones, y correspondencia entre notebook y reporte. \\
+\rowcolor{RowStripe}
+E4 & Caso de empresa líder en reducción de huella de carbono & Documento & Prácticas sustentables de una empresa con fuentes y su aplicabilidad en otras organizaciones, vinculadas con los resultados del modelo. \\
+E5 & Reporte técnico completo & Un solo archivo PDF & Portada, índice, Capítulos 1--3, conclusiones, lecciones individuales, referencias y anexos, coherentes con los archivos de soporte. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Sí incluye:} investigación del cambio climático con fuentes confiables; base por país de DataBank preparada en Python; modelo de regresión lineal múltiple en Python (modelo inicial, residuales, correlación, potencia, normalidad y optimización); escenarios de decisión para reducir la huella de carbono; caso de una empresa líder; reporte técnico y archivos del proyecto. \textbf{No incluye:} aplicar acciones de reducción en empresas o gobiernos, levantar datos primarios, modelos distintos a la regresión lineal múltiple ni pronosticar la temperatura global.
+
+\textbf{Limitaciones.} \textbf{L1)} DataBank tiene huecos y años distintos entre países e indicadores; obliga a decidir cómo tratar los faltantes y reduce el número de países (de 217 a 185). \textbf{L2)} La respuesta solo incluye $\co$ sin uso de suelo y sus estimaciones tienen un margen de error de 4\% a 35\% \citep{edgar2024}; los resultados describen asociaciones entre países, no causalidad. \textbf{L3)} El proyecto debe terminar dentro del periodo del curso, lo que limita el número de variables e iteraciones de mejora.
+
+\begin{table}[htbp]
+\centering
+\caption{Metas intermedias (hitos).}
+\label{tab:hitos}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{c Y c Y c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{\#} & \textbf{Hito} & \textbf{Fecha} & \textbf{Evidencia} & \textbf{Estado} \\
+\midrule
+H1 & Entrega del Project Charter (Etapa 1) & 18/11/2026 & Charter entregado y evaluado con la rúbrica de la Etapa 1. & \cmark \\
+\rowcolor{RowStripe}
+H2 & Base de datos preparada (Etapa 2) & 23/11/2026 & Notebook de preparación, base limpia y Capítulo 2. & \cmark \\
+H3 & Modelo de regresión optimizado e interpretado (Etapa 3) & 27/11/2026 & Notebook de modelos con residuales, correlación, potencia y normalidad analizados. & \cmark \\
+\rowcolor{RowStripe}
+H4 & Caso de empresa y reporte técnico final (Etapa 4) & 30/11/2026 & Reporte técnico completo en un solo PDF y archivos del proyecto. & \cmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Factores de éxito y métricas}
+
+\begin{table}[htbp]
+\centering
+\caption{Métricas de éxito con meta numérica y resultado al cierre.}
+\label{tab:metricas}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm} Y >{\raggedright\arraybackslash}p{2.8cm} Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Factor} & \textbf{Indicador} & \textbf{Meta} & \textbf{Cómo se mide} & \textbf{Resultado} \\
+\midrule
+Tiempo & Entregas a tiempo por etapa & 4 de 4 & Fecha real vs.\ programada & 4 de 4. \\
+\rowcolor{RowStripe}
+Costo & Gasto monetario & \$0 MXN & Registro de gastos y horas & \$0 MXN. \\
+Calidad & Variables del modelo final con $p < 0.05$ y residuales revisados & 100\% & Salida de Python ($p$, $R^2_{\text{aj}}$ y residuales) & 100\% (3 de 3), Anderson-Darling $p = 0.140$. \\
+\rowcolor{RowStripe}
+Desempeño & Escenarios de decisión con el modelo optimizado & Mínimo 2 & Escenarios del Capítulo 3 & 8 escenarios (Sección~\ref{sec:escenarios}). \\
+Satisfacción & Criterios de la rúbrica en nivel ``Excelente'' & 100\% & Calificación del profesor & Etapa 2: 97 de 100; observaciones de las Etapas 1 y 2 atendidas en este reporte. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Estructura desglosada del trabajo (EDT)}
+
+La EDT descompone el producto final en cinco entregables de nivel 1 ---las cuatro etapas del reto y el cierre--- y trece paquetes de trabajo (Tabla~\ref{tab:edt}). Su diagrama jerárquico está en el Anexo~\ref{anexo:gestion} (Figura~\ref{fig:edt}).
+
+\begin{table}[htbp]
+\centering
+\caption{EDT del proyecto.}
+\label{tab:edt}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{7.6cm} Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Código} & \textbf{Elemento} & \textbf{Entregable} \\
+\midrule
+\textbf{0} & \textbf{Green Skills: modelo predictivo de cambio climático} & Modelo RLM en Python, reporte técnico y archivos \\
+\rowcolor{RowStripe}
+\textbf{1} & \textbf{Investigación del cambio climático (Etapa 1)} & Project Charter e investigación documentada \\
+1.1 & Investigar qué es el cambio climático y cómo se mide & Antecedentes con fuentes confiables \\
+1.2 & Identificar variables candidatas y variable respuesta & Lista de variables y respuesta propuesta \\
+1.3 & Planear el proyecto (objetivos, alcance, EDT, matriz, cronograma, riesgos) & Project Charter completo \\
+\rowcolor{RowStripe}
+\textbf{2} & \textbf{Base de datos mundial (Etapa 2)} & Base por país \\
+2.1 & Descargar variables por país de World Bank DataBank & Archivos CSV originales \\
+2.2 & Preparar y documentar la base (faltantes, estructura, visualización) & Notebook de preparación y Capítulo 2 \\
+\rowcolor{RowStripe}
+\textbf{3} & \textbf{Modelo de predicción (Etapa 3)} & Modelos estadísticos de datos \\
+3.1 & Definir metodología, variables y tipo de regresión & Metodología del análisis \\
+3.2 & Generar e interpretar el modelo inicial en Python & Modelo inicial con significancia y potencia \\
+3.3 & Analizar residuales, correlación y normalidad & Análisis numéricos y gráficos \\
+3.4 & Optimizar el modelo y generar escenarios de decisión & Modelo optimizado y Capítulo 3 \\
+\rowcolor{RowStripe}
+\textbf{4} & \textbf{Caso de empresa (Etapa 4)} & Empresa líder en reducción de huella \\
+4.1 & Elegir la empresa y recopilar información & Empresa seleccionada y fuentes \\
+4.2 & Describir su modelo de acción y por qué otras empresas pueden guiarse de él & Caso de empresa \\
+\rowcolor{RowStripe}
+\textbf{5} & \textbf{Cierre del reporte técnico} & Reporte técnico completo \\
+5.1 & Redactar conclusiones finales y lecciones aprendidas individuales & Conclusiones y lecciones \\
+5.2 & Integrar portada, tabla de contenidos, referencias y anexos & Reporte técnico final (PDF) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Matriz de responsabilidades}
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz RACI (R = responsable, A = aprueba, C = consultado, I = informado).}
+\label{tab:raci}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{Y c c c c c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Actividad (EDT)} & \textbf{Héctor (LP)} & \textbf{Leonardo (RD)} & \textbf{Edgar (RV)} & \textbf{Prof.\ Paola} & \textbf{Prof.\ Enrique} \\
+\midrule
+A. Investigar qué es el cambio climático y cómo se mide (1.1) & C & \textbf{R} & I & I & I \\
+\rowcolor{RowStripe}
+B. Identificar variables candidatas y variable respuesta (1.2) & C & \textbf{R} & C & I & I \\
+C. Redactar objetivos, alcance y EDT del Charter (1.3) & \textbf{R} & C & I & I & I \\
+\rowcolor{RowStripe}
+D. Elaborar matriz, cronograma, riesgos y comunicación (1.3) & \textbf{R} & C & C & I & I \\
+E. Integrar y entregar el Project Charter (1.3) & \textbf{R} & C & C & A & A \\
+\rowcolor{RowStripe}
+F. Descargar las variables por país de DataBank (2.1) & I & \textbf{R} & C & I & I \\
+G. Preparar y limpiar la base en Python (2.2) & I & \textbf{R} & C & I & I \\
+\rowcolor{RowStripe}
+H. Visualizar, validar y documentar la base; Capítulo 2 (2.2) & C & C & \textbf{R} & A & A \\
+I. Definir metodología y tipo de regresión (3.1) & \textbf{R} & C & C & I & I \\
+\rowcolor{RowStripe}
+J. Generar e interpretar el modelo inicial en Python (3.2) & I & C & \textbf{R} & I & I \\
+K. Analizar residuales, correlación, potencia y normalidad (3.3) & I & C & \textbf{R} & I & I \\
+\rowcolor{RowStripe}
+L. Optimizar el modelo y generar escenarios; Capítulo 3 (3.4) & C & C & \textbf{R} & A & A \\
+M. Elaborar el caso de empresa líder (4.1 y 4.2) & C & \textbf{R} & C & A & A \\
+\rowcolor{RowStripe}
+N. Conclusiones, lecciones, referencias y anexos; integrar el reporte (5.1 y 5.2) & \textbf{R} & C & C & A & A \\
+\midrule
+\textbf{Total de actividades como R} & \textbf{5} & \textbf{5} & \textbf{4} & \textbf{0} & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cronograma y plan de trabajo}
+
+El cronograma (Tabla~\ref{tab:cronograma}) es la línea base v2.0 y coincide con el archivo \texttt{Gantt\ub Equipo6\ub Green\ub Skills.xlsx}. Cada actividad tiene el mismo responsable que en la matriz RACI. Se distinguen dos medidas: la \textbf{duración total del proyecto} es de \textbf{22 días naturales} (09/11 al 30/11, ruta crítica), mientras que el \textbf{esfuerzo acumulado} es de \textbf{25 días-actividad} (suma de las duraciones, incluida la actividad B, que corre en paralelo); el segundo es el que se usa para medir el avance. El diagrama de Gantt y la red PERT están en el Anexo~\ref{anexo:gestion}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cronograma del proyecto, línea base v2.0 (fechas de 2026).}
+\label{tab:cronograma}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{c Y l c c c c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{ID} & \textbf{Actividad (EDT)} & \textbf{Responsable} & \textbf{Predecesora} & \textbf{Días} & \textbf{Inicio} & \textbf{Entrega} \\
+\midrule
+A & Investigar qué es el cambio climático y cómo se mide (1.1) & Leonardo (RD) & -- & 3 & 09/11 & 11/11 \\
+\rowcolor{RowStripe}
+B & Identificar variables candidatas y variable respuesta (1.2) & Leonardo (RD) & A & 3 & 12/11 & 14/11 \\
+C & Redactar objetivos, alcance y EDT del Charter (1.3) & Héctor (LP) & A & 3 & 12/11 & 14/11 \\
+\rowcolor{RowStripe}
+D & Elaborar matriz, cronograma, riesgos y comunicación (1.3) & Héctor (LP) & C & 3 & 15/11 & 17/11 \\
+E & Integrar y entregar el Project Charter (1.3) -- H1 & Héctor (LP) & B, D & 1 & 18/11 & 18/11 \\
+\rowcolor{RowStripe}
+F & Descargar las variables por país de DataBank (2.1) & Leonardo (RD) & E & 2 & 19/11 & 20/11 \\
+G & Preparar y limpiar la base en Python (2.2) & Leonardo (RD) & F & 2 & 21/11 & 22/11 \\
+\rowcolor{RowStripe}
+H & Visualizar, validar y documentar la base; Cap.~2 (2.2) -- H2 & Edgar (RV) & G & 1 & 23/11 & 23/11 \\
+I & Definir metodología y tipo de regresión (3.1) & Héctor (LP) & H & 1 & 24/11 & 24/11 \\
+\rowcolor{RowStripe}
+J & Generar e interpretar el modelo inicial en Python (3.2) & Edgar (RV) & I & 1 & 25/11 & 25/11 \\
+K & Analizar residuales, correlación, potencia y normalidad (3.3) & Edgar (RV) & J & 1 & 26/11 & 26/11 \\
+\rowcolor{RowStripe}
+L & Optimizar el modelo y generar escenarios; Cap.~3 (3.4) -- H3 & Edgar (RV) & K & 1 & 27/11 & 27/11 \\
+M & Elaborar el caso de empresa líder (4.1 y 4.2) & Leonardo (RD) & L & 2 & 28/11 & 29/11 \\
+\rowcolor{RowStripe}
+N & Conclusiones, lecciones, referencias y anexos; integrar el reporte (5.1 y 5.2) -- H4 & Héctor (LP) & M & 1 & 30/11 & 30/11 \\
+\midrule
+\multicolumn{7}{p{0.96\textwidth}}{\textbf{Duración total del proyecto:} 22 días naturales. \textbf{Esfuerzo acumulado:} 25 días-actividad. \textbf{Ruta crítica:} A--C--D--E--F--G--H--I--J--K--L--M--N; la actividad B tiene 3 días de holgura.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Recursos y presupuesto}
+
+\begin{table}[htbp]
+\centering
+\caption{Recursos y presupuesto.}
+\label{tab:recursos}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} l Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Recurso} & \textbf{Tipo} & \textbf{Cantidad} & \textbf{Costo (MXN)} \\
+\midrule
+Equipo del proyecto (LP, RD y RV) & Humano & 25 días-actividad en 22 días naturales & Sin costo monetario; esfuerzo en horas \\
+\rowcolor{RowStripe}
+Python y Jupyter Notebook (pandas, statsmodels, scipy, matplotlib, seaborn) & Software & Etapas 2 y 3 & \$0 (software libre) \\
+Microsoft Excel & Software & Cronograma y diagrama de Gantt & \$0 (licencia institucional del Tec de Monterrey) \\
+\rowcolor{RowStripe}
+World Bank DataBank & Datos & 217 economías, 8 indicadores, 2015--2025 & \$0 (datos abiertos) \\
+\midrule
+\textbf{Total} & & & \textbf{\$0 MXN} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Riesgos, supuestos y restricciones}
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de riesgos y su estado al cierre.}
+\label{tab:riesgos}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} c c Y >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Acción preventiva o plan B} & \textbf{Responsable} & \textbf{Estado} \\
+\midrule
+Datos incompletos o inconsistentes en DataBank & Alta & Alto & Revisar la disponibilidad de cada indicador antes de descargar, documentar exclusiones e imputaciones y elegir indicadores alternativos. & Leonardo (RD) & Materializado y controlado (Cap.~2). \\
+\rowcolor{RowStripe}
+Variables muy correlacionadas (multicolinealidad) & Media & Alto & Revisar correlaciones y VIF antes de ajustar; retirar o combinar variables. & Edgar (RV) & Controlado: VIF máximo de 1.43. \\
+Residuales que no cumplen normalidad & Media & Medio & Transformar o modificar variables, usar errores robustos y documentar el análisis. & Edgar (RV) & Controlado: Anderson-Darling $p = 0.140$. \\
+\rowcolor{RowStripe}
+Un integrante no entrega a tiempo & Media & Medio & Revisión de avance en cada corte y respaldo asignado en la matriz. & Héctor (LP) & Sin incidencias. \\
+Cambios de alcance o de instrucciones del curso & Baja & Alto & Acordar el cambio con el profesor y emitir una nueva versión del Charter. & Héctor (LP) & Ocurrió una vez: v2.0 (25/11). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Supuestos:} World Bank DataBank está disponible y tiene los indicadores elegidos; el equipo tiene acceso a Python y Excel; las instrucciones de cada etapa se reciben a tiempo. \textbf{Restricciones:} las entregas siguen el calendario del profesor con cierre el 30/11/2026; el modelo se limita a regresión lineal múltiple desarrollada en Python; el caso de empresa corresponde a una sola empresa elegida por el equipo.
+
+\section{Plan de comunicación}
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de comunicación.}
+\label{tab:comunicacion}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.6cm} Y >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Información} & \textbf{Dirigida a} & \textbf{Frecuencia} & \textbf{Medio} & \textbf{Responsable} \\
+\midrule
+Agenda de reunión & Equipo & Al menos 2 días antes de cada reunión & Correo institucional & Leonardo (RD) \\
+\rowcolor{RowStripe}
+Minuta y acuerdos & Equipo & Dentro de las 24 h posteriores a cada reunión & Correo institucional & Edgar (RV) \\
+Reporte de avance & Profesores & En cada fecha de corte (15, 18, 23, 27 y 30/11) & Correo institucional & Héctor (LP) \\
+\rowcolor{RowStripe}
+Reporte de problemas & Líder; profesores si afecta un hito & En cuanto se detecta & WhatsApp y correo & Quien lo detecta, con aviso a Héctor (LP) \\
+Cambios de alcance & Equipo y profesores & Antes de aplicarse; requieren aprobación del profesor & Correo y nueva versión del Charter & Héctor (LP) \\
+\rowcolor{RowStripe}
+Cambios en la base de datos (exclusiones, imputaciones, indicadores reemplazados) & Equipo & Cada vez que ocurren y antes de usar la base en el modelo & Correo y registro en el notebook y la bitácora & Leonardo (RD) \\
+Ajustes metodológicos y cambios en el modelo (respuesta, variables, transformaciones, modelo final) & Equipo; profesores si cambia el alcance & Al decidirse, con su motivo y efecto en $R^2_{\text{aj}}$ y valores $p$ & Correo y notebook actualizado & Edgar (RV) \\
+\rowcolor{RowStripe}
+Desviaciones del cronograma (más de 1 día o que afecten un hito) & Equipo; profesores si afecta un hito & Dentro de las 24 h posteriores a la detección & Correo y reunión & Héctor (LP) \\
+Retroalimentación del profesor & Equipo & Al recibirla, con plan de atención en 48 h & Correo institucional & Héctor (LP) \\
+\rowcolor{RowStripe}
+Entrega de hitos (H1 a H4) & Equipo y profesores & 18/11, 23/11, 27/11 y 30/11 & Canvas y correo de confirmación & Héctor (LP) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Calendario de reuniones de seguimiento.}
+\label{tab:reuniones}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{l l Y l l}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Fecha y hora} & \textbf{Tipo} & \textbf{Objetivo} & \textbf{Lugar} & \textbf{Secretario / facilitador} \\
+\midrule
+02/11 -- 18:00 & Información & Asignar actividades y acordar el medio para dudas y cambios. & Salón de clases & Edgar (RV) / Leonardo (RD) \\
+\rowcolor{RowStripe}
+17/11 -- 21:00 & Toma de decisiones & Revisar que el Charter esté completo y reasignar pendientes. & WhatsApp & Edgar (RV) / Leonardo (RD) \\
+22/11 -- 21:00 & Solución de problemas & Revisar la base de datos antes del hito H2. & WhatsApp & Edgar (RV) / Leonardo (RD) \\
+\rowcolor{RowStripe}
+25/11 -- 21:00 & Toma de decisiones & Atender la retroalimentación del Charter y aprobar la línea base v2.0. & WhatsApp & Edgar (RV) / Leonardo (RD) \\
+29/11 -- 21:00 & Información & Revisar la coherencia entre archivos y reporte antes del cierre. & WhatsApp & Edgar (RV) / Leonardo (RD) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Seguimiento y control}
+
+\textbf{Línea base:} cronograma v2.0 (09/11 al 30/11/2026) con 14 actividades que suman 25 días-actividad. \textbf{Método:} regla 0/100 por actividad; el avance programado en una fecha de corte es
+\[
+\%\text{ programado} = \frac{\sum \text{días-actividad con entrega programada} \le \text{fecha de corte}}{25} \times 100,
+\]
+y el avance real usa la misma fórmula, pero solo con las actividades efectivamente concluidas y entregadas. La desviación es la diferencia entre ambos (Tabla~\ref{tab:seguimiento}).
+
+\begin{table}[htbp]
+\centering
+\caption{Avance programado, real, desviación y acciones correctivas por fecha de corte.}
+\label{tab:seguimiento}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{2.3cm} c c Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Corte} & \textbf{\% programado} & \textbf{\% real} & \textbf{Desviación} & \textbf{Acción correctiva implementada} \\
+\midrule
+15/11 & 36\% (A--C; 9/25) & 36\% & 0 pp & Ninguna requerida; se continuó con lo programado. \\
+\rowcolor{RowStripe}
+18/11 & 52\% (A--E; 13/25; H1) & 52\% & 0 pp & Charter v1.0 entregado a tiempo. Su retroalimentación (fechas posteriores al cierre, H4 inválido y herramienta distinta a Python) se atendió con la línea base v2.0, aprobada el 25/11. \\
+23/11 & 72\% (A--H; 18/25; H2) & 72\% & 0 pp & Base de datos entregada a tiempo (97/100). La observación sobre gráficas con nombres de variables se corrigió rehaciendo todas las figuras con títulos y ejes descriptivos. \\
+\rowcolor{RowStripe}
+27/11 & 88\% (A--L; 22/25; H3) & 88\% & 0 pp & Ninguna requerida; el modelo optimizado cumplió los criterios del objetivo 1. \\
+30/11 & 100\% (A--N; 25/25; H4) & 100\% & 0 pp & Revisión de coherencia entre notebooks y reporte e integración en un solo PDF. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cierre del proyecto y aprobaciones}
+
+\textbf{Criterios de aceptación final.} El profesor (cliente) acepta el reporte técnico completo (portada, tabla de contenidos, Capítulos 1 a 3, conclusiones finales, lecciones aprendidas individuales, referencias y anexos) y los archivos del proyecto (notebooks de Python y Excel del cronograma), con el modelo interpretado y los escenarios de decisión.
+
+\textbf{Condiciones de cierre anticipado.} Si DataBank no ofrece datos suficientes, se replantean las variables o se acuerda con el profesor ajustar el alcance. Si un integrante deja el equipo, sus actividades se redistribuyen en la matriz y se informa al profesor. Si cambian las instrucciones o prioridades del curso, se emite una nueva versión del Charter.
+
+\begin{table}[htbp]
+\centering
+\caption{Aprobaciones del Project Charter v2.0.}
+\label{tab:aprobaciones}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{l Y l}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Nombre} & \textbf{Rol} & \textbf{Aprobación} \\
+\midrule
+Paola Cristina Núñez Corona & Profesora (cliente) & Evaluación de las entregas \\
+\rowcolor{RowStripe}
+Enrique González Núñez & Profesor (cliente) & Evaluación de las entregas \\
+Héctor Roberto Hernández Jiménez & Líder del proyecto (LP) & 25/11/2026 \\
+\rowcolor{RowStripe}
+Leonardo Beguerisse Sandoval & Responsable de investigación, gestión y calidad de datos (RD) & 25/11/2026 \\
+Edgar Zúñiga García & Responsable de validación del modelo, análisis estadístico e interpretación (RV) & 25/11/2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[colback=LightBg, colframe=NavyPrimary, arc=2pt, boxrule=0.7pt]
+\textbf{Hipótesis de trabajo:} El $\co$ per cápita sube cuando crecen el \textbf{PIB per cápita} y la \textbf{urbanización}, y baja cuando aumenta el uso de \textbf{energías renovables}. La \textbf{industria} suma un efecto positivo moderado, mientras que la \textbf{población total} y el \textbf{área de bosque} tienen poca relación con las emisiones per cápita. (Se contrasta en la Sección~\ref{sec:hipotesis}.)
+\end{tcolorbox}
+
+% ==============================================================================
+% CAPÍTULO 2
+% ==============================================================================
+\chapter{Preparación de la Base de Datos (Corregido)}
+\label{cap:cap2}
+
+Un buen modelo depende por completo de datos limpios \citep{chapman2000crispdm,garcia2015data}. Todo lo que se explica aquí está programado paso a paso en \texttt{Clima\ub Preparacion\ub BD.ipynb} usando Python (\texttt{pandas}, \texttt{numpy}, \texttt{matplotlib}, \texttt{seaborn} y \texttt{scipy}; \citealp{mckinney2022python,hunter2007matplotlib,waskom2021seaborn,virtanen2020scipy}).
+
+\section{Cómo venían los datos originales}
+
+Descargamos dos archivos de World Bank DataBank actualizados al \textbf{11 de noviembre de 2026} \citep{worldbank_wdi2026}: \texttt{ClimaData.csv} (2,133 filas $\times$ 15 columnas, formato ancho por año de 2015 a 2025, con faltantes escritos como \texttt{".."} y 5 filas de notas al final) y \texttt{ClimaSeries - Metadata.csv}, que trae exactamente la misma tabla (verificamos \textbf{0 celdas distintas}) más la ficha técnica de cada indicador. La Tabla~\ref{tab:diccionario} resume los 8 indicadores descargados.
+
+\begin{table}[htbp]
+\centering
+\caption{Diccionario de los 8 indicadores descargados (fuente: \texttt{ClimaSeries - Metadata.csv}).}
+\label{tab:diccionario}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.25cm} c Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Variable} & \textbf{Código WDI} & \textbf{Unidad} & \textbf{Periodo} & \textbf{Qué mide y fuente primaria} \\
+\midrule
+\texttt{co2\_pc}        & \texttt{EN.GHG.CO2.PC.CE.AR5} & t $\text{CO}_2\text{e}$/hab & 1970--2024 & $\text{CO}_2$ per cápita sin LULUCF (EDGAR/JRC e IEA, \citealp{edgar2024}). \\
+\rowcolor{RowStripe}
+\texttt{pib\_pc}        & \texttt{NY.GDP.PCAP.CD}       & US\$ actuales               & 1960--2025 & PIB per cápita (cuentas nacionales, OCDE y BM). \\
+\texttt{energia\_pc}    & \texttt{EG.USE.PCAP.KG.OE}    & kg equiv.\ petr./hab        & 1990--2024 & Uso de energía per cápita \citep{iea2025}. \\
+\rowcolor{RowStripe}
+\texttt{renovable\_pct} & \texttt{EG.FEC.RNEW.ZS}       & \% consumo final            & 1990--2022 & Energía renovable en consumo final \citep{iea2025}. \\
+\texttt{industria\_pct} & \texttt{NV.IND.TOTL.ZS}       & \% del PIB                  & 1960--2025 & Valor agregado industrial incl.\ construcción (BM). \\
+\rowcolor{RowStripe}
+\texttt{poblacion}      & \texttt{SP.POP.TOTL}          & Habitantes                  & 1960--2025 & Población total \citep{unpop2024}. \\
+\texttt{urbana\_pct}    & \texttt{SP.URB.TOTL.IN.ZS}    & \% población total          & 1960--2025 & Población que vive en zonas urbanas \citep{unpop2024}. \\
+\rowcolor{RowStripe}
+\texttt{bosque\_pct}    & \texttt{AG.LND.FRST.ZS}       & \% sup.\ terrestre          & 1990--2024 & Superficie cubierta por bosque \citep{fao2025}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Al revisar el archivo crudo saltaron varios problemas: 49 agregados regionales (\textit{World}, \textit{OECD}, etc.) revueltos con países; el año 2025 casi en blanco; renovables sin datos después de 2021; un 31\% de faltantes fijos en \texttt{energia\_pc}; países con $\text{CO}_2$ prácticamente en cero pese a tener ingresos altos; y distribuciones muy cargadas hacia la derecha (con Palau disparado en 74.7~t/hab).
+
+\section{Descripción de la metodología utilizada}
+
+Armamos un proceso ordenado de \textbf{siete pasos} (Figura~\ref{fig:flujo_metodologia} y Tabla~\ref{tab:resumen_metodologia}) inspirado en CRISP-DM \citep{chapman2000crispdm}. La regla de oro fue sencilla: \textbf{no borrar ni rellenar nada a ojo}; cada ajuste tiene una prueba numérica o gráfica y quedó anotado en una bitácora para las 217 economías (\texttt{Clima\_bitacora\_decisiones.csv}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.38cm and 0.38cm,
+  stage/.style={
+    rectangle, rounded corners=4pt, draw=NavyPrimary, fill=LightBg,
+    thick, text width=3.35cm, minimum height=1.0cm, align=center,
+    font=\footnotesize\bfseries\color{NavyPrimary}
+  },
+  stagefinal/.style={
+    rectangle, rounded corners=4pt, draw=NavyPrimary, fill=NavyPrimary,
+    thick, text width=5.0cm, minimum height=0.95cm, align=center,
+    font=\footnotesize\bfseries\color{white}
+  },
+  arrow/.style={-{Stealth[length=2.2mm]}, thick, color=BlueAccent}
+]
+  \node[stage] (s1) {1. Estructura y\\relevancia};
+  \node[stage, right=of s1] (s2) {2. Datos perdidos};
+  \node[stage, right=of s2] (s3) {3. Inconsistencias};
+  \node[stage, right=of s3] (s4) {4. Numéricas y\\atípicos};
+
+  \node[stage, below=0.65cm of s4] (s5) {5. Categóricas};
+  \node[stage, left=of s5] (s6) {6. Transformación\\y codificación};
+  \node[stagefinal, left=0.45cm of s6] (s7) {7. Validación, bitácora\\y exportación};
+
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  \draw[arrow] (s4) -- (s5);
+  \draw[arrow] (s5) -- (s6);
+  \draw[arrow] (s6) -- (s7);
+\end{tikzpicture}
+\caption{Flujo de los siete pasos usados para preparar la base de datos.}
+\label{fig:flujo_metodologia}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen de qué hicimos y con qué criterio en cada etapa.}
+\label{tab:resumen_metodologia}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{2.7cm} Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Paso} & \textbf{Etapa} & \textbf{Qué revisamos} & \textbf{Criterio aplicado} \\
+\midrule
+1 & Estructura y relevancia & Notas, tipos de entidad, panel país--año. & Quitar notas y agregados regionales; validar utilidad teórica. \\
+\rowcolor{RowStripe}
+2 & Datos perdidos & Nulos por variable/año, sesgo de faltantes, \texttt{describe()}. & Año 2021; no imputar respuesta; quitar variable $>20\%$ nulos; interpolar huecos intra-país. \\
+3 & Inconsistencias & 15 reglas (duplicados, rangos, texto, $\text{CO}_2$ vs.\ PIB). & Estandarizar nombres y sacar $\text{CO}_2 < 0.05$ con PIB $>3{,}000$. \\
+\rowcolor{RowStripe}
+4 & Numéricas y atípicos & Asimetría, RIC original vs.\ log y $z$ robusto (MAD). & Usar logaritmo para sesgos; sacar solo atípico extremo $|z|>3.5$. \\
+5 & Categóricas & Frecuencias, box-plots y prueba Kruskal-Wallis. & Confirmar diferencias de $\text{CO}_2$ por continente, ingreso y tipo. \\
+\rowcolor{RowStripe}
+6 & Transformación & Logaritmos, binaria, ordinal y \textit{one-hot}. & Normalizar continuas y no imponer orden falso a continentes. \\
+7 & Validación & 13 pruebas booleanas, cobertura, correlaciones y VIF. & Verificar base completa, consistente, representativa y sin colinealidad. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pasos y criterios en la toma de decisiones}
+
+\subsection{Paso 1: Estructura de la base y relevancia de variables}
+
+Primero borramos las \textbf{5 filas de notas} y separamos las 266 entidades. \textbf{49 eran agregados} (\textit{World}, \textit{European Union}, \textit{High income}, etc.), que eliminamos porque son promedios o sumas de los mismos países y duplicarían información en la regresión. Quedaron \textbf{217 economías} (\textbf{195 países soberanos} y \textbf{22 territorios dependientes} como Puerto Rico o Hong Kong), distribuidas en África (54), Asia (49), Europa (49), América (46) y Oceanía (19). Luego pasamos la tabla a un panel de $217 \times 11 = 2{,}387$ filas (economía $\times$ año) con una columna por indicador. Teóricamente los 8 indicadores son relevantes para el reto, así que todos pasan a revisión de calidad.
+
+\subsection{Paso 2: Revisión y corrección de datos perdidos}
+
+Para armar una base transversal (una fila por país) primero había que elegir el mejor año (Figuras~\ref{fig:nulos_anio} y~\ref{fig:completos_anio}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{01_nulos_variable_anio.png}
+  \caption{Porcentaje de economías sin dato por indicador y año (217 economías, 2015--2025).}
+  \label{fig:nulos_anio}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{02_completos_por_anio.png}
+  \caption{Economías con datos completos por año (con y sin el indicador de uso de energía per cápita).}
+  \label{fig:completos_anio}
+\end{figure}
+
+\textbf{¿Por qué elegimos 2021?} 2025 viene casi vacío (100\% de nulos en los indicadores ambientales) y \texttt{renovable\_pct} deja de reportarse bien después de 2021 (67\% de nulos en 2022 y 100\% en 2023--2024). Así, \textbf{2021} es el año más reciente con buena cobertura (185 economías completas sin \texttt{energia\_pc}, contra 55 en 2022) y evita el bajón anormal de la pandemia de 2020. Guardamos 2015--2024 solo como respaldo para rellenar huecos del mismo país.
+
+Siguiendo a \citet{little2019statistical}, resolvimos los faltantes en cuatro pasos (A--D):
+\begin{itemize}
+  \item \textbf{A. Sin dato en la respuesta (\texttt{co2\_pc}):} 14 economías no tienen ningún valor entre 2015 y 2024 (micro-Estados europeos como Andorra o Mónaco, territorios como Curazao y países como Serbia, Montenegro o Sudán del Sur). \textbf{Las excluimos} ($217 \rightarrow 203$): nunca se inventa la variable que quieres predecir.
+  \item \textbf{B. Exclusión de \texttt{energia\_pc}:} A \textbf{58 de 203 economías (28.6\%)} les falta este indicador en todos los años. Además, no falta al azar: son países chicos (mediana de 284 mil habitantes vs.\ 11.9 millones) y de menores emisiones (0.89 vs.\ 3.40~t/hab). Quitarlos sesgaría la muestra y rellenarlos sería fabricar casi un tercio de la columna. Encima, su correlación log-log con el $\text{CO}_2$ es \textbf{$r = 0.921$}, o sea, repite casi la misma información y causaría multicolinealidad. \textbf{Quitamos la variable \texttt{energia\_pc}} y conservamos las demás 7.
+  \item \textbf{C. Interpolación intra-país (6 celdas):} Cuando faltaba 2021 pero había datos del mismo país en años cercanos (Tabla~\ref{tab:imputaciones}), rellenamos con el valor más cercano. Funciona bien porque estas series casi no cambian de un año a otro ($r$ de 0.88 a 1.00 entre 2015 y 2021).
+  \item \textbf{D. Predictores sin historia:} 13 economías no tenían ningún dato en 2015--2024 en algún predictor (Eritrea, Corea del Norte, Venezuela, Somalia, Hong Kong, Macao y 7 territorios/islas). Usar la mediana del continente distorsionaría casos como Hong Kong o Gibraltar, así que \textbf{las excluimos} ($203 \rightarrow 190$, \textbf{0 nulos}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Celdas recuperadas por interpolación temporal con datos del mismo país (Paso 2C).}
+\label{tab:imputaciones}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l l l r c l}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Variable} & \textbf{Valor imputado} & \textbf{Años con dato} & \textbf{Estado final} \\
+\midrule
+CUB & Cuba             & \texttt{pib\_pc}        & 9,605.28 & 2015--2020 & Incluido \\
+YEM & Yemen, Rep.      & \texttt{pib\_pc}        &   633.89 & 2015--2018 & Incluido \\
+\rowcolor{RowStripe}
+PYF & French Polynesia & \texttt{industria\_pct} &    10.65 & 2015--2020 & Incluido \\
+NCL & New Caledonia    & \texttt{industria\_pct} &    22.33 & 2015--2019 & Incluido \\
+\rowcolor{RowStripe}
+TUV & Tuvalu           & \texttt{industria\_pct} &     7.03 & 2015--2015 & Excluido en Paso 3 \\
+YEM & Yemen, Rep.      & \texttt{industria\_pct} &    25.44 & 2015--2018 & Incluido \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al comparar \texttt{describe()} antes y después de este paso, las medianas casi no se movieron (\texttt{co2\_pc}: $2.42 \rightarrow 2.50$; \texttt{renovable\_pct}: $20.3\% \rightarrow 21.5\%$; \texttt{bosque\_pct}: $32.6\% \rightarrow 32.9\%$), lo que confirma que no sesgamos los datos.
+
+\subsection{Paso 3: Detección y corrección de inconsistencias}
+
+Corrimos \textbf{15 reglas automáticas} de revisión. No hubo duplicados, ni negativos, ni porcentajes fuera de $[0, 100]$, ni diferencias entre los dos CSV. Solo detectamos dos cosas por corregir:
+\begin{enumerate}
+  \item \textbf{Nombres:} Estandarizamos \texttt{Naoero} $\rightarrow$ \texttt{Nauru} y \texttt{Puerto Rico (US)} $\rightarrow$ \texttt{Puerto Rico}.
+  \item \textbf{$\text{CO}_2$ imposible frente al ingreso:} \textbf{9 economías} reportan emisiones menores a $0.05\text{ t/hab}$ (incluso exactamente $0$ en Nauru y Tuvalu) pese a tener PIB per cápita arriba de $3{,}000\text{ US\$}$ (Figura~\ref{fig:inconsistencia_co2_pib} y Tabla~\ref{tab:co2_implausible}). Sus series vienen casi planas durante 10 años porque EDGAR no desagrega bien esas islas o territorios. Cinco ya habían salido en el Paso~2 y aquí sacamos las \textbf{4 restantes} (Islas Feroe, Islas Marshall, Micronesia y Tuvalu), bajando a \textbf{186 economías}.
+\end{enumerate}
+
+También revisamos valores en los extremos que \textbf{sí son reales y se quedaron}: 0\% de renovables en Bahréin, Brunéi, Islas Caimán y Qatar (petroleros/insulares) y 100\% de población urbana en Bahréin, Bermudas, Islas Caimán, Kuwait y Singapur (ciudades-Estado).
+
+\begin{table}[htbp]
+\centering
+\caption{Las 9 economías con $\text{CO}_2$ implausible ($<0.05\text{ t/hab}$ y PIB pc $>3{,}000\text{ US\$}$).}
+\label{tab:co2_implausible}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} Y l r r r c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Tipo} & \textbf{$\text{CO}_2$ 2021} & \textbf{Rango 15--24} & \textbf{PIB pc} & \textbf{Salida} \\
+\midrule
+FRO & Faroe Islands            & Territorio & 0.0394 & 0.0384--0.0412 & 69,421.70 & \textbf{Paso 3} \\
+MHL & Marshall Islands         & País       & 0.0024 & 0.0020--0.0027 &  6,315.31 & \textbf{Paso 3} \\
+FSM & Micronesia, Fed.\ Sts.   & País       & 0.0018 & 0.0018--0.0018 &  3,508.22 & \textbf{Paso 3} \\
+TUV & Tuvalu                   & País       & 0.0000 & 0.0000--0.0000 &  6,042.52 & \textbf{Paso 3} \\
+\rowcolor{RowStripe}
+ASM, GUM, MNP, NRU, VIR & 5 islas/territorios & 4 Terr.\ / 1 País & 0.000--0.002 & Constantes & 12,748--42,571 & Paso 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{03_inconsistencia_co2_pib.png}
+  \caption{Regla de consistencia: economías con $\text{CO}_2$ casi nulo pese a tener ingreso medio o alto.}
+  \label{fig:inconsistencia_co2_pib}
+\end{figure}
+
+\subsection{Paso 4: Variables numéricas y valores atípicos}
+
+Con la regla de Tukey (RIC; \citealp{tukey1977exploratory}) en escala original, \texttt{co2\_pc}, \texttt{pib\_pc} y \texttt{poblacion} muestran asimetrías enormes (5.28, 2.23 y 8.19) y marcarían entre 16 y 22 ``atípicos'' que en realidad son países legítimos (China, India, economías ricas o petroleras). El problema no son esos países, sino la escala: al aplicar \textbf{logaritmo natural} las tres quedan casi simétricas (asimetrías $-0.38$, $0.01$ y $-0.42$; Figuras~\ref{fig:orig_vs_log} y~\ref{fig:boxplots_num}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{04_original_vs_log.png}
+  \caption{Histogramas de las emisiones de $\text{CO}_2$ per cápita, el PIB per cápita y la población, antes y después del logaritmo.}
+  \label{fig:orig_vs_log}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{05_boxplots_numericas.png}
+  \caption{Diagramas de caja de las variables numéricas ($n = 186$).}
+  \label{fig:boxplots_num}
+\end{figure}
+
+Para detectar verdaderos atípicos sin borrar países petroleros reales, comparamos el $\text{CO}_2$ contra el esperado por su ingreso ($\ln(\texttt{co2\_pc}) = -6.306 + 0.802\,\ln(\texttt{pib\_pc})$) usando el puntaje $z$ robusto con MAD y umbral $|z| > 3.5$ \citep{iglewicz1993detect} (Figura~\ref{fig:atipicos_biv}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{06_atipicos_bivariados.png}
+  \caption{Detección de atípicos bivariados: emisiones frente al ingreso (escala logarítmica) y puntaje $z$ robusto.}
+  \label{fig:atipicos_biv}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Sale Palau ($z = 4.46$):} Reporta \textbf{74.73~t/hab} (casi 60\% más que Qatar) con un PIB medio (13,267~US\$) y poca industria (11.7\%). Es un efecto de combustible de barcos y aviones dividido entre 18 mil habitantes, que jalaría la regresión. Al quitarlo ($186 \rightarrow \mathbf{185}$), el máximo baja a \textbf{47.28~t/hab} (Qatar), la asimetría baja de 5.28 a \textbf{3.30} y la mediana casi ni cambia ($2.55 \rightarrow 2.52$).
+  \item \textbf{Se quedan los casos reales:} Turkmenistán ($z=3.46$), Irán ($z=2.61$), RD del Congo ($z=-2.61$) y los 6 países con industria $>52.8\%$ (Libia, Brunéi, Timor-Leste, Qatar, Kuwait e Irak) sí reflejan su economía real.
+\end{itemize}
+
+\subsection{Paso 5: Variables categóricas}
+
+Trabajamos con tres variables categóricas: \texttt{continente}, \texttt{tipo\_entidad} (país o territorio) y \texttt{grupo\_ingreso} (discretización del PIB per cápita con umbrales del Banco Mundial FY2023: Bajo $\le 1{,}085$, Medio bajo hasta $4{,}255$, Medio alto hasta $13{,}205$ y Alto $>13{,}205\text{ US\$}$). Las Figuras~\ref{fig:frec_cat} y~\ref{fig:co2_cat} junto con la prueba de Kruskal-Wallis \citep{kruskal1952use} confirman diferencias claras:
+
+\begin{itemize}
+  \item \textbf{Continente} ($H = 75.28,\; p = 1.7\times 10^{-15}$): La mediana de Europa (5.44~t/hab) es \textbf{11 veces} la de África (0.49); Asia tiene la media más alta (7.38) por los países del Golfo. Es un buen control regional.
+  \item \textbf{Grupo de ingreso} ($H = 128.06,\; p = 1.4\times 10^{-27}$): El $\text{CO}_2$ sube escalonado ($0.18 \rightarrow 0.80 \rightarrow 2.86 \rightarrow 6.65\text{ t/hab}$). Como sale directo del PIB, en el modelo hay que usar \texttt{log\_pib\_pc} o \texttt{grupo\_ingreso}, no los dos juntos.
+  \item \textbf{Tipo de entidad} ($H = 3.97,\; p = 0.047$): Solo quedan 8 territorios (4.3\%); se guarda como indicador binario, con cautela por ser pocos casos.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{07_frecuencias_categoricas.png}
+  \caption{Frecuencias de continente, tipo de entidad y grupo de ingreso ($n = 185$).}
+  \label{fig:frec_cat}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{08_co2_por_categoria.png}
+  \caption{Emisiones de $\text{CO}_2$ per cápita por continente (izquierda) y grupo de ingreso (derecha).}
+  \label{fig:co2_cat}
+\end{figure}
+
+\subsection{Paso 6: Transformación y codificación}
+
+Para dejar los datos listos para regresión lineal aplicamos tres tipos de transformación:
+\begin{itemize}
+  \item \textbf{Logaritmos naturales:} \texttt{log\_co2\_pc} (asimetría $3.30 \rightarrow -0.45$), \texttt{log\_pib\_pc} ($2.22 \rightarrow 0.02$) y \texttt{log\_poblacion} ($8.17 \rightarrow -0.37$). Mejoran la simetría y permiten leer coeficientes como elasticidades o cambios porcentuales.
+  \item \textbf{Binaria y ordinal:} \texttt{es\_territorio} ($0/1$) y \texttt{grupo\_ingreso\_cod} ($0=\text{Bajo}$ a $3=\text{Alto}$).
+  \item \textbf{\textit{One-hot encoding} para continente:} 5 columnas $0/1$ (\texttt{cont\_África}, \texttt{cont\_América}, \texttt{cont\_Asia}, \texttt{cont\_Europa}, \texttt{cont\_Oceanía}) para no inventar un orden numérico entre continentes \citep{garcia2015data}. Al correr la regresión basta dejar fuera una como referencia.
+\end{itemize}
+
+Así quedan dos versiones sincronizadas: \texttt{Clima\ub limpio.csv} ($185 \times 17$, legible) y \texttt{Clima\ub final\ub codificado.csv} ($185 \times 18$, numérica salvo el código ISO).
+
+\section{Interpretación de los análisis exploratorios gráficos}
+
+\subsection{Distribuciones finales y normalidad}
+
+La Figura~\ref{fig:dist_finales} muestra las distribuciones finales y el Q--Q plot de \texttt{log\_co2\_pc}. Con el logaritmo, \texttt{log\_co2\_pc}, \texttt{log\_pib\_pc} y \texttt{log\_poblacion} toman forma de campana y la prueba de Shapiro-Wilk \citep{shapiro1965analysis} mejora muchísimo: pasa de $W = 0.682$ ($p = 1.8\times 10^{-18}$) a \textbf{$W = 0.978$} ($p = 0.0056$). La pequeña desviación que queda en la cola izquierda viene de países africanos con emisiones mínimas (RD del Congo 0.05, Rep.\ Centroafricana 0.06), pero en regresión lo que realmente importa será la normalidad de los residuales. Como referencia, México aparece en \textbf{3.55~t/hab} (PIB 10,314~US\$, 13\% renovables, 32\% industria, 78.9\% urbana), por encima de la mediana mundial (2.52~t/hab).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{09_distribuciones_finales.png}
+  \caption{Distribuciones de las 7 variables continuas finales y gráfica Q--Q del logaritmo de las emisiones.}
+  \label{fig:dist_finales}
+\end{figure}
+
+\subsection{Correlaciones, dispersión por continente y multicolinealidad}
+
+La Tabla~\ref{tab:corr_vif} y las Figuras~\ref{fig:matriz_corr} y~\ref{fig:disp_pred} confirman qué variables jalan más fuerte las emisiones:
+\begin{itemize}
+  \item \textbf{Las tres más fuertes:} \texttt{log\_pib\_pc} ($r = 0.85$), \texttt{renovable\_pct} ($r = -0.73$) y \texttt{urbana\_pct} ($r = 0.66$), todas con $p < 0.0001$ y con el signo esperado. Pearson y Spearman coinciden, señal de que no son efecto de atípicos.
+  \item \textbf{Efecto moderado y débiles:} \texttt{industria\_pct} suma una relación positiva moderada ($r = 0.25,\; p = 0.0006$). En cambio, \texttt{log\_poblacion} ($r = -0.10$) y \texttt{bosque\_pct} ($r = -0.06$) no son significativas solas; aun así se quedan en la base para probarlas formalmente en la Etapa~3.
+  \item \textbf{Por continente:} Todos siguen la misma pendiente log-PIB/log-$\text{CO}_2$. África se agrupa en bajo ingreso y alta participación renovable; Europa en ingresos altos con emisiones medias-altas; y Asia tiene la mayor dispersión por los exportadores de petróleo del Golfo.
+  \item \textbf{Sin multicolinealidad grave:} La correlación más alta entre predictores es PIB--urbanización ($r = 0.70$), pero \textbf{todos los VIF son menores a 2.63} (muy debajo de 5), así que los 6 pueden entrar juntos al modelo inicial.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Correlación con el logaritmo de las emisiones de $\text{CO}_2$ per cápita y factor de inflación de la varianza (VIF).}
+\label{tab:corr_vif}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{l r r r r Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Predictor} & \textbf{Pearson ($r$)} & \textbf{Spearman ($\rho$)} & \textbf{Valor $p$} & \textbf{VIF} & \textbf{Lectura rápida} \\
+\midrule
+\texttt{log\_pib\_pc}   &  \textbf{0.8450} &  0.8513 & $<0.0001$ & 2.63 & Muy fuerte y positiva \\
+\texttt{renovable\_pct} & \textbf{$-0.7301$} & $-0.6666$ & $<0.0001$ & 1.66 & Fuerte y negativa \\
+\texttt{urbana\_pct}    &  \textbf{0.6553} &  0.6604 & $<0.0001$ & 2.12 & Fuerte y positiva \\
+\texttt{industria\_pct} &  0.2514 &  0.2145 &  0.0006   & 1.15 & Moderada, positiva y significativa \\
+\texttt{log\_poblacion} & $-0.1039$ & $-0.0903$ &  0.1593   & 1.30 & Débil, no significativa sola \\
+\texttt{bosque\_pct}    & $-0.0615$ & $-0.0752$ &  0.4060   & 1.14 & Débil, no significativa sola \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.52\textwidth]{10_matriz_correlacion.png}
+  \caption{Matriz de correlación de Pearson entre las variables continuas finales.}
+  \label{fig:matriz_corr}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{11_dispersion_predictores.png}
+  \caption{Dispersión de cada predictor contra el logaritmo de las emisiones de $\text{CO}_2$ per cápita, por continente.}
+  \label{fig:disp_pred}
+\end{figure}
+
+\subsection{¿Sirve 2021 como año representativo?}
+
+La Figura~\ref{fig:rep_anio} revisa la trayectoria 2015--2024: la mediana cae un poco en 2020 por la pandemia (2.41) y en 2021 ya vuelve a su rango habitual (2.52). Además, la correlación entre $\ln(\text{CO}_2\text{ 2021})$ y el promedio 2015--2019 es \textbf{$r = 0.9944$}. O sea, 2021 refleja muy bien la realidad estructural de cada país y los resultados \textbf{respaldan nuestra hipótesis}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{12_representatividad_anio.png}
+  \caption{Trayectoria del $\text{CO}_2$ 2015--2024 (izquierda) y 2021 contra promedio 2015--2019 (derecha).}
+  \label{fig:rep_anio}
+\end{figure}
+
+\section{Validación de la base final}
+
+Corrimos \textbf{13 pruebas automáticas} en Python y todas dieron \cmark\ \texttt{True}: 0 nulos en la base limpia y en la codificada, códigos únicos, sin agregados regionales, $\text{CO}_2 > 0$ sin casos implausibles, porcentajes dentro de $[0, 100]$, logaritmos finitos, los 5 continentes y 4 grupos de ingreso presentes, bitácora completa para las 217 economías y base codificada 100\% numérica. Apenas \textbf{5 de 1,295 celdas} (0.39\%) fueron imputadas.
+
+En \textbf{representatividad} (Tabla~\ref{tab:representatividad} y Figura~\ref{fig:representatividad}), conservamos \textbf{185 de 217 economías (85.3\%)} y \textbf{177 de 195 países soberanos (90.8\%)}, que suman el \textbf{98.61\% de la población mundial}. La mayor diferencia por continente es de solo $-2.81$~pp en Oceanía, donde se concentran las islas sin datos válidos. Las medianas y cuartiles antes vs.\ después se mantienen estables (Tabla~\ref{tab:antes_despues}), mientras desaparecen los extremos erróneos de $\text{CO}_2$ (de 0.00--74.73 a 0.05--47.28).
+
+\begin{table}[htbp]
+\centering
+\caption{Representatividad por continente y tipo frente a DataBank (217) y al Charter (202).}
+\label{tab:representatividad}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l r r r r r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Segmento} & \textbf{Charter} & \textbf{Orig.\ (217)} & \textbf{Final (185)} & \textbf{\% Orig.} & \textbf{\% Final} & \textbf{Dif.\ (pp)} & \textbf{\% Retenido} \\
+\midrule
+África   &  54 &  54 &  51 & 24.88 & 27.57 & $+2.68$ & 94.44\% \\
+Asia     &  49 &  49 &  45 & 22.58 & 24.32 & $+1.74$ & 91.84\% \\
+América  &  35 &  46 &  40 & 21.20 & 21.62 & $+0.42$ & 86.96\% \\
+Europa   &  50 &  49 &  38 & 22.58 & 20.54 & $-2.04$ & 77.55\% \\
+Oceanía  &  14 &  19 &  11 &  8.76 &  5.95 & $-2.81$ & 57.89\% \\
+\midrule
+Países / Territorios & 202 / --- & 195 / 22 & 177 / 8 & 89.9 / 10.1 & 95.7 / 4.3 & $\pm 5.81$ & 90.8\% / 36.4\% \\
+\textbf{Total economías} & \textbf{202} & \textbf{217} & \textbf{185} & \textbf{100.00} & \textbf{100.00} & \textbf{---} & \textbf{85.25\%} \\
+\bottomrule
+\multicolumn{8}{p{0.93\textwidth}}{\scriptsize Cobertura poblacional final en 2021: \textbf{98.61\%}. El Charter planeaba 202 países; DataBank trae 195 países soberanos y 22 territorios.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{13_representatividad_y_exclusiones.png}
+  \caption{Proporciones por continente antes vs.\ después (izquierda) y motivos de exclusión (derecha).}
+  \label{fig:representatividad}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparativa de estadísticos descriptivos: corte original 2021 vs.\ base final ($n = 185$).}
+\label{tab:antes_despues}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l r r r r | r r r r}
+\toprule
+\rowcolor{TableHeader}
+ & \multicolumn{4}{c|}{\textbf{Original 2021}} & \multicolumn{4}{c}{\textbf{Final limpia ($n=185$)}} \\
+\rowcolor{TableHeader}
+\textbf{Variable} & \textbf{$N$} & \textbf{Media} & \textbf{DE} & \textbf{Mediana} & \textbf{Media} & \textbf{DE} & \textbf{Mediana} & \textbf{Rango} \\
+\midrule
+\texttt{co2\_pc}        & 203 &     4.63 &     7.57 &     2.42 &     4.50 &     5.83 &     2.52 & 0.05 -- 47.28 \\
+\texttt{pib\_pc}        & 210 & 20,464.5 & 30,946.9 &  7,268.9 & 17,299.4 & 24,246.3 &  6,143.0 & 264 -- 134,966 \\
+\texttt{renovable\_pct} & 212 &    29.08 &    27.31 &    20.30 &    30.78 &    27.30 &    22.10 & 0.00 -- 96.30 \\
+\texttt{industria\_pct} & 200 &    25.44 &    12.18 &    23.82 &    26.29 &    11.91 &    24.45 & 2.76 -- 74.91 \\
+\texttt{urbana\_pct}    & 217 &    62.09 &    23.43 &    63.09 &    60.43 &    22.33 &    61.93 & 14.44 -- 100.0 \\
+\texttt{bosque\_pct}    & 214 &    32.67 &    24.50 &    32.58 &    32.57 &    23.70 &    32.35 & 0.00 -- 91.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resultados, archivos generados y conclusiones}
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen del filtrado de entidades de principio a fin.}
+\label{tab:embudo}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{Y r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Paso} & \textbf{Excluidas} & \textbf{Restantes} & \textbf{\% de 217} \\
+\midrule
+Archivo original tras quitar 5 filas de nota & --- & 266 & --- \\
+Paso 1: Sin agregados regionales o de ingreso & 49 & 217 & 100.00\% \\
+Paso 2A: Sin dato de \texttt{co2\_pc} (variable respuesta) & 14 & 203 & 93.55\% \\
+Paso 2D: Sin dato 2015--2024 en algún predictor & 13 & 190 & 87.56\% \\
+Paso 3: $\text{CO}_2$ implausible frente al PIB & 4 & 186 & 85.71\% \\
+Paso 4: Atípico extremo bivariado (Palau) & 1 & \textbf{185} & \textbf{85.25\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Entregables generados:} el cuaderno \texttt{Clima\ub Preparacion\ub BD.ipynb}, las 13 gráficas en \texttt{figuras\ub cap2\ub clima/} y tres archivos CSV: \texttt{Clima\_limpio.csv} ($185 \times 17$, legible), \texttt{Clima\_final\_codificado.csv} ($185 \times 18$, numérico listo para el modelo) y \texttt{Clima\_bitacora\_decisiones.csv} ($217 \times 6$, auditoría de cada economía).
+
+\textbf{Conclusiones clave y pasos siguientes (Capítulo 3):}
+\begin{enumerate}
+  \item \textbf{Base limpia y confiable:} Resolvimos los problemas de origen (notas, agregados, año 2025 vacío, falta de cobertura en \texttt{energia\_pc}, emisiones nulas en economías ricas y el atípico de Palau) con criterios claros y sin distorsionar las distribuciones.
+  \item \textbf{Meta del Charter cumplida:} Tenemos una base sin nulos, 13 de 13 pruebas aprobadas, 98.61\% de la población mundial cubierta y el 100\% de las 217 economías documentadas.
+  \item \textbf{Hipótesis respaldada:} El \textbf{PIB per cápita} ($r=0.85$), las \textbf{renovables} ($r=-0.73$) y la \textbf{urbanización} ($r=0.66$) son los factores con mayor peso aparente, seguidos de la \textbf{industria} ($r=0.25$), todos con $\text{VIF} < 2.7$.
+  \item \textbf{Para el modelo (Etapa 3):} Usar \texttt{log\_co2\_pc}, \texttt{log\_pib\_pc} y \texttt{log\_poblacion}; no mezclar PIB con \texttt{grupo\_ingreso\_cod}; omitir una columna de continente como referencia; probar si \texttt{bosque\_pct} y \texttt{log\_poblacion} aportan algo junto al resto; y revisar la influencia de Qatar, Turkmenistán e Irán en los residuales.
+  \item \textbf{Limitaciones:} Los resultados reflejan asociaciones de 2021 (no causalidad), se excluyeron sobre todo territorios pequeños sin datos válidos y no pudo usarse \texttt{energia\_pc}.
+\end{enumerate}
+
+%
+
+
+% ==============================================================================
+% CAPÍTULO 3 -- MODELOS ESTADÍSTICOS DE DATOS
+% ==============================================================================
+\chapter{Modelos Estadísticos de Datos}
+\label{cap:cap3}
+
+Este capítulo construye, diagnostica y optimiza el modelo de regresión lineal múltiple que responde la pregunta del reto. Todo el análisis se programó en el cuaderno \texttt{Clima\ub Modelos\ub Regresion.ipynb} (Python con \texttt{statsmodels}, \citealp{seabold2010statsmodels}; \texttt{scipy}, \citealp{virtanen2020scipy}) sobre \texttt{Clima\_limpio.csv} ($n = 185$ economías, año 2021). Las tablas reproducen el formato de salida estándar de regresión (resumen del modelo, ANOVA y coeficientes), y todas las cifras están en \texttt{resultados\_cap3\_clima.json} y \texttt{Clima\_Modelos\_Regresion.xlsx}.
+
+% ------------------------------------------------------------------------------
+\section{Metodología del análisis de datos}
+\label{sec:metodologia_cap3}
+
+Se siguió un proceso de \textbf{seis fases} (Figura~\ref{fig:flujo_cap3}) basado en el ciclo de construcción de modelos de regresión de \citet{montgomery2021introduction} y \citet{kutner2005applied}: especificar, estimar, diagnosticar, corregir, validar y usar el modelo. Las reglas de decisión se fijaron \textbf{antes} de ver los resultados (Tabla~\ref{tab:criterios_cap3}) para evitar ajustar el modelo a conveniencia.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.28cm and 0.28cm,
+  stage/.style={rectangle, rounded corners=4pt, draw=NavyPrimary, fill=LightBg, thick,
+    text width=2.3cm, minimum height=1.25cm, align=center, font=\scriptsize\bfseries\color{NavyPrimary}},
+  stagefinal/.style={stage, fill=NavyPrimary, font=\scriptsize\bfseries\color{white}},
+  arrow/.style={-{Stealth[length=2.2mm]}, thick, color=BlueAccent}
+]
+  \node[stage] (s1) {1. Variables y tipo de modelo};
+  \node[stage, right=of s1] (s2) {2. Modelo inicial (M1)};
+  \node[stage, right=of s2] (s3) {3. Residuales e influencia};
+  \node[stage, right=of s3] (s4) {4. Correlación, VIF y potencia};
+  \node[stage, right=of s4] (s5) {5. Optimización y validación};
+  \node[stagefinal, right=of s5] (s6) {6. Escenarios de decisión};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6} \draw[arrow] (\a) -- (\b);
+  \draw[arrow, dashed] (s5.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\scriptsize\color{BlueAccent}]{iterar mientras no se cumplan los criterios} (s3.south);
+\end{tikzpicture}
+\caption{Flujo de la metodología de modelado estadístico (Etapa 3).}
+\label{fig:flujo_cap3}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Fases, herramientas y criterios de decisión del análisis.}
+\label{tab:criterios_cap3}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{2.6cm} Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Fase} & \textbf{Qué se hace} & \textbf{Herramientas} & \textbf{Criterio de decisión} \\
+\midrule
+1 & Variables y modelo & Teoría (Charter), correlaciones del Cap.~2, Box-Cox \citep{box1964analysis}. & Respuesta y predictores con sustento teórico; transformación que acerque a normalidad e interprete efectos. \\
+\rowcolor{RowStripe}
+2 & Modelo inicial & Mínimos cuadrados ordinarios; prueba $F$ global y $t$ por coeficiente. & $\alpha = 0.05$; $H_0\!: \beta_j = 0$ vs.\ $H_1\!: \beta_j \neq 0$. \\
+3 & Residuales & Gráficas 4 en 1, residuos vs.\ predictores, Durbin-Watson, Breusch-Pagan, palanca y $D$ de Cook. & Sin patrones; DW $\approx 2$; $|r_i| > 2$, $h_{ii} > 3p/n$ y $D_i > 4/n$ se revisan. \\
+\rowcolor{RowStripe}
+4 & Correlación y potencia & $r$ simple y parcial, VIF, $f^2$ de Cohen y potencia con $F$ no central \citep{cohen1988statistical}. & VIF $< 5$; potencia $\ge 0.80$ para afirmar que un efecto no significativo es despreciable. \\
+5 & Normalidad y optimización & Anderson-Darling, Shapiro-Wilk, Kolmogorov-Smirnov; eliminación hacia atrás; errores HC3; validación cruzada 10 iteraciones. & AD $p > 0.05$; todos los términos $p < 0.05$ también con HC3 y sin observaciones influyentes; parsimonia. \\
+\rowcolor{RowStripe}
+6 & Escenarios & Predicción con IC 95\% y cambio relativo para México. & Escenarios dentro del rango observado de los datos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Variables relevantes para la solución del reto}
+
+La Tabla~\ref{tab:variables_cap3} resume las variables candidatas que salieron del Capítulo~2, su papel, transformación y signo esperado. Se dejaron fuera \texttt{energia\_pc} (31\% de faltantes y $r = 0.92$ con la respuesta, lo que la haría casi una variable redundante), \texttt{grupo\_ingreso\_cod} (se deriva directamente del PIB) y \texttt{es\_territorio} (solo 8 casos); el continente se probó como control en la optimización.
+
+\begin{table}[htbp]
+\centering
+\caption{Variables del análisis y signo esperado según la hipótesis.}
+\label{tab:variables_cap3}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} l >{\raggedright\arraybackslash}p{3.0cm} c Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Variable} & \textbf{Rol} & \textbf{Forma en el modelo} & \textbf{Signo esp.} & \textbf{Justificación} \\
+\midrule
+$\co$ per cápita & Respuesta & \texttt{log\_co2\_pc} & -- & Huella de carbono comparable entre países; logaritmo corrige asimetría (3.30 $\rightarrow$ $-0.45$). \\
+\rowcolor{RowStripe}
+PIB per cápita & Predictor & \texttt{log\_pib\_pc} & $+$ & Actividad económica y demanda de energía; en log-log el coeficiente es elasticidad. \\
+Renovables (\% consumo) & Predictor & \texttt{renovable\_pct} $\rightarrow$ $\ln(100-\text{Ren.})$ & $-$ & Sustituye combustibles fósiles. Se modifica en la optimización. \\
+\rowcolor{RowStripe}
+Industria (\% PIB) & Predictor & \texttt{industria\_pct} & $+$ & Sector intensivo en energía y procesos emisores. \\
+Población urbana (\%) & Predictor & \texttt{urbana\_pct} & $+$ & Transporte, edificios y consumo urbano. \\
+\rowcolor{RowStripe}
+Población total & Predictor & \texttt{log\_poblacion} & $\approx 0$ & Escala del país; la respuesta ya es per cápita. \\
+Bosque (\% superficie) & Predictor & \texttt{bosque\_pct} & $\approx 0$ & Relevante para LULUCF, que la respuesta excluye. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tipo de modelo de regresión}
+
+Se eligió una \textbf{regresión lineal múltiple log-log estimada por mínimos cuadrados ordinarios}, equivalente a la formulación estocástica STIRPAT que se usa en la literatura ambiental para descomponer el impacto en población, riqueza y tecnología \citep{york2003stirpat}:
+\[
+\ln(\co\text{ pc})_i = \beta_0 + \beta_1 \ln(\text{PIB pc})_i + \sum_{j \ge 2} \beta_j X_{ji} + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma^2).
+\]
+Tres razones respaldan la elección: (1) el reto pide explícitamente regresión lineal múltiple; (2) la transformación de Box-Cox sobre \texttt{co2\_pc} estima $\hat\lambda = 0.137$ (IC 95\%: 0.040--0.235), muy cercano a $\lambda = 0$ (logaritmo), que se prefiere por interpretabilidad; y (3) en escala logarítmica los coeficientes de variables en logaritmo son \textbf{elasticidades} (cambio \% en $\co$ ante 1\% de cambio en $X$) y los de variables en porcentaje son \textbf{semielasticidades} ($100\cdot(e^{\beta}-1)\%$ por unidad), que es exactamente lo que necesita una empresa o un gobierno para tomar decisiones.
+
+% ------------------------------------------------------------------------------
+\section{Modelo inicial de regresión}
+\label{sec:modelo_inicial}
+
+\subsection{Referencia en escala original (M0)}
+
+Como punto de comparación se ajustó primero el modelo con las seis variables en sus unidades originales. M0 apenas explica el \textbf{52.1\%} de la variación ($R^2_{\text{aj}}$; $S = 4.03$~t/hab), tiene tres variables no significativas (urbana $p = 0.078$, bosque $p = 0.079$ y población $p = 0.948$) y viola claramente los supuestos: residuales muy asimétricos y con colas pesadas (asimetría 2.16; curtosis 13.6; Anderson-Darling $A^2 = 5.64$, $p < 0.005$) y varianza creciente con el ajuste (Breusch-Pagan $p < 0.001$; Figura~\ref{fig:res_m0}). Además predice emisiones negativas para países pobres. Esto confirma la recomendación del Capítulo~2 de trabajar en escala logarítmica.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{01_residuos_M0.png}
+  \caption{Gráficas de residuos del modelo de referencia en escala original (M0).}
+  \label{fig:res_m0}
+\end{figure}
+
+\subsection{Modelo inicial M1}
+
+El \textbf{modelo inicial} incluye las seis variables candidatas en la forma definida en el Capítulo~2:
+\[
+\begin{aligned}
+\widehat{\ln(\co\text{ pc})} = {} & -5.468 + 0.6077\,\ln(\text{PIB pc}) - 0.01711\,\text{Renov.} + 0.00223\,\text{Urbana} \\
+& + 0.02137\,\text{Industria} + 0.04707\,\ln(\text{Población}) - 0.00147\,\text{Bosque}
+\end{aligned}
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen del modelo y análisis de varianza de M1 ($n = 185$).}
+\label{tab:m1_resumen}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{c c c c c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{S} & \textbf{R-cuad.} & \textbf{R-cuad.\ (ajustado)} & \textbf{R-cuad.\ (pred.)} & \textbf{Durbin-Watson} \\
+\midrule
+0.5214 & 85.90\% & 85.43\% & 84.54\% & 2.164 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{l r r r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Fuente} & \textbf{GL} & \textbf{SC Ajust.} & \textbf{MC Ajust.} & \textbf{Valor F} & \textbf{Valor p} \\
+\midrule
+Regresión              &   6 & 294.877 & 49.146 & 180.76 & $<0.001$ \\
+\quad \texttt{log\_pib\_pc}    &   1 &  54.220 & 54.220 & 199.43 & $<0.001$ \\
+\quad \texttt{renovable\_pct}  &   1 &  24.255 & 24.255 &  89.21 & $<0.001$ \\
+\quad \texttt{urbana\_pct}     &   1 &   0.214 &  0.214 &   0.79 & 0.376 \\
+\quad \texttt{industria\_pct}  &   1 &  10.329 & 10.329 &  37.99 & $<0.001$ \\
+\quad \texttt{log\_poblacion}  &   1 &   1.396 &  1.396 &   5.14 & 0.025 \\
+\quad \texttt{bosque\_pct}     &   1 &   0.196 &  0.196 &   0.72 & 0.397 \\
+Error                  & 178 &  48.394 &  0.272 &        &       \\
+Total                  & 184 & 343.271 &        &        &       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Coeficientes del modelo inicial M1.}
+\label{tab:m1_coef}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l r r r r r c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Término} & \textbf{Coef.} & \textbf{EE del coef.} & \textbf{IC 95\%} & \textbf{Valor T} & \textbf{Valor p} & \textbf{FIV} \\
+\midrule
+Constante                 & $-5.4684$  & 0.4922   & ($-6.440$; $-4.497$)     & $-11.11$ & $<0.001$ & -- \\
+\texttt{log\_pib\_pc}     &  0.6077    & 0.0430   & (0.523; 0.693)           &  14.12   & $<0.001$ & 2.63 \\
+\texttt{renovable\_pct}   & $-0.01711$ & 0.00181  & ($-0.0207$; $-0.0135$)   & $-9.45$  & $<0.001$ & 1.66 \\
+\rowcolor{WarnBg}
+\texttt{urbana\_pct}      &  0.00223   & 0.00251  & ($-0.0027$; 0.0072)      &   0.89   & 0.376    & 2.12 \\
+\texttt{industria\_pct}   &  0.02137   & 0.00347  & (0.0145; 0.0282)         &   6.16   & $<0.001$ & 1.15 \\
+\texttt{log\_poblacion}   &  0.04707   & 0.02077  & (0.0061; 0.0881)         &   2.27   & 0.025    & 1.30 \\
+\rowcolor{WarnBg}
+\texttt{bosque\_pct}      & $-0.00147$ & 0.00173  & ($-0.0049$; 0.0020)      & $-0.85$  & 0.397    & 1.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretación y significancia (Tablas~\ref{tab:m1_resumen} y~\ref{tab:m1_coef}).}
+\begin{itemize}
+  \item \textbf{Significancia global:} con $F = 180.76$ y $p < 0.001$ se rechaza $H_0\!: \beta_1 = \dots = \beta_6 = 0$; al menos una variable explica las emisiones. El modelo explica el \textbf{85.9\%} de la variación de $\ln(\co\text{ pc})$ y, como el $R^2$ predictivo (84.5\%) casi no cae, no hay sobreajuste.
+  \item \textbf{Significativas al 5\% (4 de 6):} \texttt{log\_pib\_pc} (elasticidad 0.61: 10\% más PIB per cápita se asocia con 6.0\% más emisiones), \texttt{renovable\_pct} (cada punto porcentual más de renovables reduce las emisiones 1.7\%), \texttt{industria\_pct} (cada punto más de industria en el PIB las sube 2.2\%) y \texttt{log\_poblacion} (elasticidad 0.047, efecto pequeño).
+  \item \textbf{No significativas (2 de 6):} \texttt{urbana\_pct} ($p = 0.376$) y \texttt{bosque\_pct} ($p = 0.397$). Sus intervalos de confianza incluyen al cero. En el caso de urbanización, el resultado contrasta con su correlación simple ($r = 0.66$), lo que indica que su efecto aparente se debe a que los países más urbanos son también los más ricos ($r = 0.70$ con PIB); se analiza en la Sección~\ref{sec:correlacion}.
+  \item \textbf{Signos:} todos coinciden con la hipótesis. El modelo inicial \textbf{no cumple} el objetivo SMART de que todas las variables sean significativas, por lo que debe optimizarse.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\section{Análisis numéricos y gráficos de los residuales}
+\label{sec:residuales}
+
+La Figura~\ref{fig:res_m1} muestra las cuatro gráficas de residuos estandarizados de M1, y la Figura~\ref{fig:res_pred_m1} los residuos contra cada predictor.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{02_residuos_M1.png}
+  \caption{Gráficas de residuos del modelo inicial M1 (probabilidad normal, vs.\ ajustes, histograma y vs.\ orden).}
+  \label{fig:res_m1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.76\textwidth]{03_residuos_vs_predictores_M1.png}
+  \caption{Residuos estandarizados de M1 contra cada predictor con suavizado LOWESS.}
+  \label{fig:res_pred_m1}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Probabilidad normal e histograma:} los puntos siguen la recta en el centro, pero se separan en las colas, sobre todo en la izquierda (Timor-Leste $-3.5$, RD del Congo $-3.2$); el histograma es acampanado con una cola izquierda más larga (asimetría $-0.11$, curtosis en exceso 1.01).
+  \item \textbf{vs.\ ajustes:} la nube es horizontal y centrada en cero, sin forma de embudo marcada; aun así, Breusch-Pagan detecta una heterocedasticidad leve ($\chi^2 = 14.23$, $p = 0.027$), que se atiende con errores estándar robustos HC3 \citep{mackinnon1985some} en la optimización.
+  \item \textbf{vs.\ orden:} no hay rachas ni tendencias. El estadístico de Durbin-Watson es \textbf{2.16} \citep{durbin1951testing}, muy cercano a 2, así que los errores son independientes (los países están ordenados alfabéticamente, sin dependencia temporal).
+  \item \textbf{vs.\ predictores:} las curvas LOWESS son casi planas, salvo una ligera curvatura en \texttt{log\_pib\_pc} (los países más ricos emiten un poco menos de lo que predice la recta) y en \texttt{renovable\_pct}, lo que sugiere revisar la forma funcional de las renovables.
+  \item \textbf{Observaciones poco comunes:} 12 países (6.5\%) tienen $|r_i| > 2$, cerca del 5\% esperado bajo normalidad: Turkmenistán, Bosnia, Bután, Islandia y Laos emiten más de lo predicho (gas, carbón o metalurgia muy intensivos), y Timor-Leste, RD del Congo, Puerto Rico, Yemen, Suiza, Irlanda y Bermudas menos (economías de servicios, conflicto o biomasa tradicional). Gabón, Islandia y Libia tienen palanca alta ($h_{ii} > 3p/n$) y 11 países superan $D_i > 4/n$ \citep{cook1977detection}; ninguno tiene $D_i > 0.5$, así que no hay una observación que por sí sola determine el modelo.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\section{Análisis de los índices de correlación y potencia}
+\label{sec:correlacion}
+
+\subsection{Correlación simple, parcial y multicolinealidad}
+
+La correlación simple mide la relación de cada variable con la respuesta sin controlar nada; la \textbf{correlación parcial} mide la relación que queda después de descontar el efecto de los demás predictores del modelo, y es la que explica por qué una variable es o no significativa (Figura~\ref{fig:corr} y Tabla~\ref{tab:corr_potencia}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{04_correlacion_simple_parcial.png}
+  \caption{Matriz de correlación de Pearson (izquierda) y correlación simple vs.\ parcial con $\ln(\co\text{ pc})$ en M1 (derecha).}
+  \label{fig:corr}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Correlación, multicolinealidad, tamaño del efecto y potencia de cada término en M1.}
+\label{tab:corr_potencia}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l r r r r r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Predictor} & \textbf{$r$ simple} & \textbf{$r$ parcial} & \textbf{$p$ (parcial)} & \textbf{FIV} & \textbf{$\Delta R^2$ (pp)} & \textbf{$f^2$ parcial} & \textbf{Potencia} \\
+\midrule
+\texttt{log\_pib\_pc}    &  0.845 &  0.727 & $<0.001$ & 2.63 & 15.80 & 1.120 & 1.000 \\
+\texttt{renovable\_pct}  & $-0.730$ & $-0.578$ & $<0.001$ & 1.66 &  7.07 & 0.501 & 1.000 \\
+\texttt{industria\_pct}  &  0.251 &  0.419 & $<0.001$ & 1.15 &  3.01 & 0.213 & 1.000 \\
+\texttt{log\_poblacion}  & $-0.104$ &  0.167 & 0.023    & 1.30 &  0.41 & 0.029 & 0.620 \\
+\rowcolor{WarnBg}
+\texttt{urbana\_pct}     &  0.655 &  0.066 & 0.369    & 2.12 &  0.06 & 0.004 & 0.144 \\
+\rowcolor{WarnBg}
+\texttt{bosque\_pct}     & $-0.061$ & $-0.063$ & 0.391    & 1.14 &  0.06 & 0.004 & 0.136 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Modelo completo:} $f^2 = R^2/(1-R^2) = 6.09$; potencia de la prueba $F$ global $= 1.000$ ($\alpha = 0.05$; 6 y 178 GL).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{PIB, renovables e industria} conservan correlaciones parciales fuertes; la de industria incluso \textbf{sube} de 0.25 a 0.42 al controlar el PIB, porque hay países pobres muy industrializados (extractivos) y países ricos de servicios: su efecto estaba ``escondido''.
+  \item \textbf{Urbanización} pasa de $r = 0.66$ a $r_{\text{parcial}} = 0.07$: casi toda su relación con el $\co$ es información que ya aporta el PIB per cápita. \textbf{Población} cambia de signo ($-0.10 \rightarrow 0.17$) y \textbf{bosque} sigue cerca de cero.
+  \item \textbf{Multicolinealidad:} todos los FIV son menores a 2.7 (límite usual de 5 a 10), así que la falta de significancia de urbanización no se debe a coeficientes inestables, sino a que su aporte propio es casi nulo.
+\end{itemize}
+
+\subsection{Potencia de la prueba}
+
+La potencia ($1-\beta$) es la probabilidad de detectar un efecto que sí existe. Se calculó con la distribución $F$ no central usando el tamaño de efecto de Cohen $f^2 = \Delta R^2/(1-R^2_{\text{completo}})$ \citep{cohen1988statistical}, con $\alpha = 0.05$. Los resultados (Tabla~\ref{tab:corr_potencia} y Figura~\ref{fig:potencia}) muestran que:
+
+\begin{itemize}
+  \item La prueba global y las pruebas de PIB, renovables e industria tienen \textbf{potencia $\approx 1.00$}: con 185 países, la probabilidad de no detectar estos efectos es prácticamente nula. Su significancia es confiable.
+  \item Para \texttt{urbana\_pct} y \texttt{bosque\_pct} el efecto observado es diminuto ($f^2 \approx 0.004$, $\Delta R^2 = 0.06$~pp) y la potencia apenas es de 0.14. Con $n = 185$ el efecto mínimo detectable con potencia de 0.80 es $f^2 = 0.045$; para detectar un efecto pequeño ($f^2 = 0.02$) se necesitarían unos \textbf{400 países}, más de los que existen. Es decir: no podemos afirmar que su efecto sea exactamente cero, pero sí que es \textbf{demasiado pequeño para tener relevancia práctica}, lo que justifica retirarlas.
+  \item \texttt{log\_poblacion} es significativa con potencia moderada (0.62) y un efecto pequeño (0.4~pp de $R^2$), por lo que su permanencia se decide con los criterios de robustez de la optimización.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{05_curvas_potencia.png}
+  \caption{Curvas de potencia de la prueba $t$ de un coeficiente según el tamaño del efecto y de la muestra.}
+  \label{fig:potencia}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{Análisis de normalidad de los datos}
+\label{sec:normalidad}
+
+En regresión el supuesto de normalidad se refiere a los \textbf{errores}, no a las variables. Se aplicaron cuatro pruebas a los residuos estandarizados, con $H_0$: los residuos provienen de una distribución normal (Tabla~\ref{tab:normalidad} y Figura~\ref{fig:normalidad}). Se toma como referencia la prueba de \textbf{Anderson-Darling} \citep{anderson1954test}, la más sensible a las colas, complementada con Shapiro-Wilk \citep{shapiro1965analysis}.
+
+\begin{table}[htbp]
+\centering
+\caption{Pruebas de normalidad de los residuos por modelo ($\alpha = 0.05$).}
+\label{tab:normalidad}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l r r r r r r c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Modelo} & \textbf{AD ($A^2$)} & \textbf{$p$ AD} & \textbf{$p$ Shapiro-Wilk} & \textbf{$p$ K-S (Lilliefors)} & \textbf{Asimetría} & \textbf{Curtosis exc.} & \textbf{¿Normal?} \\
+\midrule
+M0 (escala original)  & 5.637 & $<0.005$ & $<0.001$ & 0.001 & 2.16 & 13.59 & \xmark \\
+\rowcolor{RowStripe}
+M1 (inicial)          & 0.706 & 0.064 & 0.047 & 0.126 & $-0.11$ & 1.01 & Límite \\
+M2 (hacia atrás)      & 0.664 & 0.082 & 0.047 & 0.109 & $-0.15$ & 1.06 & Límite \\
+\rowcolor{RowStripe}
+M2b ($\ln$ no renov.) & 0.939 & 0.017 & 0.035 & 0.002 & 0.07 & 0.83 & \xmark \\
+\rowcolor{OkBg}
+\textbf{M3 (optimizado)} & \textbf{0.567} & \textbf{0.140} & \textbf{0.080} & \textbf{0.092} & $\mathbf{-0.10}$ & \textbf{0.95} & \cmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{09_normalidad_residuos.png}
+  \caption{Gráficas Q--Q normales de los residuos de M0, M1 y M3 con su estadístico de Anderson-Darling.}
+  \label{fig:normalidad}
+\end{figure}
+
+\textbf{Interpretación.} En escala original (M0) la normalidad se rechaza de forma contundente. En M1 la transformación logarítmica la mejora muchísimo, pero queda en el límite: AD no rechaza ($p = 0.064$) y Shapiro-Wilk sí, apenas ($p = 0.047$), por las colas de Timor-Leste y RD del Congo. El modelo optimizado M3 es el único en el que \textbf{ninguna de las tres pruebas principales rechaza la normalidad} (AD $p = 0.140$; SW $p = 0.080$; K-S $p = 0.092$), con asimetría prácticamente nula. La ligera curtosis (0.95) no invalida las pruebas $t$ y $F$, que con $n = 185$ son robustas por el teorema del límite central.
+
+% ------------------------------------------------------------------------------
+\section{Optimización del modelo: descripción e interpretación}
+\label{sec:optimizacion}
+
+\subsection{Paso 1: eliminación hacia atrás ($\alpha = 0.05$)}
+
+A partir de M1 se eliminó en cada paso el término con mayor valor $p$ mientras fuera mayor que 0.05 (Tabla~\ref{tab:backward}).
+
+\begin{table}[htbp]
+\centering
+\caption{Eliminación hacia atrás desde el modelo inicial.}
+\label{tab:backward}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{c l r r r l r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Paso} & \textbf{Predictores} & \textbf{$R^2_{\text{aj}}$} & \textbf{S} & \textbf{AIC} & \textbf{Mayor $p$} & \textbf{Valor $p$} \\
+\midrule
+1 & 6: PIB, Renov., Urbana, Industria, Pob., Bosque & 85.43\% & 0.5214 & 290.9 & Bosque     & 0.397 (sale) \\
+\rowcolor{RowStripe}
+2 & 5: PIB, Renov., Urbana, Industria, Pob.         & 85.45\% & 0.5210 & 289.7 & Urbana     & 0.330 (sale) \\
+3 & \textbf{4: PIB, Renov., Industria, Pob.\ (M2)}  & \textbf{85.45\%} & \textbf{0.5209} & \textbf{288.7} & Población & 0.006 (se queda) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Retirar bosque y urbanización \textbf{no cuesta nada}: el $R^2_{\text{aj}}$ incluso sube ligeramente (85.43\% $\rightarrow$ 85.45\%) y el AIC baja. Sin embargo, M2 conserva dos debilidades: normalidad en el límite (SW $p = 0.047$) y heterocedasticidad más marcada (Breusch-Pagan $p = 0.006$).
+
+\subsection{Paso 2: modificación de la variable de renovables}
+
+Las gráficas de regresión parcial (Figura~\ref{fig:parcial_ren}) muestran que el efecto de \texttt{renovable\_pct} no es lineal: cada punto de renovables reduce más las emisiones cuando el país es casi totalmente fósil que cuando ya es mayoritariamente renovable. Esto tiene una explicación física: el $\co$ proviene de la fracción \textbf{no renovable} de la energía, así que lo natural es que las emisiones sean proporcionales a esa fracción. Por eso se sustituyó \texttt{renovable\_pct} por
+\[
+\texttt{log\_fosil\_pct} = \ln(100 - \texttt{renovable\_pct}),
+\]
+cuyo coeficiente es la \textbf{elasticidad de las emisiones respecto a la participación fósil}. La curvatura restante en el extremo de muy baja participación fósil corresponde a países africanos cuya ``energía renovable'' es mayoritariamente biomasa tradicional (leña y carbón vegetal), no electricidad limpia.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.76\textwidth]{06_regresion_parcial_renovables.png}
+  \caption{Gráficas de regresión parcial de las renovables en su forma original y modificada.}
+  \label{fig:parcial_ren}
+\end{figure}
+
+\subsection{Paso 3: robustez de cada término y modelo final}
+
+Con la variable modificada, la eliminación hacia atrás conduce a M2b (PIB, $\ln$ no renovable, industria y población). Pero en M2b la población, aunque es significativa ($p = 0.024$), \textbf{empeora la normalidad} (AD $p = 0.017$) y la heterocedasticidad ($p = 0.002$), aporta solo 0.4~pp de $R^2$ y su potencia es de 0.63. Por eso se agregó un criterio de robustez: un término se queda solo si es significativo con mínimos cuadrados, con errores robustos HC3 y al excluir las observaciones influyentes ($|r_i| > 2.5$ o $D_i > 4/n$), y si no deteriora los supuestos. La Tabla~\ref{tab:comparacion} compara todos los modelos evaluados.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación de los modelos evaluados (respuesta $\ln(\co\text{ pc})$ salvo M0).}
+\label{tab:comparacion}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} c r r r r c c c c Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Modelo} & \textbf{$k$} & \textbf{$R^2_{\text{aj}}$} & \textbf{$R^2_{\text{pred}}$} & \textbf{S} & \textbf{AIC} & \textbf{No sig.} & \textbf{$p$ AD} & \textbf{$p$ BP} & \textbf{FIV máx.} & \textbf{Decisión} \\
+\midrule
+M0 escala original      & 6 & 52.05 & 47.20 & 4.035 & 1048.0 & 3 & $<0.005$ & $<0.001$ & 1.76 & Descartado: supuestos \\
+\rowcolor{RowStripe}
+M1 inicial              & 6 & 85.43 & 84.54 & 0.521 & 290.9 & 2 & 0.064 & 0.027 & 2.63 & Base de comparación \\
+M2 hacia atrás          & 4 & 85.45 & 84.73 & 0.521 & 288.7 & 0 & 0.082 & 0.006 & 1.51 & Normalidad límite \\
+\rowcolor{RowStripe}
+M2b ($\ln$ no renov.\ + Pob.) & 4 & 85.39 & 84.66 & 0.522 & 289.4 & 0 & 0.017 & 0.002 & 1.48 & Rechaza normalidad \\
+\rowcolor{OkBg}
+\textbf{M3 optimizado}  & \textbf{3} & \textbf{85.05} & \textbf{84.44} & \textbf{0.528} & \textbf{292.7} & \textbf{0} & \textbf{0.140} & \textbf{0.018} & \textbf{1.43} & \textbf{Seleccionado} \\
+M3 + urbana             & 4 & 85.31 & 84.62 & 0.524 & 290.4 & 0 & 0.355 & 0.038 & 2.41 & Urbana no robusta (HC3 $p = 0.067$) \\
+\rowcolor{RowStripe}
+M3 + continente         & 7 & 86.70 & 85.83 & 0.498 & 275.0 & 3 & 0.334 & 0.076 & 3.23 & 3 de 4 niveles no sig.; no accionable \\
+M3 + $(\ln \text{PIB})^2$ & 4 & 85.48 & 84.80 & 0.520 & 288.3 & 0 & 0.231 & 0.012 & 2.10 & No robusto sin influyentes ($p = 0.18$) \\
+\rowcolor{RowStripe}
+M3 + PIB $\times$ no renov. & 4 & 85.23 & 84.55 & 0.525 & 291.5 & 1 & 0.303 & 0.009 & 140.8 & Interacción no sig.; FIV extremo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se eligió \textbf{M3} porque es el único modelo que cumple simultáneamente todos los criterios: (1) el 100\% de sus términos con $p < 0.001$, también con HC3 y sin observaciones influyentes; (2) normalidad de residuos no rechazada; (3) el FIV más bajo (1.43); y (4) el más parsimonioso (tres variables) a cambio de perder solo 0.4~pp de $R^2_{\text{aj}}$ frente a M2. Las alternativas aportan menos de 0.5~pp de $R^2_{\text{aj}}$ con términos frágiles, salvo el continente (1.65~pp), que se descarta porque su efecto se concentra en América ($-30\%$) y no es una variable sobre la que una empresa o un gobierno pueda decidir. El término cuadrático de PIB (curva ambiental de Kuznets, \citealp{grossman1995economic}) indica que la elasticidad del PIB disminuye levemente en países ricos, pero su punto de inflexión ($\approx 5$ millones de US\$ per cápita) queda muy fuera de los datos y desaparece al quitar los países influyentes.
+
+La Tabla~\ref{tab:modelos_ic} presenta los modelos intermedios con sus coeficientes, intervalos de confianza al 95\% y resultados de desempeño; los de M1 y M3 están en las Tablas~\ref{tab:m1_coef} y~\ref{tab:m3}.
+
+\begin{table}[htbp]
+\centering
+\caption{Coeficientes, intervalos de confianza (95\%) y desempeño de los modelos M0, M2 y M2b.}
+\label{tab:modelos_ic}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{l r c r | l r c r}
+\toprule
+\rowcolor{TableHeader}
+\multicolumn{4}{c|}{\textbf{M2: eliminación hacia atrás}} & \multicolumn{4}{c}{\textbf{M2b: variable de renovables modificada}} \\
+\rowcolor{TableHeader}
+\textbf{Término} & \textbf{Coef.} & \textbf{IC 95\%} & \textbf{$p$} & \textbf{Término} & \textbf{Coef.} & \textbf{IC 95\%} & \textbf{$p$} \\
+\midrule
+Constante        & $-5.653$  & ($-6.570$; $-4.735$)   & $<0.001$ & Constante              & $-9.281$ & ($-10.197$; $-8.365$) & $<0.001$ \\
+ln PIB per cápita & 0.627    & (0.563; 0.692)         & $<0.001$ & ln PIB per cápita      & 0.634    & (0.570; 0.698)        & $<0.001$ \\
+Renovables (\%)  & $-0.0177$ & ($-0.0211$; $-0.0143$) & $<0.001$ & ln no renovable (\%)   & 0.756    & (0.609; 0.903)        & $<0.001$ \\
+Industria (\%)   & 0.0210    & (0.0143; 0.0278)       & $<0.001$ & Industria (\%)         & 0.0241   & (0.0174; 0.0307)      & $<0.001$ \\
+ln Población     & 0.0549    & (0.0157; 0.0941)       & 0.006    & ln Población           & 0.0451   & (0.0061; 0.0841)      & 0.024 \\
+\midrule
+\multicolumn{4}{l|}{$R^2_{\text{aj}} = 85.45\%$; $R^2_{\text{pred}} = 84.73\%$; $S = 0.521$; RMSE VC $= 0.531$} & \multicolumn{4}{l}{$R^2_{\text{aj}} = 85.39\%$; $R^2_{\text{pred}} = 84.66\%$; $S = 0.522$; RMSE VC $= 0.530$} \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{l r c r l r c r}
+\toprule
+\rowcolor{TableHeader}
+\multicolumn{8}{c}{\textbf{M0: referencia en escala original} (respuesta en t/hab; $R^2_{\text{aj}} = 52.05\%$; $R^2_{\text{pred}} = 47.20\%$; $S = 4.035$)} \\
+\midrule
+Constante & $-1.773$ & ($-4.472$; 0.926) & 0.196 & Industria (\%) & 0.194 & (0.143; 0.244) & $<0.001$ \\
+PIB pc (por 1,000 US\$) & 0.0930 & (0.0627; 0.1233) & $<0.001$ & Población (millones) & 0.0001 & ($-0.0038$; 0.0040) & 0.948 \\
+Renovables (\%) & $-0.0517$ & ($-0.0761$; $-0.0274$) & $<0.001$ & Bosque (\%) & $-0.0226$ & ($-0.0479$; 0.0026) & 0.079 \\
+Urbana (\%) & 0.0314 & ($-0.0035$; 0.0662) & 0.078 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretación de cada modelo mejorado}
+
+\begin{table}[htbp]
+\centering
+\caption{Capacidad predictiva, restricciones y aspectos a considerar de cada modelo mejorado.}
+\label{tab:interp_modelos}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.6cm} Y Y Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Modelo} & \textbf{Capacidad para predecir} & \textbf{Restricciones y resultados no deseados} & \textbf{Atípicos y aspectos a considerar} \\
+\midrule
+M1 (inicial, log-log) & Explica 85.9\% de la variación; error típico de un factor $e^{0.52} \approx 1.7$ en toneladas. Supera por mucho a M0 (52\%). & Dos variables sin efecto (urbana y bosque) agregan ruido; normalidad en el límite (SW $p = 0.047$); heterocedasticidad leve (BP $p = 0.027$). & Timor-Leste ($r = -3.5$) y RD del Congo ($-3.2$) emiten mucho menos de lo predicho; Turkmenistán ($+2.8$) mucho más. \\
+\rowcolor{RowStripe}
+M2 (hacia atrás) & Mismo poder con 4 variables ($R^2_{\text{aj}} = 85.45\%$, $R^2_{\text{pred}} = 84.73\%$). & El efecto de las renovables se supone lineal y no lo es; heterocedasticidad más marcada (BP $p = 0.006$). & El efecto de la población es pequeño (0.6~pp de $R^2$) y depende de los mismos países influyentes. \\
+M2b (renovable modificada) & Igual ajuste; el coeficiente de energía fósil se lee como elasticidad (0.76). & La población empeora la normalidad (AD $p = 0.017$) y la heterocedasticidad (BP $p = 0.002$). & Islandia, Gabón y Libia tienen palanca alta; la población es significativa (HC3 $p = 0.036$), pero aporta solo 0.4~pp de $R^2$ a cambio de romper la normalidad. \\
+\rowcolor{OkBg}
+\textbf{M3 (final)} & 85.05\% con 3 variables; menor error en toneladas en validación cruzada (RMSE 3.23 t/hab); predice bien el promedio de un grupo de países (IC estrecho) pero no un país individual (intervalo de predicción de factor $\approx 2.8$). & Solo es válido dentro del rango observado (PIB de 264 a 135,000 US\$, renovables de 0 a 96\%); heterocedasticidad leve, cubierta con HC3; no captura diferencias regionales (América emite $\approx 30\%$ menos de lo predicho). & 7 países con $|r_i| > 2$ (Timor-Leste, Puerto Rico, Turkmenistán, Bután, Bosnia, Suiza, Irlanda); al excluirlos los coeficientes casi no cambian (0.63, 0.81, 0.031). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Propuestas de mejora para la siguiente iteración}
+
+\begin{enumerate}
+  \item \textbf{Panel 2015--2021 con efectos fijos por país:} usar los siete años disponibles (cerca de 1,300 observaciones) para pasar de asociaciones entre países a cambios dentro de cada país, que es lo más cercano a un efecto causal. Los datos ya están descargados en \texttt{ClimaData.csv}.
+  \item \textbf{Separar el tipo de energía renovable:} sustituir o complementar la variable actual con la participación de electricidad renovable (\texttt{EG.ELC.RNEW.ZS}, disponible en DataBank), para no mezclar biomasa tradicional con energía limpia. Esto corregiría la curvatura que queda en los países africanos.
+  \item \textbf{Mínimos cuadrados ponderados:} ponderar por el inverso de la varianza estimada de los residuos para corregir la heterocedasticidad leve, en lugar de solo ajustar los errores estándar.
+  \item \textbf{Variables de intensidad energética:} incluir la intensidad energética del PIB o la participación del carbón en la generación eléctrica, que explicarían los atípicos positivos (Turkmenistán, Bosnia y Laos).
+  \item \textbf{Validación temporal:} estimar el modelo con 2019 y comprobar su error con 2021, y repetirlo con 2022--2023 cuando DataBank publique las renovables de esos años.
+\end{enumerate}
+
+\subsection{Modelo optimizado M3}
+
+\begin{tcolorbox}[colback=OkBg, colframe=OkGreen, arc=2pt, boxrule=0.8pt]
+\centering
+$\widehat{\ln(\co\text{ pc})} = -8.457 + 0.6208\,\ln(\text{PIB pc}) + 0.7417\,\ln(100 - \text{Renovables}) + 0.02638\,\text{Industria}$\\[4pt]
+\small Equivalente multiplicativo: $\widehat{\co\text{ pc}} = 2.12\times10^{-4}\cdot \text{PIB pc}^{\,0.621}\cdot(100-\text{Ren.})^{0.742}\cdot e^{0.0264\,\text{Ind.}}\cdot 1.146$
+\end{tcolorbox}
+
+El factor 1.146 es la corrección de \citet{duan1983smearing} para obtener la media en toneladas al regresar de la escala logarítmica.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen del modelo, análisis de varianza y coeficientes del modelo optimizado M3 ($n = 185$).}
+\label{tab:m3}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{c c c c c c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{S} & \textbf{R-cuad.} & \textbf{R-cuad.\ (aj.)} & \textbf{R-cuad.\ (pred.)} & \textbf{Durbin-Watson} & \textbf{RMSE validación cruzada (10)} \\
+\midrule
+0.5281 & 85.30\% & 85.05\% & 84.44\% & 2.174 & 0.535 (log) / 3.23 t/hab \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{l r r r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Fuente} & \textbf{GL} & \textbf{SC Ajust.} & \textbf{MC Ajust.} & \textbf{Valor F} & \textbf{Valor p} \\
+\midrule
+Regresión                     &   3 & 292.797 & 97.599 & 349.99 & $<0.001$ \\
+\quad \texttt{log\_pib\_pc}   &   1 & 104.163 & 104.163 & 373.53 & $<0.001$ \\
+\quad \texttt{log\_fosil\_pct}&   1 &  27.274 & 27.274 &  97.80 & $<0.001$ \\
+\quad \texttt{industria\_pct} &   1 &  18.131 & 18.131 &  65.02 & $<0.001$ \\
+Error                         & 181 &  50.474 &  0.279 &        &       \\
+Total                         & 184 & 343.271 &        &        &       \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l r r r r r r c r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Término} & \textbf{Coef.} & \textbf{EE} & \textbf{IC 95\%} & \textbf{T} & \textbf{$p$} & \textbf{$p$ HC3} & \textbf{FIV} & \textbf{Potencia} \\
+\midrule
+Constante                    & $-8.4573$ & 0.2946  & ($-9.039$; $-7.876$) & $-28.70$ & $<0.001$ & $<0.001$ & --   & -- \\
+\texttt{log\_pib\_pc}        &  0.6208   & 0.0321  & (0.557; 0.684)       &  19.33   & $<0.001$ & $<0.001$ & 1.43 & 1.000 \\
+\texttt{log\_fosil\_pct}     &  0.7417   & 0.0750  & (0.594; 0.890)       &   9.89   & $<0.001$ & $<0.001$ & 1.43 & 1.000 \\
+\texttt{industria\_pct}      &  0.02638  & 0.00327 & (0.0199; 0.0328)     &   8.06   & $<0.001$ & $<0.001$ & 1.00 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{07_residuos_M3.png}
+  \caption{Gráficas de residuos del modelo optimizado M3.}
+  \label{fig:res_m3}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{08_ajuste_e_influencia_M3.png}
+  \caption{Valores observados vs.\ ajustados por continente (izquierda) y diagnóstico de influencia de M3 (derecha).}
+  \label{fig:ajuste_m3}
+\end{figure}
+
+\textbf{Diagnóstico de M3 (Tabla~\ref{tab:m3} y Figuras~\ref{fig:res_m3} y~\ref{fig:ajuste_m3}).} La prueba global ($F = 349.99$, $p < 0.001$) y los tres coeficientes son altamente significativos, con potencia de 1.00 y efectos grandes ($f^2$ parciales de 2.06, 0.54 y 0.36). Los residuos no muestran patrones contra los ajustes ni contra el orden (DW $= 2.17$); solo 7 países (3.8\%) superan $|r_i| > 2$. La heterocedasticidad residual es leve (BP $p = 0.018$) y no afecta las conclusiones: los valores $p$ con errores HC3 siguen siendo menores a 0.001. Al excluir los 14 países influyentes, el $R^2_{\text{aj}}$ sube a 89.5\% y los coeficientes apenas cambian (0.628, 0.814 y 0.031), lo que confirma que el modelo es estable. En validación cruzada de 10 iteraciones, M3 tiene el menor error en toneladas (RMSE 3.23 y MAE 1.80~t/hab, frente a 3.31 y 1.81 de M1) con menos variables.
+
+\textbf{Interpretación de los coeficientes.}
+\begin{itemize}
+  \item \textbf{PIB per cápita ($\beta_1 = 0.621$):} manteniendo constantes la matriz energética y la industria, un país con 10\% más ingreso por habitante emite en promedio \textbf{6.1\% más} $\co$ per cápita ($1.10^{0.621} = 1.061$). La elasticidad menor que uno indica que las emisiones crecen menos que proporcionalmente con la riqueza.
+  \item \textbf{Participación no renovable ($\beta_2 = 0.742$):} reducir 10\% la fracción fósil de la energía (por ejemplo, de 87\% a 78.3\%) disminuye las emisiones per cápita \textbf{7.5\%} ($0.9^{0.742} = 0.925$).
+  \item \textbf{Industria ($\beta_3 = 0.0264$):} cada punto porcentual adicional de industria en el PIB aumenta las emisiones \textbf{2.7\%} ($e^{0.0264} = 1.027$).
+  \item \textbf{Peso relativo:} con coeficientes estandarizados, el PIB (0.66) pesa casi el doble que la matriz energética (0.34) y tres veces más que la industria (0.23). Repartiendo el $R^2$ (medida de Pratt), el PIB explica \textbf{55.6 pp}, la matriz energética \textbf{23.9 pp} y la industria \textbf{5.8 pp} del 85.3\% total.
+\end{itemize}
+
+\subsection{Contraste de la hipótesis de trabajo}
+\label{sec:hipotesis}
+
+\begin{table}[htbp]
+\centering
+\caption{Contraste de la hipótesis de trabajo con el modelo optimizado.}
+\label{tab:hipotesis}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.0cm} Y c}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Parte de la hipótesis} & \textbf{Evidencia} & \textbf{Interpretación} & \textbf{Resultado} \\
+\midrule
+PIB per cápita aumenta el $\co$ & $\beta = 0.621$, $p < 0.001$ & Principal determinante (55.6 pp del $R^2$). & \cmark \\
+\rowcolor{RowStripe}
+Renovables reducen el $\co$ & $\beta = 0.742$ sobre la fracción fósil, $p < 0.001$ & Segundo determinante y principal palanca de decisión. & \cmark \\
+Industria con efecto positivo moderado & $+2.7\%$ por pp, $p < 0.001$ & Efecto moderado que se vuelve más claro al controlar el PIB. & \cmark \\
+\rowcolor{RowStripe}
+Urbanización aumenta el $\co$ & $r_{\text{parcial}} = 0.07$; HC3 $p = 0.067$ & Su efecto bruto ($r = 0.66$) se explica por el PIB. & \xmark \\
+Población y bosque con poca relación & $\Delta R^2 \le 0.4$ pp; potencia $\le 0.63$ & Efectos despreciables o no robustos. & \cmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La hipótesis se \textbf{confirma en cuatro de sus cinco partes}. La única corrección es la urbanización: los países más urbanos emiten más, pero porque son más ricos; a igual ingreso, matriz energética e industria, la urbanización no añade un efecto propio que sea robusto.
+
+% ------------------------------------------------------------------------------
+\section{Escenarios de toma de decisiones}
+\label{sec:escenarios}
+
+Para convertir el modelo en una guía de decisión se simularon ocho escenarios para \textbf{México}, cuyos datos de 2021 son: 3.55~t~$\co$/hab, PIB per cápita de 10,314~US\$, 13.0\% de renovables, 32.0\% de industria y 127.6 millones de habitantes (452.7~Mt de $\co$). M3 ajusta para México 4.20~t/hab, es decir, el país emite 15.5\% menos de lo que predice su estructura. Como el modelo es multiplicativo, el \textbf{cambio porcentual} de cada escenario se aplica sobre el valor observado; todos los valores usados están dentro del rango de los datos.
+
+\begin{table}[htbp]
+\centering
+\caption{Escenarios de decisión para México con el modelo optimizado M3.}
+\label{tab:escenarios}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{c Y r c r r r}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Esc.} & \textbf{Decisión simulada} & \textbf{Cambio en $\co$ pc} & \textbf{IC 95\% del cambio} & \textbf{t $\co$/hab} & \textbf{Total (Mt)} & \textbf{$\Delta$ vs.\ base (Mt)} \\
+\midrule
+E0 & Base México 2021 & -- & -- & 3.55 & 452.7 & -- \\
+\rowcolor{OkBg}
+E1 & Renovables 13\% $\rightarrow$ 25\% & $-10.4\%$ & ($-12.4$; $-8.4$) & 3.18 & 405.5 & $-47.2$ \\
+\rowcolor{OkBg}
+E2 & Renovables 13\% $\rightarrow$ 35\% & $-19.4\%$ & ($-22.8$; $-15.9$) & 2.86 & 364.7 & $-88.0$ \\
+\rowcolor{OkBg}
+E3 & Renovables 13\% $\rightarrow$ 50\% & $-33.7\%$ & ($-38.9$; $-28.0$) & 2.35 & 300.2 & $-152.5$ \\
+\rowcolor{OkBg}
+E4 & Industria 32.0\% $\rightarrow$ 27.0\% del PIB & $-12.4\%$ & ($-15.1$; $-9.5$) & 3.11 & 396.8 & $-55.9$ \\
+\rowcolor{WarnBg}
+E5 & PIB pc $+20\%$ sin cambiar la matriz energética & $+12.0\%$ & ($+10.7$; $+13.3$) & 3.97 & 507.0 & $+54.2$ \\
+E6 & PIB pc $+20\%$ con renovables al 25.3\% (crecimiento neutro) & $0.0\%$ & ($-3.0$; $+3.1$) & 3.55 & 452.7 & $0.0$ \\
+\rowcolor{OkBg}
+E7 & PIB pc $+20\%$ con renovables al 35\% & $-9.8\%$ & ($-14.2$; $-5.1$) & 3.20 & 408.4 & $-44.3$ \\
+\rowcolor{OkBg}
+E8 & Renovables 35\% e industria $-3$ pp (combinado) & $-25.6\%$ & ($-29.0$; $-22.0$) & 2.64 & 336.9 & $-115.8$ \\
+\bottomrule
+\multicolumn{7}{p{0.95\textwidth}}{\scriptsize El total supone población constante (127.6 millones). El IC 95\% del cambio se calcula con la matriz de covarianzas de los coeficientes de M3 (contraste entre el escenario y la base); detalle en \texttt{Clima\_Modelos\_Regresion.xlsx}, hoja \textit{Escenarios}.}
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.76\textwidth]{10_escenarios_mexico.png}
+  \caption{Emisiones per cápita estimadas para México en cada escenario de decisión.}
+  \label{fig:escenarios}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{11_curvas_renovables_pib.png}
+  \caption{Emisiones per cápita estimadas para México según la participación renovable y el crecimiento del PIB per cápita.}
+  \label{fig:curvas_ren}
+\end{figure}
+
+\textbf{Confiabilidad de las predicciones.} Los escenarios son válidos porque el modelo final cumple sus supuestos: los residuos son normales (Anderson-Darling $p = 0.140$), no muestran patrones contra los valores ajustados ni contra el orden (Durbin-Watson $= 2.17$) y los valores $p$ con errores robustos HC3 siguen siendo menores a 0.001, así que la heterocedasticidad leve no altera los intervalos. Además, la transformación logarítmica volvió simétricas las variables que en los diagramas de caja del Capítulo~2 tenían colas largas, por lo que ningún país extremo domina la estimación. Todos los intervalos del cambio son estrechos (entre $\pm 1.3$ y $\pm 5.5$~pp) y ninguno cruza el cero, salvo E6, que por diseño es el punto de equilibrio. El límite es la predicción para un país individual: su intervalo es amplio (factor $\approx 2.8$), por lo que los resultados deben leerse como \textbf{cambios relativos esperados}, no como el nivel exacto que alcanzará México.
+
+\textbf{Lectura para la toma de decisiones (Tabla~\ref{tab:escenarios} y Figuras~\ref{fig:escenarios} y~\ref{fig:curvas_ren}).}
+\begin{enumerate}
+  \item \textbf{La transición energética es la palanca más poderosa y controlable.} Llevar las renovables de 13\% a 35\% reduciría 19.4\% las emisiones per cápita (88~Mt al año, más que las emisiones anuales de muchos países). Cada punto renovable rinde más cuanto mayor es la meta, porque el efecto es proporcional a la fracción fósil que se elimina.
+  \item \textbf{Crecer sin emitir más es posible (desacoplamiento).} Un aumento de 20\% en el PIB per cápita elevaría las emisiones 12\% si no cambia la energía (E5), pero basta llevar las renovables a 25.3\% para que el crecimiento sea neutro (E6), y a 35\% para crecer y reducir 9.8\% las emisiones al mismo tiempo (E7).
+  \item \textbf{La estructura productiva también cuenta.} Reducir 5~pp el peso de la industria bajaría las emisiones 12.4\% (E4); según el modelo, bajar 4.2~pp la industria equivale a subir 12~pp las renovables (E1), lo que en una empresa equivale a migrar hacia procesos menos intensivos en energía, eficiencia y servicios de mayor valor agregado.
+  \item \textbf{Las acciones combinadas suman.} E8 (35\% renovables e industria $-3$~pp) logra $-25.6\%$, la mitad del camino hacia la meta de reducir las emisiones a la mitad para 2030 \citep{onu_climate}.
+  \item \textbf{Para empresas:} los mismos coeficientes funcionan como reglas prácticas. Por cada 10\% que la empresa reduzca su consumo de energía fósil, su huella asociada al consumo de energía bajaría alrededor de 7.5\%; y crecer 10\% en producción sin cambiar la matriz energética la aumentaría cerca de 6\%. Estas reglas sirven de referencia cuantitativa para el caso de empresa de la Etapa~4.
+\end{enumerate}
+
+\textbf{Limitaciones del modelo.} (1) Es transversal (2021) y describe \textbf{asociaciones} entre países, no efectos causales dentro de un país a lo largo del tiempo; (2) los escenarios suponen que México responde como el ``país promedio'' con su estructura, y el intervalo de predicción individual es amplio (factor de $\approx 2.8$ hacia arriba o abajo); (3) la variable de renovables no distingue entre electricidad limpia y biomasa tradicional; y (4) la respuesta excluye LULUCF, así que el modelo no puede evaluar el papel de los bosques.
+
+% ==============================================================================
+% CONCLUSIONES FINALES
+% ==============================================================================
+\chapter*{Conclusiones Finales}
+\addcontentsline{toc}{chapter}{Conclusiones Finales}
+\markboth{Conclusiones Finales}{}
+
+\begin{enumerate}
+  \item \textbf{Respuesta a la pregunta del reto.} Las emisiones de $\co$ per cápita de 185 economías están determinadas principalmente por tres variables: el \textbf{PIB per cápita} (elasticidad 0.62; 55.6~pp del $R^2$), la \textbf{participación de energía no renovable} (elasticidad 0.74; 23.9~pp) y el \textbf{peso de la industria} ($+2.7\%$ por punto porcentual; 5.8~pp). Juntas explican el 85.3\% de las diferencias entre países.
+  \item \textbf{Objetivos SMART cumplidos.} El modelo final tiene el 100\% de sus variables significativas ($p < 0.001$), $R^2_{\text{aj}} = 85.05\%$, residuales normales (AD $p = 0.140$), sin multicolinealidad (FIV $\le 1.43$) y con potencia de 1.00 en cada prueba. La base de datos documentó las 217 economías de DataBank.
+  \item \textbf{La optimización mejoró la calidad, no solo el ajuste.} Frente al modelo inicial, M3 usa la mitad de las variables con prácticamente el mismo poder explicativo ($-0.4$~pp de $R^2_{\text{aj}}$), pasa de normalidad límite a normalidad aceptada, reduce el FIV máximo de 2.63 a 1.43 y obtiene el menor error de predicción en validación cruzada. La clave fue modificar la variable de renovables para reflejar la física de las emisiones (elasticidad respecto a la fracción fósil).
+  \item \textbf{Hipótesis confirmada parcialmente.} PIB, renovables e industria actúan como se esperaba; población y bosque son irrelevantes. La urbanización, aunque muy correlacionada con las emisiones, no tiene un efecto propio robusto una vez que se controla el ingreso.
+  \item \textbf{Implicación para la toma de decisiones.} Como el ingreso no es una variable que se quiera reducir, la estrategia de reducción debe apoyarse en la \textbf{matriz energética} y en la \textbf{eficiencia de la estructura productiva}. Para México, elevar las renovables al 35\% reduciría 19.4\% las emisiones per cápita, y con 25.3\% de renovables el país podría crecer 20\% sin aumentar sus emisiones.
+  \item \textbf{Vínculo con la Etapa 4.} Las elasticidades del modelo son la referencia cuantitativa para evaluar qué tan replicables son las prácticas de una empresa líder en reducción de huella de carbono.
+\end{enumerate}
+
+% ==============================================================================
+% LECCIONES APRENDIDAS
+% ==============================================================================
+\par\vspace{18pt}
+\needspace{8\baselineskip}
+{\noindent\normalfont\Large\bfseries\color{NavyPrimary}Lecciones Aprendidas (Individuales)\par}
+\vspace{2pt}{\color{NavyPrimary}\titlerule}\vspace{8pt}
+\phantomsection
+\addcontentsline{toc}{chapter}{Lecciones Aprendidas (Individuales)}
+\markboth{Lecciones Aprendidas}{}
+
+% NOTA PARA EL EQUIPO: cada integrante debe revisar y reescribir su lección en primera persona antes de entregar.
+
+\section*{Héctor Roberto Hernández Jiménez -- Líder del proyecto}
+Aprendí que planear no es llenar una plantilla, sino comprometerse con fechas que se puedan cumplir: la primera versión del Charter tenía actividades fechadas después del cierre y responsables que no coincidían entre la matriz y el cronograma, y corregirlo me enseñó a revisar la consistencia de todo el plan antes de entregarlo. En la parte técnica, entendí que un buen modelo no es el que tiene el $R^2$ más alto, sino el que cumple sus supuestos y se puede explicar a quien va a tomar la decisión; por eso preferimos un modelo de tres variables sobre otros con más términos y apenas mejor ajuste.
+
+\section*{Leonardo Beguerisse Sandoval -- Investigación, gestión y calidad de datos}
+La lección más importante fue que la calidad de los datos define el techo del modelo. Decisiones del Capítulo~2 como no imputar la variable respuesta, excluir \texttt{energia\_pc} por su sesgo de faltantes o detectar el atípico de Palau fueron las que permitieron que el modelo final tuviera residuales normales. También aprendí a conectar la estadística con la física del problema: transformar las renovables en la fracción fósil no fue un truco para mejorar el ajuste, sino reflejar de dónde sale realmente el $\co$.
+
+\section*{Edgar Zúñiga García -- Validación, análisis estadístico e interpretación}
+Aprendí que un valor $p$ por sí solo no basta. La potencia de la prueba me ayudó a distinguir entre ``no hay efecto'' y ``no tenemos datos suficientes para verlo'', y la correlación parcial explicó por qué la urbanización, con $r = 0.66$, dejaba de ser significativa. También entendí el valor de revisar la robustez con errores HC3, observaciones influyentes y validación cruzada: varias variables parecían significativas al 5\% y dejaban de serlo con un pequeño cambio en los datos, y descartarlas hizo que nuestras conclusiones fueran más confiables.
+
+% ==============================================================================
+% REFERENCIAS
+% ==============================================================================
+\clearpage
+\addcontentsline{toc}{chapter}{Referencias Bibliográficas}
+\renewcommand{\bibname}{Referencias Bibliográficas}
+\bibliographystyle{apalike}
+\bibliography{referencias_clima}
+
+% ==============================================================================
+% ANEXOS
+% ==============================================================================
+\appendix
+
+\chapter{Estructura Codificada y Bitácora de Exclusiones}
+\label{anexo:resumen}
+
+\textbf{Columnas de \texttt{Clima\_final\_codificado.csv} ($185 \times 18$, 0 nulos):} identificador (\texttt{codigo}); respuesta (\texttt{co2\_pc}, \texttt{log\_co2\_pc}); predictores continuos (\texttt{pib\_pc}, \texttt{renovable\_pct}, \texttt{industria\_pct}, \texttt{poblacion}, \texttt{urbana\_pct}, \texttt{bosque\_pct}); transformados (\texttt{log\_pib\_pc}, \texttt{log\_poblacion}); binaria/ordinal (\texttt{es\_territorio}, \texttt{grupo\_ingreso\_cod}); y \textit{one-hot} de continente (\texttt{cont\_África}, \texttt{cont\_América}, \texttt{cont\_Asia}, \texttt{cont\_Europa}, \texttt{cont\_Oceanía}).
+
+\textbf{Economías excluidas (32 de 217; las otras 185 entraron a la base final):}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{7.1cm}}
+\caption{Bitácora de las 32 economías excluidas (\texttt{Clima\_bitacora\_decisiones.csv}).}
+\label{tab:anexo_bitacora} \\
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Cont.} & \textbf{Motivo documentado} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{TableHeader}
+\textbf{Cód.} & \textbf{Economía} & \textbf{Cont.} & \textbf{Motivo documentado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AND, CHI, CUW, IMN, LIE, MAF, MCO, MNE, PSE, SMR, SRB, SSD, SXM, XKX & 14 economías (9 países, 5 territorios) & 9 Eur., 3 Amér., 1 Asia, 1 Áfr. & Sin ningún dato de $\text{CO}_2$ per cápita (variable respuesta) en 2015--2024. \\
+\rowcolor{RowStripe}
+ERI, GIB, PRK, VGB & Eritrea, Gibraltar, Corea del Norte, I.\ Vírgenes Brit. & Áfr., Eur., Asia, Amér. & Sin dato en 2015--2024 en \texttt{pib\_pc} e \texttt{industria\_pct}. \\
+HKG, MAC & Hong Kong, Macao & Asia & Sin dato en 2015--2024 en \texttt{bosque\_pct}. \\
+\rowcolor{RowStripe}
+SOM, VEN & Somalia, Venezuela & Áfr., Amér. & Sin dato en 2015--2024 en \texttt{industria\_pct}. \\
+ASM, GUM, MNP, NRU, VIR & Samoa Am., Guam, Marianas N., Nauru, I.\ Vírgenes EE.\,UU. & 4 Oce., 1 Amér. & Sin dato en \texttt{industria\_pct} y $\text{CO}_2$ implausible ($<0.05$ con PIB $>3{,}000$). \\
+\rowcolor{RowStripe}
+FRO, MHL, FSM, TUV & Islas Feroe, I.\ Marshall, Micronesia, Tuvalu & 1 Eur., 3 Oce. & $\text{CO}_2$ implausible ($<0.05\text{ t/hab}$ con PIB pc $>3{,}000\text{ US\$}$). \\
+PLW & Palau & Oceanía & Atípico extremo de $\text{CO}_2$ respecto a su PIB ($z = 4.46 > 3.5$). \\
+\end{longtable}
+\endgroup
+
+
+% ------------------------------------------------------------------------------
+\chapter{Diagramas de Gestión del Proyecto}
+\label{anexo:gestion}
+
+Este anexo presenta los tres diagramas de planeación del \textit{Project Charter} v2.0. Los tres usan la misma nomenclatura de actividades (A a N), responsables (LP, RD y RV) y fechas que la matriz RACI (Tabla~\ref{tab:raci}), el cronograma (Tabla~\ref{tab:cronograma}) y el archivo \texttt{Gantt\ub Equipo6\ub Green\ub Skills.xlsx}.
+
+\section{Diagrama jerárquico de la EDT}
+
+La Figura~\ref{fig:edt} descompone el producto final (nivel 0) en los cinco entregables de nivel 1 y sus trece paquetes de trabajo. Cada paquete se asigna a una sola actividad del cronograma (letra entre corchetes).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize, align=center},
+  root/.style={rectangle, rounded corners=3pt, fill=NavyPrimary, text=white, font=\scriptsize\bfseries, text width=6.5cm, minimum height=0.8cm},
+  l1/.style={rectangle, rounded corners=3pt, draw=NavyPrimary, fill=LightBg, thick, font=\scriptsize\bfseries\color{NavyPrimary}, text width=2.7cm, minimum height=1.0cm},
+  l2/.style={rectangle, rounded corners=2pt, draw=BlueAccent, fill=white, text width=2.35cm, minimum height=0.85cm, xshift=0.3cm},
+  edge/.style={draw=BlueAccent, thick}
+]
+  \node[root] (r) at (7.2,0) {0. Green Skills: modelo predictivo de cambio climático (reporte técnico y archivos)};
+  \foreach \i/\t/\x in {1/{1. Investigación\\(Etapa 1)}/0, 2/{2. Base de datos\\(Etapa 2)}/3.6, 3/{3. Modelo de predicción\\(Etapa 3)}/7.2, 4/{4. Caso de empresa\\(Etapa 4)}/10.8, 5/{5. Cierre del\\reporte técnico}/14.4}
+    \node[l1] (n\i) at (\x,-1.6) {\t};
+  \foreach \i in {1,...,5} \draw[edge] (r.south) -- ++(0,-0.35) -| (n\i.north);
+  \node[l2] (a1) at (0,-3.0)  {1.1 Qué es el cambio climático y cómo se mide [A]};
+  \node[l2] (a2) at (0,-4.35) {1.2 Variables candidatas y respuesta [B]};
+  \node[l2] (a3) at (0,-5.7)  {1.3 Planeación del proyecto [C, D, E]};
+  \node[l2] (b1) at (3.6,-3.0)  {2.1 Descarga de DataBank [F]};
+  \node[l2] (b2) at (3.6,-4.35) {2.2 Preparación y documentación [G, H]};
+  \node[l2] (c1) at (7.2,-3.0)  {3.1 Metodología y tipo de regresión [I]};
+  \node[l2] (c2) at (7.2,-4.35) {3.2 Modelo inicial en Python [J]};
+  \node[l2] (c3) at (7.2,-5.7)  {3.3 Residuales, correlación y normalidad [K]};
+  \node[l2] (c4) at (7.2,-7.05) {3.4 Optimización y escenarios [L]};
+  \node[l2] (d1) at (10.8,-3.0)  {4.1 Elección de la empresa y fuentes [M]};
+  \node[l2] (d2) at (10.8,-4.35) {4.2 Modelo de acción y aplicabilidad [M]};
+  \node[l2] (e1) at (14.4,-3.0)  {5.1 Conclusiones y lecciones [N]};
+  \node[l2] (e2) at (14.4,-4.35) {5.2 Integración del reporte en PDF [N]};
+  \foreach \p/\c in {n1/a1,n1/a2,n1/a3,n2/b1,n2/b2,n3/c1,n3/c2,n3/c3,n3/c4,n4/d1,n4/d2,n5/e1,n5/e2}
+    \draw[edge, thin] ($(\p.south west)+(0.15,0)$) |- (\c.west);
+\end{tikzpicture}
+\caption{Diagrama jerárquico de la EDT (entre corchetes, la actividad del cronograma que lo produce).}
+\label{fig:edt}
+\end{figure}
+
+\section{Diagrama de Gantt}
+
+La Figura~\ref{fig:gantt} reproduce el diagrama de Gantt del archivo de Excel. Cada barra es una actividad, coloreada según su responsable; los rombos marcan los cuatro hitos de entrega. La actividad B es la única con holgura (línea punteada): puede retrasarse hasta 3 días sin mover el cierre. Todas las actividades terminan el 30/11/2026.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.5cm, y=0.44cm, every node/.style={font=\scriptsize}]
+  % día 0 = 09/11/2026; día 21 = 30/11/2026
+  \foreach \d in {0,...,22} \draw[gray!25] (\d,0.6) -- (\d,-14.3);
+  \foreach \d/\l in {0/9,3/12,6/15,9/18,12/21,14/23,18/27,21/30} \node[above, gray] at (\d+0.5,0.55) {\l};
+  \node[above, gray, font=\scriptsize\bfseries] at (11,1.35) {Noviembre de 2026};
+  \foreach \id/\s/\e/\r/\nom [count=\k] in {
+      A/0/3/1/{Investigar el cambio climático}, B/3/6/1/{Variables candidatas y respuesta}, C/3/6/0/{Objetivos, alcance y EDT},
+      D/6/9/0/{Matriz, cronograma y riesgos}, E/9/10/0/{Integrar y entregar el Charter},
+      F/10/12/1/{Descargar variables de DataBank}, G/12/14/1/{Preparar y limpiar la base}, H/14/15/2/{Visualizar y documentar la base},
+      I/15/16/0/{Metodología y tipo de regresión}, J/16/17/2/{Modelo inicial en Python}, K/17/18/2/{Residuales, correlación y normalidad},
+      L/18/19/2/{Optimizar modelo y escenarios}, M/19/21/1/{Caso de empresa líder}, N/21/22/0/{Conclusiones e integración del reporte}} {
+    \node[anchor=east] at (-0.3,-\k+0.5) {\textbf{\id}\ \nom};
+    \ifcase\r
+      \fill[NavyPrimary] (\s,-\k+0.15) rectangle (\e,-\k+0.85);
+    \or
+      \fill[BlueAccent!60] (\s,-\k+0.15) rectangle (\e,-\k+0.85);
+    \or
+      \fill[WarnBorder!80] (\s,-\k+0.15) rectangle (\e,-\k+0.85);
+    \fi
+  }
+  \draw[BlueAccent, densely dotted, thick] (6,-1.5) -- (9,-1.5);
+  \foreach \d/\h/\fila in {10/H1/5, 15/H2/8, 19/H3/12, 22/H4/14} {
+    \fill[NavyPrimary] (\d,-\fila+0.5) +(0,0.32) -- +(0.32,0) -- +(0,-0.32) -- +(-0.32,0) -- cycle;
+    \node[anchor=west, font=\tiny\bfseries, NavyPrimary] at (\d+0.35,-\fila+0.5) {\h};
+  }
+  \fill[NavyPrimary] (0,-15.4) rectangle (0.8,-15.0); \node[anchor=west, font=\tiny] at (0.9,-15.2) {Héctor (LP)};
+  \fill[BlueAccent!60] (5,-15.4) rectangle (5.8,-15.0); \node[anchor=west, font=\tiny] at (5.9,-15.2) {Leonardo (RD)};
+  \fill[WarnBorder!80] (10.5,-15.4) rectangle (11.3,-15.0); \node[anchor=west, font=\tiny] at (11.4,-15.2) {Edgar (RV)};
+  \draw[BlueAccent, densely dotted, thick] (15.5,-15.2) -- (16.4,-15.2); \node[anchor=west, font=\tiny] at (16.5,-15.2) {Holgura};
+\end{tikzpicture}
+\caption{Diagrama de Gantt del proyecto (09/11 al 30/11/2026), coloreado por responsable.}
+\label{fig:gantt}
+\end{figure}
+
+\section{Red PERT y ruta crítica}
+
+La Figura~\ref{fig:pert} muestra la red de actividades. Cada nodo indica la actividad, su duración y su inicio y fin más tempranos (día 0 = 09/11). La ruta crítica (azul marino) dura 22 días: cualquier retraso en una de sus actividades retrasa el cierre del 30/11. La Tabla~\ref{tab:pert} detalla los tiempos y holguras.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  act/.style={rectangle, rounded corners=2pt, draw=NavyPrimary, thick, fill=LightBg, minimum width=1.25cm, minimum height=0.95cm, font=\scriptsize, align=center, text=NavyPrimary},
+  crit/.style={act, fill=NavyPrimary, text=white},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, BlueAccent, densely dashed},
+  carr/.style={-{Stealth[length=1.8mm]}, very thick, NavyPrimary}
+]
+  \node[act]  (Ini) at (-1.6,0) {\textbf{Inicio}\\09/11};
+  \node[crit] (A) at (0,0)      {\textbf{A} (3)\\0--3};
+  \node[act]  (B) at (1.75,1.3) {\textbf{B} (3)\\3--6};
+  \node[crit] (C) at (1.75,-1.3) {\textbf{C} (3)\\3--6};
+  \node[crit] (D) at (3.5,-1.3) {\textbf{D} (3)\\6--9};
+  \node[crit] (E) at (5.25,0)   {\textbf{E} (1)\\9--10};
+  \node[crit] (F) at (7.0,0)    {\textbf{F} (2)\\10--12};
+  \node[crit] (G) at (8.75,0)   {\textbf{G} (2)\\12--14};
+  \node[crit] (H) at (10.5,0)   {\textbf{H} (1)\\14--15};
+  \node[crit] (I) at (12.25,0)  {\textbf{I} (1)\\15--16};
+  \node[crit] (J) at (14.0,0)   {\textbf{J} (1)\\16--17};
+  \node[crit] (K) at (14.0,-2.4) {\textbf{K} (1)\\17--18};
+  \node[crit] (L) at (12.25,-2.4) {\textbf{L} (1)\\18--19};
+  \node[crit] (M) at (10.5,-2.4) {\textbf{M} (2)\\19--21};
+  \node[crit] (N) at (8.75,-2.4) {\textbf{N} (1)\\21--22};
+  \node[act]  (Fin) at (7.0,-2.4) {\textbf{Fin}\\30/11};
+  \draw[carr] (Ini) -- (A);
+  \draw[arr] (A) -- (B); \draw[arr] (B) -- (E);
+  \foreach \a/\b in {A/C,C/D,D/E,E/F,F/G,G/H,H/I,I/J,J/K,K/L,L/M,M/N,N/Fin} \draw[carr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Red PERT (actividad, duración en días e intervalo de días desde el 09/11). Ruta crítica en azul marino.}
+\label{fig:pert}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Tiempos de la red PERT (en días desde el 09/11/2026).}
+\label{tab:pert}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{l *{14}{c}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Actividad} & A & B & C & D & E & F & G & H & I & J & K & L & M & N \\
+\midrule
+Duración          & 3 & 3 & 3 & 3 & 1 & 2 & 2 & 1 & 1 & 1 & 1 & 1 & 2 & 1 \\
+Inicio temprano   & 0 & 3 & 3 & 6 & 9 & 10 & 12 & 14 & 15 & 16 & 17 & 18 & 19 & 21 \\
+Fin temprano      & 3 & 6 & 6 & 9 & 10 & 12 & 14 & 15 & 16 & 17 & 18 & 19 & 21 & 22 \\
+Inicio tardío     & 0 & 6 & 3 & 6 & 9 & 10 & 12 & 14 & 15 & 16 & 17 & 18 & 19 & 21 \\
+Fin tardío        & 3 & 9 & 6 & 9 & 10 & 12 & 14 & 15 & 16 & 17 & 18 & 19 & 21 & 22 \\
+\rowcolor{RowStripe}
+\textbf{Holgura}  & 0 & \textbf{3} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\par\vspace{18pt}
+\needspace{10\baselineskip}
+\refstepcounter{chapter}
+\label{anexo:archivos}
+{\noindent\normalfont\bfseries\color{NavyPrimary}{\normalsize\MakeUppercase{\appendixname}\ \thechapter}\par\vspace{2pt}
+ \noindent{\Large Archivos del Proyecto y Reproducibilidad}\par}
+\vspace{2pt}{\color{NavyPrimary}\titlerule}\vspace{8pt}
+\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}Archivos del Proyecto y Reproducibilidad}
+
+\begin{table}[htbp]
+\centering
+\caption{Archivos que integran la entrega y su relación con el reporte.}
+\label{tab:archivos}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.4cm} c Y}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Archivo} & \textbf{Cap.} & \textbf{Contenido} \\
+\midrule
+\texttt{Reporte\ub Tecnico\ub Equipo6\ub Green\ub Skills.pdf} & 1--3 & Este reporte técnico completo en un solo archivo. \\
+\rowcolor{RowStripe}
+\texttt{Clima\ub Preparacion\ub BD.ipynb} & 2 & Notebook de Python con la preparación de la base (lectura, datos perdidos, inconsistencias, variables numéricas y categóricas, transformación, visualización, validación y exportación). \\
+\texttt{Clima\ub Modelos\ub Regresion.ipynb} & 3 & Notebook de Python con los modelos en el orden del Capítulo 3: modelo inicial, residuales, correlación y potencia, optimización, normalidad y escenarios. \\
+\rowcolor{RowStripe}
+\texttt{Gantt\ub Equipo6\ub Green\ub Skills.xlsx} & 1 & Cronograma y diagrama de Gantt (línea base v2.0). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Reproducción.} Los notebooks se ejecutan en orden con Python 3.13 y las librerías \texttt{pandas}, \texttt{numpy}, \texttt{scipy}, \texttt{statsmodels} 0.14.6, \texttt{matplotlib}, \texttt{seaborn} y \texttt{openpyxl}. \texttt{Clima\ub Preparacion\ub BD.ipynb} lee \texttt{ClimaData.csv} y \texttt{ClimaSeries - Metadata.csv} (descargados de DataBank) y genera \texttt{Clima\_limpio.csv}, \texttt{Clima\_final\_codificado.csv} y \texttt{Clima\_bitacora\_decisiones.csv}; \texttt{Clima\ub Modelos\ub Regresion.ipynb} lee \texttt{Clima\_limpio.csv}. Los resultados son deterministas (semilla 310 en la validación cruzada) y todas las cifras del Capítulo 3 coinciden con las salidas del notebook.
+
+\end{document}

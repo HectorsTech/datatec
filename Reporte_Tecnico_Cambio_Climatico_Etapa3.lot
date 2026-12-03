@@ -1,0 +1,46 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Observaciones de la retroalimentación y su atención en la versión 2.0.}}{1}{table.caption.5}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Datos generales del proyecto.}}{1}{table.caption.6}%
+\contentsline {table}{\numberline {1.3}{\ignorespaces Integrantes del equipo y roles (nomenclatura usada en todo el documento).}}{1}{table.caption.7}%
+\contentsline {table}{\numberline {1.4}{\ignorespaces Partes interesadas.}}{2}{table.caption.8}%
+\contentsline {table}{\numberline {1.5}{\ignorespaces Objetivos SMART y su estado al cierre (30/11/2026).}}{3}{table.caption.9}%
+\contentsline {table}{\numberline {1.6}{\ignorespaces Productos finales y especificaciones de calidad.}}{3}{table.caption.10}%
+\contentsline {table}{\numberline {1.7}{\ignorespaces Metas intermedias (hitos).}}{4}{table.caption.11}%
+\contentsline {table}{\numberline {1.8}{\ignorespaces Métricas de éxito con meta numérica y resultado al cierre.}}{4}{table.caption.12}%
+\contentsline {table}{\numberline {1.9}{\ignorespaces EDT del proyecto.}}{5}{table.caption.13}%
+\contentsline {table}{\numberline {1.10}{\ignorespaces Matriz RACI (R = responsable, A = aprueba, C = consultado, I = informado).}}{5}{table.caption.14}%
+\contentsline {table}{\numberline {1.11}{\ignorespaces Cronograma del proyecto, línea base v2.0 (fechas de 2026).}}{6}{table.caption.15}%
+\contentsline {table}{\numberline {1.12}{\ignorespaces Recursos y presupuesto.}}{6}{table.caption.16}%
+\contentsline {table}{\numberline {1.13}{\ignorespaces Matriz de riesgos y su estado al cierre.}}{7}{table.caption.17}%
+\contentsline {table}{\numberline {1.14}{\ignorespaces Matriz de comunicación.}}{7}{table.caption.18}%
+\contentsline {table}{\numberline {1.15}{\ignorespaces Calendario de reuniones de seguimiento.}}{7}{table.caption.19}%
+\contentsline {table}{\numberline {1.16}{\ignorespaces Avance programado, real, desviación y acciones correctivas por fecha de corte.}}{8}{table.caption.20}%
+\contentsline {table}{\numberline {1.17}{\ignorespaces Aprobaciones del Project Charter v2.0.}}{8}{table.caption.21}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Diccionario de los 8 indicadores descargados (fuente: \texttt {ClimaSeries - Metadata.csv}).}}{9}{table.caption.22}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Resumen de qué hicimos y con qué criterio en cada etapa.}}{10}{table.caption.24}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Celdas recuperadas por interpolación temporal con datos del mismo país (Paso 2C).}}{11}{table.caption.27}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Las 9 economías con $\text {CO}_2$ implausible ($<0.05\text { t/hab}$ y PIB pc $>3{,}000\text { US\$}$).}}{12}{table.caption.28}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Correlación con el logaritmo de las emisiones de $\text {CO}_2$ per cápita y factor de inflación de la varianza (VIF).}}{17}{table.caption.36}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Representatividad por continente y tipo frente a DataBank (217) y al Charter (202).}}{19}{table.caption.40}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Comparativa de estadísticos descriptivos: corte original 2021 vs.\ base final ($n = 185$).}}{19}{table.caption.42}%
+\contentsline {table}{\numberline {2.8}{\ignorespaces Resumen del filtrado de entidades de principio a fin.}}{20}{table.caption.43}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Fases, herramientas y criterios de decisión del análisis.}}{21}{table.caption.45}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Variables del análisis y signo esperado según la hipótesis.}}{22}{table.caption.46}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Resumen del modelo y análisis de varianza de M1 ($n = 185$).}}{23}{table.caption.48}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Coeficientes del modelo inicial M1.}}{23}{table.caption.49}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Correlación, multicolinealidad, tamaño del efecto y potencia de cada término en M1.}}{25}{table.caption.53}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Pruebas de normalidad de los residuos por modelo ($\alpha = 0.05$).}}{27}{table.caption.55}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Eliminación hacia atrás desde el modelo inicial.}}{28}{table.caption.57}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Comparación de los modelos evaluados (respuesta $\ln (\text {CO}_2\text { pc})$ salvo M0).}}{29}{table.caption.59}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Resumen del modelo, análisis de varianza y coeficientes del modelo optimizado M3 ($n = 185$).}}{30}{table.caption.60}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Contraste de la hipótesis de trabajo con el modelo optimizado.}}{31}{table.caption.63}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces Escenarios de decisión para México con el modelo optimizado M3.}}{32}{table.caption.64}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Bitácora de las 32 economías excluidas (\texttt {Clima\_bitacora\_decisiones.csv}).}}{38}{table.A.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Tiempos de la red PERT (en días desde el 09/11/2026).}}{40}{table.caption.73}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{\ignorespaces Archivos que integran la entrega y su relación con el reporte.}}{41}{table.caption.74}%
